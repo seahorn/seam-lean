@@ -1,0 +1,13 @@
+{
+  "changed_fixtures": {
+    "8": [
+      "memory-condition",
+      "ranges",
+      "storemap",
+      "wide-wrap"
+    ],
+    "64": [
+      "storemap"
+    ]
+  }
+}

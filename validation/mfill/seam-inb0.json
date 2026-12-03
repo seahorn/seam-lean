@@ -1,0 +1,674 @@
+{
+ "address_bits": 8,
+ "ainb": false,
+ "erased_roots": [
+  {
+   "location": "loc(\"zero\")",
+   "name": "%zero",
+   "term": {
+    "bits": 8,
+    "op": "bv",
+    "sort": "bv",
+    "value": "0"
+   }
+  },
+  {
+   "location": "loc(\"s\")",
+   "name": "%s",
+   "term": {
+    "bits": 8,
+    "name": "obj.s",
+    "op": "var",
+    "sort": "bv"
+   }
+  },
+  {
+   "location": "loc(\"one\")",
+   "name": "%one",
+   "term": {
+    "bits": 8,
+    "op": "bv",
+    "sort": "bv",
+    "value": "1"
+   }
+  },
+  {
+   "location": "loc(\"three\")",
+   "name": "%three",
+   "term": {
+    "bits": 8,
+    "op": "bv",
+    "sort": "bv",
+    "value": "3"
+   }
+  },
+  {
+   "location": "loc(\"s1\")",
+   "name": "%s1",
+   "term": {
+    "args": [
+     {
+      "bits": 8,
+      "name": "obj.s",
+      "op": "var",
+      "sort": "bv"
+     },
+     {
+      "bits": 8,
+      "op": "bv",
+      "sort": "bv",
+      "value": "1"
+     }
+    ],
+    "bits": 8,
+    "op": "add",
+    "sort": "bv"
+   }
+  },
+  {
+   "location": "loc(\"s3\")",
+   "name": "%s3",
+   "term": {
+    "args": [
+     {
+      "bits": 8,
+      "name": "obj.s",
+      "op": "var",
+      "sort": "bv"
+     },
+     {
+      "bits": 8,
+      "op": "bv",
+      "sort": "bv",
+      "value": "3"
+     }
+    ],
+    "bits": 8,
+    "op": "add",
+    "sort": "bv"
+   }
+  },
+  {
+   "location": "loc(\"r1\")",
+   "name": "%r1",
+   "term": {
+    "bits": 8,
+    "op": "bv",
+    "sort": "bv",
+    "value": "2"
+   }
+  },
+  {
+   "location": "loc(\"r3\")",
+   "name": "%r3",
+   "term": {
+    "args": [
+     {
+      "args": [
+       {
+        "bits": 8,
+        "op": "bv",
+        "sort": "bv",
+        "value": "0"
+       }
+      ],
+      "op": "constMem",
+      "sort": "memory"
+     },
+     {
+      "args": [
+       {
+        "bits": 8,
+        "name": "obj.s",
+        "op": "var",
+        "sort": "bv"
+       },
+       {
+        "bits": 8,
+        "op": "bv",
+        "sort": "bv",
+        "value": "3"
+       }
+      ],
+      "bits": 8,
+      "op": "add",
+      "sort": "bv"
+     }
+    ],
+    "bits": 8,
+    "op": "select",
+    "sort": "bv"
+   }
+  }
+ ],
+ "erased_side": [
+  {
+   "args": [
+    {
+     "bits": 8,
+     "name": "obj.s",
+     "op": "var",
+     "sort": "bv"
+    },
+    {
+     "bits": 8,
+     "op": "bv",
+     "sort": "bv",
+     "value": "8"
+    }
+   ],
+   "op": "eq",
+   "sort": "bool"
+  }
+ ],
+ "firings": [
+  {
+   "id": 0,
+   "lhs": {
+    "args": [
+     {
+      "args": [
+       {
+        "args": [
+         {
+          "bits": 8,
+          "op": "bv",
+          "sort": "bv",
+          "value": "0"
+         }
+        ],
+        "op": "constMem",
+        "sort": "memory"
+       },
+       {
+        "addr": "8",
+        "bits": 8,
+        "name": "obj.s",
+        "op": "segment",
+        "sort": "ptr"
+       }
+      ],
+      "data": [
+       1,
+       2,
+       3
+      ],
+      "op": "mfill",
+      "sort": "memory"
+     },
+     {
+      "args": [
+       {
+        "addr": "8",
+        "bits": 8,
+        "name": "obj.s",
+        "op": "segment",
+        "sort": "ptr"
+       }
+      ],
+      "bits": 8,
+      "byte_offset": "0",
+      "constant": "1",
+      "flag": "plain",
+      "indices": [],
+      "op": "index",
+      "sort": "ptr"
+     }
+    ],
+    "bits": 8,
+    "op": "select",
+    "sort": "bv"
+   },
+   "loc": "loc(\"r1\")",
+   "op": "load",
+   "premise": {
+    "op": "bool",
+    "sort": "bool",
+    "value": true
+   },
+   "premises": [],
+   "rhs": {
+    "bits": 8,
+    "op": "bv",
+    "sort": "bv",
+    "value": "2"
+   },
+   "rules": [
+    "row.mfill-hit",
+    "mem.in-exact"
+   ],
+   "units": 1
+  },
+  {
+   "id": 1,
+   "lhs": {
+    "args": [
+     {
+      "args": [
+       {
+        "args": [
+         {
+          "bits": 8,
+          "op": "bv",
+          "sort": "bv",
+          "value": "0"
+         }
+        ],
+        "op": "constMem",
+        "sort": "memory"
+       },
+       {
+        "addr": "8",
+        "bits": 8,
+        "name": "obj.s",
+        "op": "segment",
+        "sort": "ptr"
+       }
+      ],
+      "data": [
+       1,
+       2,
+       3
+      ],
+      "op": "mfill",
+      "sort": "memory"
+     },
+     {
+      "args": [
+       {
+        "addr": "8",
+        "bits": 8,
+        "name": "obj.s",
+        "op": "segment",
+        "sort": "ptr"
+       }
+      ],
+      "bits": 8,
+      "byte_offset": "0",
+      "constant": "3",
+      "flag": "plain",
+      "indices": [],
+      "op": "index",
+      "sort": "ptr"
+     }
+    ],
+    "bits": 8,
+    "op": "select",
+    "sort": "bv"
+   },
+   "loc": "loc(\"r3\")",
+   "op": "load",
+   "premise": {
+    "op": "bool",
+    "sort": "bool",
+    "value": true
+   },
+   "premises": [],
+   "rhs": {
+    "args": [
+     {
+      "args": [
+       {
+        "bits": 8,
+        "op": "bv",
+        "sort": "bv",
+        "value": "0"
+       }
+      ],
+      "op": "constMem",
+      "sort": "memory"
+     },
+     {
+      "args": [
+       {
+        "addr": "8",
+        "bits": 8,
+        "name": "obj.s",
+        "op": "segment",
+        "sort": "ptr"
+       }
+      ],
+      "bits": 8,
+      "byte_offset": "0",
+      "constant": "3",
+      "flag": "plain",
+      "indices": [],
+      "op": "index",
+      "sort": "ptr"
+     }
+    ],
+    "bits": 8,
+    "op": "select",
+    "sort": "bv"
+   },
+   "rules": [
+    "row.mfill-skip",
+    "mem.in-exact"
+   ],
+   "units": 1
+  }
+ ],
+ "firings_unexpressible": 0,
+ "lane": "seam-inb0",
+ "probes": [
+  {
+   "address": {
+    "args": [
+     {
+      "addr": "8",
+      "bits": 8,
+      "name": "obj.s",
+      "op": "segment",
+      "sort": "ptr"
+     }
+    ],
+    "bits": 8,
+    "byte_offset": "0",
+    "constant": "1",
+    "flag": "plain",
+    "indices": [],
+    "op": "index",
+    "sort": "ptr"
+   },
+   "bytes": 1,
+   "location": "loc(\"r1\")",
+   "memory": {
+    "args": [
+     {
+      "args": [
+       {
+        "bits": 8,
+        "op": "bv",
+        "sort": "bv",
+        "value": "0"
+       }
+      ],
+      "op": "constMem",
+      "sort": "memory"
+     },
+     {
+      "addr": "8",
+      "bits": 8,
+      "name": "obj.s",
+      "op": "segment",
+      "sort": "ptr"
+     }
+    ],
+    "data": [
+     1,
+     2,
+     3
+    ],
+    "op": "mfill",
+    "sort": "memory"
+   }
+  },
+  {
+   "address": {
+    "args": [
+     {
+      "addr": "8",
+      "bits": 8,
+      "name": "obj.s",
+      "op": "segment",
+      "sort": "ptr"
+     }
+    ],
+    "bits": 8,
+    "byte_offset": "0",
+    "constant": "3",
+    "flag": "plain",
+    "indices": [],
+    "op": "index",
+    "sort": "ptr"
+   },
+   "bytes": 1,
+   "location": "loc(\"r3\")",
+   "memory": {
+    "args": [
+     {
+      "args": [
+       {
+        "bits": 8,
+        "op": "bv",
+        "sort": "bv",
+        "value": "0"
+       }
+      ],
+      "op": "constMem",
+      "sort": "memory"
+     },
+     {
+      "addr": "8",
+      "bits": 8,
+      "name": "obj.s",
+      "op": "segment",
+      "sort": "ptr"
+     }
+    ],
+    "data": [
+     1,
+     2,
+     3
+    ],
+    "op": "mfill",
+    "sort": "memory"
+   }
+  }
+ ],
+ "ptr_mode": "opaque",
+ "rewrite": true,
+ "roots": [
+  {
+   "location": "loc(\"zero\")",
+   "name": "%zero",
+   "operation": "sea.const",
+   "term": {
+    "bits": 8,
+    "op": "bv",
+    "sort": "bv",
+    "value": "0"
+   }
+  },
+  {
+   "location": "loc(\"m0\")",
+   "name": "%m0",
+   "operation": "sea.mem.const",
+   "term": {
+    "args": [
+     {
+      "bits": 8,
+      "op": "bv",
+      "sort": "bv",
+      "value": "0"
+     }
+    ],
+    "op": "constMem",
+    "sort": "memory"
+   }
+  },
+  {
+   "location": "loc(\"s\")",
+   "name": "%s",
+   "operation": "sea.segment",
+   "term": {
+    "addr": "8",
+    "bits": 8,
+    "name": "obj.s",
+    "op": "segment",
+    "sort": "ptr"
+   }
+  },
+  {
+   "location": "loc(\"one\")",
+   "name": "%one",
+   "operation": "sea.const",
+   "term": {
+    "bits": 8,
+    "op": "bv",
+    "sort": "bv",
+    "value": "1"
+   }
+  },
+  {
+   "location": "loc(\"three\")",
+   "name": "%three",
+   "operation": "sea.const",
+   "term": {
+    "bits": 8,
+    "op": "bv",
+    "sort": "bv",
+    "value": "3"
+   }
+  },
+  {
+   "location": "loc(\"m1\")",
+   "name": "%m1",
+   "operation": "sea.mem.fill",
+   "term": {
+    "args": [
+     {
+      "args": [
+       {
+        "bits": 8,
+        "op": "bv",
+        "sort": "bv",
+        "value": "0"
+       }
+      ],
+      "op": "constMem",
+      "sort": "memory"
+     },
+     {
+      "addr": "8",
+      "bits": 8,
+      "name": "obj.s",
+      "op": "segment",
+      "sort": "ptr"
+     }
+    ],
+    "data": [
+     1,
+     2,
+     3
+    ],
+    "op": "mfill",
+    "sort": "memory"
+   }
+  },
+  {
+   "location": "loc(\"s1\")",
+   "name": "%s1",
+   "operation": "sea.addr.add",
+   "term": {
+    "args": [
+     {
+      "addr": "8",
+      "bits": 8,
+      "name": "obj.s",
+      "op": "segment",
+      "sort": "ptr"
+     }
+    ],
+    "bits": 8,
+    "byte_offset": "0",
+    "constant": "1",
+    "flag": "plain",
+    "indices": [],
+    "op": "index",
+    "sort": "ptr"
+   }
+  },
+  {
+   "location": "loc(\"s3\")",
+   "name": "%s3",
+   "operation": "sea.addr.add",
+   "term": {
+    "args": [
+     {
+      "addr": "8",
+      "bits": 8,
+      "name": "obj.s",
+      "op": "segment",
+      "sort": "ptr"
+     }
+    ],
+    "bits": 8,
+    "byte_offset": "0",
+    "constant": "3",
+    "flag": "plain",
+    "indices": [],
+    "op": "index",
+    "sort": "ptr"
+   }
+  },
+  {
+   "location": "loc(\"r1\")",
+   "name": "%r1",
+   "operation": "sea.load",
+   "term": {
+    "bits": 8,
+    "op": "bv",
+    "sort": "bv",
+    "value": "2"
+   }
+  },
+  {
+   "location": "loc(\"r3\")",
+   "name": "%r3",
+   "operation": "sea.load",
+   "term": {
+    "args": [
+     {
+      "args": [
+       {
+        "bits": 8,
+        "op": "bv",
+        "sort": "bv",
+        "value": "0"
+       }
+      ],
+      "op": "constMem",
+      "sort": "memory"
+     },
+     {
+      "args": [
+       {
+        "addr": "8",
+        "bits": 8,
+        "name": "obj.s",
+        "op": "segment",
+        "sort": "ptr"
+       }
+      ],
+      "bits": 8,
+      "byte_offset": "0",
+      "constant": "3",
+      "flag": "plain",
+      "indices": [],
+      "op": "index",
+      "sort": "ptr"
+     }
+    ],
+    "bits": 8,
+    "op": "select",
+    "sort": "bv"
+   }
+  }
+ ],
+ "schema": 5,
+ "sea_vc": "sea-vc --seam --seam-premises=0",
+ "side": [],
+ "sources": [
+  {
+   "fixed": "8",
+   "term": {
+    "addr": "8",
+    "bits": 8,
+    "name": "obj.s",
+    "op": "segment",
+    "sort": "ptr"
+   }
+  }
+ ]
+}

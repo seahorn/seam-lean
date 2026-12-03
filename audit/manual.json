@@ -1,0 +1,140 @@
+{
+  "tier": "manual",
+  "description": "Roots of the manual audit tier: only what has no other known way to be accepted, namely the theorem statements of the claim and the premise definitions they assume. Everything conformance testing can validate is a conformance root instead (audit/conformance.json), awaiting evidence where no test covers it. The surface is the closure of these roots through types and definition values (theorems contribute their statement only), cut at the conformance roots and at the judgments in \"cut\". See audit/README.md.",
+  "groups": [
+    {
+      "group": "types of the statements",
+      "why": "The sorts, environments and memory type every statement quantifies over. No evaluator fixes their meaning; a statement cannot be read without them.",
+      "roots": [
+        "SeaM.Ty",
+        "SeaM.Ty.Value",
+        "SeaM.Env",
+        "SeaM.Address",
+        "SeaM.Byte",
+        "SeaM.Memory"
+      ]
+    },
+    {
+      "group": "pointer and companion statement types",
+      "why": "Types the pointer and companion statements quantify over, with the relation and observation they state results in. Statement types are read.",
+      "roots": [
+        {
+          "name": "SeaM.Pointer.PTy",
+          "why": "The pointer sorts; every pointer statement is indexed by one."
+        },
+        {
+          "name": "SeaM.Pointer.PTy.Value",
+          "why": "What a pointer term of each sort denotes; the type of Term.eval results."
+        },
+        {
+          "name": "SeaM.Pointer.PTy.erase",
+          "why": "The byte sort a pointer sort erases to; the type of the compiled target in the pointer statements."
+        },
+        {
+          "name": "SeaM.Pointer.Value",
+          "why": "A pointer value (base and displacement), the value of the pointer sort."
+        },
+        {
+          "name": "SeaM.Pointer.Environment",
+          "why": "The pointer-source environment the pointer and companion statements quantify over."
+        },
+        {
+          "name": "SeaM.Pointer.EnvRel",
+          "why": "How a source environment relates to a solver environment; a hypothesis of ObsEquiv.compiled and CompanionExpr.compile_correct."
+        },
+        {
+          "name": "SeaM.Pointer.observe",
+          "why": "What a statement compares: the observation of a pointer value (its address) or a plain value."
+        },
+        {
+          "name": "SeaM.Pointer.KeyedEnv",
+          "why": "The keyed-memory environment of companion sources, quantified in CompanionExpr.compile_correct."
+        },
+        {
+          "name": "SeaM.Pointer.KeyedTargetEnv",
+          "why": "The keyed environment of companion targets, quantified in CompanionExpr.sat_iff."
+        },
+        {
+          "name": "SeaM.Pointer.KeyedMemory",
+          "why": "The keyed memory type the two keyed environments are made of."
+        }
+      ]
+    },
+    {
+      "group": "global premises",
+      "why": "Core/Premises definitions: the program premises A-SEP, A-NULL and A-NOWRAP over the accesses of one execution, which rule theorems name as hypotheses and the C++ premise report names as bits. A-INB (Premises.AInb) and UsedDisjoint are not roots: no rule theorem uses them.",
+      "roots": [
+        "SeaM.Premises.AccessKind",
+        "SeaM.Premises.Access",
+        "SeaM.Premises.Access.cell",
+        "SeaM.Premises.AccessSet",
+        "SeaM.Premises.Registry",
+        "SeaM.Premises.Decomposed",
+        "SeaM.Premises.DecomposedSet",
+        "SeaM.Premises.ASep",
+        "SeaM.Premises.ANull",
+        "SeaM.Premises.NoWrap",
+        "SeaM.Premises.ANoWrap",
+        "SeaM.Premises.Covered",
+        {
+          "name": "SeaM.Span",
+          "why": "The cells of an access (Access.cell); A-SEP and Covered are stated with it."
+        },
+        {
+          "name": "SeaM.Obj",
+          "why": "The object record (base, size) a Registry maps provenances to; Decomposed, A-NULL and A-NOWRAP read its fields."
+        }
+      ]
+    },
+    {
+      "group": "contract conditions",
+      "why": "Hypotheses of the initial-word contracts: when a word verdict is valid and a model replays. Like the global premises they are assumptions on the encoder's facts, not evaluators a test can check.",
+      "roots": [
+        "SeaM.InitialWords.Query.VerdictValid",
+        "SeaM.InitialWords.Query.ReplayValid",
+        "SeaM.InitialWords.Query.Uses",
+        "SeaM.Aligned"
+      ]
+    },
+    {
+      "group": "statements",
+      "why": "The theorems whose statements are the claim, and the two equivalence forms they conclude: Target.Equiv for scalar target equations and Pointer.Term.ObsEquiv for pointer rules.",
+      "roots": [
+        {
+          "name": "SeaM.Target.Equiv",
+          "why": "Equivalence of target terms under a premise: the form in which the scalar target equations state their conclusion."
+        },
+        "SeaM.compiled_rewrite_sound",
+        "SeaM.compile_correct",
+        "SeaM.derivation_sound",
+        "SeaM.MapExpr.rewrite_compiled",
+        "SeaM.MapExpr.expand_correct",
+        "SeaM.RangeExpr.lower_correct",
+        "SeaM.Pointer.Term.rewrite_compiled",
+        "SeaM.Pointer.Term.erase_correct",
+        "SeaM.Pointer.Term.compile_correct",
+        {
+          "name": "SeaM.Pointer.Term.ObsEquiv",
+          "why": "The source-level conditional equation that pointer rule theorems conclude and ObsEquiv.compiled transports."
+        },
+        "SeaM.Pointer.Term.ObsEquiv.compiled",
+        "SeaM.Pointer.CompanionExpr.compile_correct",
+        "SeaM.Pointer.CompanionExpr.sat_iff",
+        "SeaM.InitialWords.words_unsat_sound",
+        "SeaM.InitialWords.words_sat_replay",
+        "SeaM.InitialWords.Query.unsat_sound",
+        "SeaM.InitialWords.Query.sat_replay"
+      ]
+    }
+  ],
+  "cut": [
+    {
+      "name": "SeaM.Derivation",
+      "why": "Occurs only as a hypothesis of derivation_sound and compiled_rewrite_sound; the kernel proves their conclusion for every derivation, so its constructors and side conditions are rules-tier statements, not definitions a reader must trust."
+    },
+    {
+      "name": "SeaM.SMapDerivation",
+      "why": "Occurs only as a hypothesis of MapExpr.rewrite_compiled and Pointer.Term.rewrite_compiled; the kernel proves their conclusion for every derivation. RangeDerivation, reached only through its constructor SMapDerivation.range, leaves the manual tier with it and needs no cut entry of its own."
+    }
+  ]
+}

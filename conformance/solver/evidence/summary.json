@@ -1,0 +1,1016 @@
+{
+  "lane": "solver",
+  "syntax": "SeaM.Target",
+  "solver": "z3",
+  "oracles": {
+    "sea-expr-eval": "the C++ Expr -> z3 path (model values)",
+    "z3": "the pinned z3 on SMT-LIB text, (simplify ...)"
+  },
+  "cases": 20512,
+  "cases_sha256": "56abd5b1a7425a42e1ce37030567ff1cc8e022f33a4e7931e02b7ea128b5873a",
+  "mismatches": 0,
+  "exhaustive_widths": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "edge_widths": [
+    8,
+    32,
+    64
+  ],
+  "concat_exhaustive_total_width": 8,
+  "seed": 20261115,
+  "operators": {
+    "add": {
+      "constructor": "SeaM.Target.add",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.add",
+        "SeaM.Target.bv"
+      ],
+      "credits": [
+        "SeaM.Target.add",
+        "SeaM.Target.bv"
+      ],
+      "status": "pass"
+    },
+    "sub": {
+      "constructor": "SeaM.Target.sub",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.sub"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.sub"
+      ],
+      "status": "pass"
+    },
+    "mul": {
+      "constructor": "SeaM.Target.mul",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.mul"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.mul"
+      ],
+      "status": "pass"
+    },
+    "bvAnd": {
+      "constructor": "SeaM.Target.bvAnd",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.bvAnd"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.bvAnd"
+      ],
+      "status": "pass"
+    },
+    "bvOr": {
+      "constructor": "SeaM.Target.bvOr",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.bvOr"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.bvOr"
+      ],
+      "status": "pass"
+    },
+    "bvXor": {
+      "constructor": "SeaM.Target.bvXor",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.bvXor"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.bvXor"
+      ],
+      "status": "pass"
+    },
+    "udiv": {
+      "constructor": "SeaM.Target.udiv",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.udiv"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.udiv"
+      ],
+      "status": "pass"
+    },
+    "sdiv": {
+      "constructor": "SeaM.Target.sdiv",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.sdiv"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.sdiv"
+      ],
+      "status": "pass"
+    },
+    "urem": {
+      "constructor": "SeaM.Target.urem",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.urem"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.urem"
+      ],
+      "status": "pass"
+    },
+    "srem": {
+      "constructor": "SeaM.Target.srem",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.srem"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.srem"
+      ],
+      "status": "pass"
+    },
+    "shl": {
+      "constructor": "SeaM.Target.shl",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.shl"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.shl"
+      ],
+      "status": "pass"
+    },
+    "lshr": {
+      "constructor": "SeaM.Target.lshr",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.lshr"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.lshr"
+      ],
+      "status": "pass"
+    },
+    "ashr": {
+      "constructor": "SeaM.Target.ashr",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.ashr",
+        "SeaM.Target.bv"
+      ],
+      "credits": [
+        "SeaM.Target.ashr",
+        "SeaM.Target.bv"
+      ],
+      "status": "pass"
+    },
+    "zext": {
+      "constructor": "SeaM.Target.zext",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 184,
+      "cases_by_width": {
+        "1": 8,
+        "2": 16,
+        "3": 32,
+        "4": 64,
+        "8": 16,
+        "32": 24,
+        "64": 24
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.zext"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.zext"
+      ],
+      "status": "pass"
+    },
+    "sext": {
+      "constructor": "SeaM.Target.sext",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 184,
+      "cases_by_width": {
+        "1": 8,
+        "2": 16,
+        "3": 32,
+        "4": 64,
+        "8": 16,
+        "32": 24,
+        "64": 24
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.sext"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.sext"
+      ],
+      "status": "pass"
+    },
+    "eq": {
+      "constructor": "SeaM.Target.eq",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.eq"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.eq"
+      ],
+      "status": "pass"
+    },
+    "ne": {
+      "constructor": "SeaM.Target.ne",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.ne"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.ne"
+      ],
+      "status": "pass"
+    },
+    "ult": {
+      "constructor": "SeaM.Target.ult",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.ult"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.ult"
+      ],
+      "status": "pass"
+    },
+    "ule": {
+      "constructor": "SeaM.Target.ule",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.ule"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.ule"
+      ],
+      "status": "pass"
+    },
+    "ugt": {
+      "constructor": "SeaM.Target.ugt",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.ugt"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.ugt"
+      ],
+      "status": "pass"
+    },
+    "uge": {
+      "constructor": "SeaM.Target.uge",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.uge"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.uge"
+      ],
+      "status": "pass"
+    },
+    "slt": {
+      "constructor": "SeaM.Target.slt",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.slt"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.slt"
+      ],
+      "status": "pass"
+    },
+    "sle": {
+      "constructor": "SeaM.Target.sle",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.sle"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.sle"
+      ],
+      "status": "pass"
+    },
+    "sgt": {
+      "constructor": "SeaM.Target.sgt",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.sgt"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.sgt"
+      ],
+      "status": "pass"
+    },
+    "sge": {
+      "constructor": "SeaM.Target.sge",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.sge"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.sge"
+      ],
+      "status": "pass"
+    },
+    "umulNoOverflow": {
+      "constructor": "SeaM.Target.umulNoOverflow",
+      "oracles": [
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.umulNoOverflow"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.umulNoOverflow"
+      ],
+      "status": "pass"
+    },
+    "smulNoOverflow": {
+      "constructor": "SeaM.Target.smulNoOverflow",
+      "oracles": [
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.smulNoOverflow"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.smulNoOverflow"
+      ],
+      "status": "pass"
+    },
+    "smulNoUnderflow": {
+      "constructor": "SeaM.Target.smulNoUnderflow",
+      "oracles": [
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.smulNoUnderflow"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.smulNoUnderflow"
+      ],
+      "status": "pass"
+    },
+    "umulo": {
+      "constructor": null,
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.boolNot",
+        "SeaM.Target.bv",
+        "SeaM.Target.umulNoOverflow"
+      ],
+      "credits": [],
+      "status": "pass"
+    },
+    "smulo": {
+      "constructor": null,
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 532,
+      "cases_by_width": {
+        "1": 4,
+        "2": 16,
+        "3": 64,
+        "4": 256,
+        "8": 64,
+        "32": 64,
+        "64": 64
+      },
+      "lean_constructors": [
+        "SeaM.Target.boolAnd",
+        "SeaM.Target.boolNot",
+        "SeaM.Target.bv",
+        "SeaM.Target.smulNoOverflow",
+        "SeaM.Target.smulNoUnderflow"
+      ],
+      "credits": [],
+      "status": "pass"
+    },
+    "ite": {
+      "constructor": "SeaM.Target.ite",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 1064,
+      "cases_by_width": {
+        "1": 8,
+        "2": 32,
+        "3": 128,
+        "4": 512,
+        "8": 128,
+        "32": 128,
+        "64": 128
+      },
+      "lean_constructors": [
+        "SeaM.Target.bool",
+        "SeaM.Target.bv",
+        "SeaM.Target.ite"
+      ],
+      "credits": [
+        "SeaM.Target.bool",
+        "SeaM.Target.bv",
+        "SeaM.Target.ite"
+      ],
+      "status": "pass"
+    },
+    "extract": {
+      "constructor": "SeaM.Target.extract",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 798,
+      "cases_by_width": {
+        "1": 2,
+        "2": 12,
+        "3": 48,
+        "4": 160,
+        "8": 288,
+        "32": 144,
+        "64": 144
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.extract"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.extract"
+      ],
+      "status": "pass"
+    },
+    "concat": {
+      "constructor": "SeaM.Target.concat",
+      "oracles": [
+        "sea-expr-eval",
+        "z3"
+      ],
+      "cases": 3364,
+      "cases_by_width": {
+        "2": 4,
+        "3": 16,
+        "4": 48,
+        "5": 128,
+        "6": 320,
+        "7": 768,
+        "8": 1888,
+        "32": 96,
+        "64": 96
+      },
+      "lean_constructors": [
+        "SeaM.Target.bv",
+        "SeaM.Target.concat"
+      ],
+      "credits": [
+        "SeaM.Target.bv",
+        "SeaM.Target.concat"
+      ],
+      "status": "pass"
+    },
+    "boolNot": {
+      "constructor": "SeaM.Target.boolNot",
+      "oracles": [
+        "z3"
+      ],
+      "cases": 2,
+      "cases_by_width": {
+        "1": 2
+      },
+      "lean_constructors": [
+        "SeaM.Target.bool",
+        "SeaM.Target.boolNot"
+      ],
+      "credits": [
+        "SeaM.Target.bool",
+        "SeaM.Target.boolNot"
+      ],
+      "status": "pass"
+    },
+    "boolAnd": {
+      "constructor": "SeaM.Target.boolAnd",
+      "oracles": [
+        "z3"
+      ],
+      "cases": 4,
+      "cases_by_width": {
+        "1": 4
+      },
+      "lean_constructors": [
+        "SeaM.Target.bool",
+        "SeaM.Target.boolAnd"
+      ],
+      "credits": [
+        "SeaM.Target.bool",
+        "SeaM.Target.boolAnd"
+      ],
+      "status": "pass"
+    },
+    "boolOr": {
+      "constructor": "SeaM.Target.boolOr",
+      "oracles": [
+        "z3"
+      ],
+      "cases": 4,
+      "cases_by_width": {
+        "1": 4
+      },
+      "lean_constructors": [
+        "SeaM.Target.bool",
+        "SeaM.Target.boolOr"
+      ],
+      "credits": [
+        "SeaM.Target.bool",
+        "SeaM.Target.boolOr"
+      ],
+      "status": "pass"
+    },
+    "boolImpl": {
+      "constructor": "SeaM.Target.boolImpl",
+      "oracles": [
+        "z3"
+      ],
+      "cases": 4,
+      "cases_by_width": {
+        "1": 4
+      },
+      "lean_constructors": [
+        "SeaM.Target.bool",
+        "SeaM.Target.boolImpl"
+      ],
+      "credits": [
+        "SeaM.Target.bool",
+        "SeaM.Target.boolImpl"
+      ],
+      "status": "pass"
+    },
+    "boolEq": {
+      "constructor": "SeaM.Target.boolEq",
+      "oracles": [
+        "z3"
+      ],
+      "cases": 4,
+      "cases_by_width": {
+        "1": 4
+      },
+      "lean_constructors": [
+        "SeaM.Target.bool",
+        "SeaM.Target.boolEq"
+      ],
+      "credits": [
+        "SeaM.Target.bool",
+        "SeaM.Target.boolEq"
+      ],
+      "status": "pass"
+    },
+    "boolNe": {
+      "constructor": "SeaM.Target.boolNe",
+      "oracles": [
+        "z3"
+      ],
+      "cases": 4,
+      "cases_by_width": {
+        "1": 4
+      },
+      "lean_constructors": [
+        "SeaM.Target.bool",
+        "SeaM.Target.boolNe"
+      ],
+      "credits": [
+        "SeaM.Target.bool",
+        "SeaM.Target.boolNe"
+      ],
+      "status": "pass"
+    }
+  },
+  "controls": {
+    "extract-msb-first": {
+      "operator": "extract",
+      "cases": 798,
+      "rejected_by": {
+        "sea-expr-eval": 350,
+        "z3": 350
+      }
+    },
+    "concat-swapped": {
+      "operator": "concat",
+      "cases": 3364,
+      "rejected_by": {
+        "sea-expr-eval": 3249,
+        "z3": 3249
+      }
+    }
+  }
+}

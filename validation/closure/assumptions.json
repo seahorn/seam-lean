@@ -1,0 +1,146 @@
+{
+  "_doc": "Named trust assumptions for the trust ledger (ledger.py). Each entry names a hypothesis that stays assumed: no Lean proof discharges it and no check of the C++ establishes it. `assumes`: what the C++ must satisfy, one line. `breaks`: what would go wrong if it fails. `lean`: the Lean declarations that state it (each must exist under SeaM). `match`: substrings of theorem-map.json / sites.json obligations; every label or site whose obligation contains one of them carries the assumption (at least one must). Fail-closed: every obligation that says `remaining` or `external` (any case), and every site with an obligation but no theorem, must carry an assumption.",
+  "assumptions": {
+    "hash-consing": {
+      "assumes": "One C++ term node has one value: the rules compare atoms and ite arms by node identity in the hash-consed DAG, and the Lean models compare them by a name that must give equal values to equal names.",
+      "breaks": "Two terms with one node id but different values would let a rule identify them.",
+      "lean": [
+        "SeaM.Pointer.AtomEq",
+        "SeaM.Pointer.Names.Sound"
+      ],
+      "match": [
+        "AtomEq",
+        "Names.Sound",
+        "hash-consing"
+      ]
+    },
+    "normalizer-steps": {
+      "assumes": "The C++ normalizers (bv.ac on products, flat on sums) apply only the steps the Lean models apply: flatten, fold numerals, absorb or drop units, sort.",
+      "breaks": "An unmodelled normalizer step that changes a value would make an address compare wrong.",
+      "lean": [
+        "SeaM.Pointer.Term.acMul",
+        "SeaM.MapExpr.normSum"
+      ],
+      "match": [
+        "only the modelled steps"
+      ]
+    },
+    "term-reading": {
+      "assumes": "The Lean term that a theorem reads off a C++ expression is the expression's meaning: the ARM analysis term (ATerm), the view offset of a StoreMap table hit, and the view bases a numeral fold keeps.",
+      "breaks": "A C++ expression whose Lean reading differs would let a proved claim describe another term.",
+      "lean": [
+        "SeaM.Pointer.Arm.ATerm",
+        "SeaM.Pointer.View.view"
+      ],
+      "match": [
+        "the ATerm reading of the C++ Expr",
+        "the view gives lj = b + o",
+        "keeps every leaf's view base"
+      ]
+    },
+    "covered-accesses": {
+      "assumes": "The accesses a premise is read over are the accesses the execution performs, with the provenance of the syntactic view base (a store or range op by a write).",
+      "breaks": "An execution access outside the read access set, or an executed access whose run-time object differs from the view base it is read with, would let A-SEP or A-NULL hold over the read set and fail in the program. The second is view-provenance (at sea-mlir a8ea692 it happens; at 15538fc the decisions read a view base only when it is the pointer's metadata provenance).",
+      "lean": [
+        "SeaM.Premises.Covered"
+      ],
+      "match": [
+        "Remaining external obligation (Covered)",
+        "Covered (accesses executed",
+        "The access-set builder (off convention) is external"
+      ]
+    },
+    "view-provenance": {
+      "assumes": "Every object a SeaM decision reads off a pointer term (the view() base, an ARM leaf provenance, the registered base a size-0 test looks up) is none or the pointer's run-time (metadata) object, the object check-inb checks the access against, and no rewrite changes a pointer's view to another object. At sea-mlir 82b3982 it holds by reading, except through ptr.load-resolve: Rules::prov (SeaMRules.hh:1358-1443) computes the metadata provenance syntactically as sea-lower-fat-pointers gives it (a registered base its object; a node or an observation marker its pointer operand's; an ite the common one of its leaves, else Mixed; from_int, numerals and constants none, size 0 in the lowering; a loaded pointer, from_bits, and a plain bvadd Unknown), the shape of SeaM.Pointer.Object.provO; every object decision reads the object view (Rules::view, :1480-1482: the value view only when provAgrees, :1454-1465, finds its base to be prov's object): cmp.diff-base (:3782-3788, :2561-2566), cmp.size0-vacuous (:3805-3821), R-SKIP (:3270-3272, :5970-5971), the commutes and store-map keys (wow, :5770, :5806), addr.prune-size0 (:2032-2069), decideInPair (:6209); ARM refuses an access whose ARM provenance the prov walk cannot follow to a registered base (armInbGap, :2362-2410, at :3902 and :6247); ite.same keeps a branch only for t == e, or one canonical form with one metadata provenance (prov(t) == prov(e), :5554-5558), one canonical form without canonSum's equation (canonKeepSums(t) == canonKeepSums(e), :5559-5564) and no access the other branch lacks unguarded (:5550-5573; checked in SeaM.Pointer.Object.sim_ite_same_then_canon). canonSum (:846-886) equates a plain bvadd of one registered base or node and integers, Unknown to prov (:1379-1382), with the node it equals, prov Obj b, a step Term.canon does not have. canonKeepSums (:786-843) is canon with every sum canonSum turns into a node wrapped as bvadd(node, 0) (:832-838), a sum again, Unknown as the original; canonNode merges only a node over a node, so a node over such a sum keeps it as its base. Equal canonKeepSums forms are equal Term.canon forms of the Term image, with the plain sums as sum leaves, so, by reading, the branches have one provenance at every position; Lean proves it for the selected leaf of a pointer-sorted branch (provLe_of_canon, every execution; ProvLe is True at bv and bool sorts) and provO_eq_of_canon (static). The case 59f16cb left to a reading, t = ite(c2, node(b, k), X) and e = ite(c2, b + k, X) with X Unknown (one prov, one canonical form, but keeping t gives a leaf b + k the view b), is refused (ite.same-prov-nested-refused), and so is a node over a plain sum (sea-mlir unit test testProvGuard). That canonKeepSums is Term.canon on the Term image is read, not proved. A pointer that ptr.load-resolve rebuilds from loaded bytes (:4864-4869) has the stored pointer's provenance; it is the loaded pointer's run-time object only under ptr-meta-intact or ptr-int-copy-inb (the load-resolve rows carry both; the job does not name ptr-meta-intact when the lowering's zero-root syntactic condition stands in for it, see ptr-meta-intact). A read of a constant array is folded only when its value has no pointer marker: the rewriter and the VC's read without it refuse a marker (seam::constArrayCell, :318-325, for row.const-array and wide.const-array, and OpSem.cpp:634-643), and the sea.load folder (lib/Dialect/Sea/SeaOps.cpp:783-803) folds only a constant value; so no load from a sea.mem.const resolves to a pointer whose bits the constant holds. The 2563aae folder also folded a one-cell load of `sea.mem.const (sea.addr.to_bits p)` to to_bits(p), which a following sea.addr.from_bits resolved to p; 7d234d2 closes it, and canon.fold.load-const-mem creates no provenance. At sea-mlir a8ea692 it did not hold: ite.same fired on equal erased forms, viewSum read a base through an observation marker in a sum over a loaded pointer (with --seam-row-expand=0), and ite.same on the bytes of two stored pointers let load-resolve rebuild the other pointer; each gave wrong unsat answers while check-inb reported a-inb a-sep a-null a-nowrap discharged.",
+      "breaks": "check-inb (CheckInbPass) checks each access against its pointer's metadata object, so it discharges A-SEP, A-NULL and A-NOWRAP over the accesses labelled with metadata objects; a decision that reads another object (cmp.diff-base, an ARM cross-base skip, a size-0 prune) rests on a premise over the view accesses that no check establishes, and the answer can be a wrong unsat. The guards that make it hold at 59f16cb are C++ read against the Lean shapes, not proved of the C++.",
+      "lean": [
+        "SeaM.Pointer.View.view",
+        "SeaM.Pointer.View.accesses",
+        "SeaM.Pointer.Object.provO"
+      ],
+      "match": [
+        "view-provenance"
+      ]
+    },
+    "ptr-meta-intact": {
+      "assumes": "A pointer loaded from memory carries the metadata (offset and size companions) of the pointer whose bytes the cell holds, the pointer ptr.load-resolve rebuilds from them (sea-mlir 59f16cb: lib/Transforms/LowerFatPointers.cpp:44-62; docs/design/CheckInb.md, \"Stale pointer metadata\"). Named by the check-inb job in check-inb.discharges under= when a bounds check (--ptr-meta-addr=off, the default) or the program's own query (in either mode) reads a loaded pointer's metadata without the address check and the program does not establish it by syntax (PtrMetaCounts::restsOnMetaIntact and metaIntactBySyntax, include/sea/Transforms/Passes.h:358-371, counted at LowerFatPointers.cpp:543-544 and :562-575; CheckInbJob.h:806-814). By syntax: with zero root companions (--ptr-meta-root=zero, the default since 59f16cb; LowerFatPointers.cpp:63-96, :594-609) and no integer write (a store of an integer, memset, memhavoc, fill) and no partial pointer write into a pointer-holding memory (counted by def-use class, :298-340), a cell's companions are those of the whole pointer stored at its address whose bytes it holds, or (0, 0), the metadata of a pointer made from an integer, which fails every bounds check of a non-empty access; the job then names neither this assumption nor ptr-int-copy-inb and reports check-inb.ptr-meta intact=syntax (CheckInbJob.h:730-745; sea-vc prints vc.ptr-meta-root). That argument is the lowering's, read and not proved in Lean, and rests on the align annotations of the aligned pointer stores and memmoves. As every front-end annotation (align, GEP inbounds, nsw / nuw), sea-mlir trusts them: their use is counted, never named in under=; the visible dependence is the aligned-ptr-writes= count on the check-inb.ptr-meta line (CheckInbJob.h:723-729) and the vc.ptr-meta-root line (sea-vc.cpp:9395-9402), and a --check-align job, which asserts every trusted align (docs/agents/profiles.md:70), discharges them. With --ptr-meta-root=free, or with an integer or partial pointer write, every unchecked query names it. Assumed, not discharged.",
+      "breaks": "An integer write, a pointer store over part of a stored pointer, or, with free root companions, a cell no pointer was stored to leaves metadata that does not belong to the cell's bytes (with zero roots and neither of the first two, a wrong align annotation on a pointer write does): the bounds check of an access through the loaded pointer passes on another object, while --seam resolves the load to the pointer whose bytes were copied, gives it that pointer's provenance and decides by A-SEP on it; the InObject premise of the resolved pointer (Trail.loadGainSelect) is then not established and the answer can be a wrong unsat.",
+      "lean": [
+        "SeaM.Pointer.Object.InObject",
+        "SeaM.Pointer.Object.sim_loadGain_select"
+      ],
+      "match": [
+        "ptr-meta-intact"
+      ]
+    },
+    "ptr-int-copy-inb": {
+      "assumes": "With --ptr-meta-addr=check (a third companion, the address the metadata belongs to; a check of a loaded pointer p is to_int(p) == addr(p) and its bounds, LowerFatPointers.cpp:97-126, :562-572 at sea-mlir 59f16cb): the bytes of a pointer that reach another pointer's cell other than as a whole pointer (copied as integers, or mixed by a pointer store or memmove that may cover part of a stored pointer) are those of a pointer in its object or one past its end, so that, with placement's redzone (lib/Transforms/PlaceStatic.cpp:31-42), bytes equal to the recorded address mean the same object. Named in under= when an address check ran and the program has an integer load from and an integer write into a pointer-holding memory, or a partial pointer write (PtrMetaCounts::restsOnIntCopyInb, Passes.h:372-388; CheckInbJob.h:815-820). The bytes mixed from two in-bounds pointers are [HYP] in the C++ design. Assumed, not discharged.",
+      "breaks": "A pointer outside its object by more than one past its end can have the address of a cell of another object: its bytes copied over a cell pass the address check on the old pointer's metadata, while --seam resolves the load to the copied pointer and decides on its object; the InObject premise of the resolved pointer (Trail.loadGainSelect) is then not established and the answer can be a wrong unsat.",
+      "lean": [
+        "SeaM.Pointer.Object.InObject",
+        "SeaM.Pointer.Object.sim_loadGain_select"
+      ],
+      "match": [
+        "ptr-int-copy-inb"
+      ]
+    },
+    "layout-sides": {
+      "assumes": "Every query part, including each part of a split query, keeps the layout facts ADDR(obj) = base of the registered objects. At sea-mlir 59f16cb the solver boundary conjoins them to each query (SeaOpSem::withLayoutFacts), and --vc-fold-top-eqs then substitutes them away after the Ackermann lowering (FoldTopEqs.cpp::TopConstEliminator::eliminate: SeaM.Boundary.ElimInv.sat_iff, and a model extended by the trail satisfies them, ElimInv.extend_models).",
+      "breaks": "A query part without the layout facts would let a layout decision rest on placements that do not hold in its models.",
+      "lean": [
+        "SeaM.Pointer.View.Placed",
+        "SeaM.Pointer.View.placed_of_models"
+      ],
+      "match": [
+        "keeps the layout facts",
+        "keep the layout facts",
+        "Placed (LAYOUT of the registered bases) and view-provenance remain"
+      ]
+    },
+    "tail-fresh": {
+      "assumes": "The tail constant constName(a) + \"!free\" that ConstArrayDefs introduces is a constant of its own; the C++ does not check the name.",
+      "breaks": "A name collision could make the inlined query unsat while the original is sat: a wrong unsat answer.",
+      "lean": [
+        "SeaM.Boundary.ConstArrayDefs.TailFresh"
+      ],
+      "match": [
+        "TailFresh"
+      ]
+    },
+    "ackermann-pair-loop": {
+      "assumes": "The Ackermann lowering visits every pair of reads of one array and constrains each pair that no test drops.",
+      "breaks": "A skipped pair could leave a sat model inconsistent: a spurious counterexample. Unsat stays sound without it.",
+      "lean": [
+        "SeaM.Boundary.Ackermann.Covered"
+      ],
+      "match": [
+        "pairs no test dropped",
+        "every pair no test drops"
+      ]
+    },
+    "check-inb-job": {
+      "assumes": "An unsat --check-inb job establishes A-INB for every access of every execution: CheckInbPass asserts each access's bounds against the pointer's run-time (metadata) object, the split into parts and the job's verdict are sound, and placement makes the used objects disjoint and fitting.",
+      "breaks": "A missed or wrong bounds check would let the job report A-INB as discharged while an execution violates it. Even with every check right, the job discharges A-SEP, A-NULL and A-NOWRAP only over the accesses labelled with each pointer's metadata object; a --seam answer that decides by a view naming another object rests on premises the job does not establish (view-provenance), and the metadata of a loaded pointer is the stored pointer's only under ptr-meta-intact or ptr-int-copy-inb, which the job reports in under=, except in the zero-root syntactic case (metaIntactBySyntax, Passes.h:368-371), where it names neither and reports check-inb.ptr-meta intact=syntax.",
+      "lean": [
+        "SeaM.Premises.AInb",
+        "SeaM.Premises.UsedDisjoint"
+      ],
+      "match": [
+        "the CheckInb instrumentation"
+      ]
+    },
+    "boundary-target-reading": {
+      "assumes": "The C++ solver query (the conjuncts of a hash-consed Expr after the boundary) is read as a list of Target conjuncts; node identity, flattening and deduplication of conjuncts, and boolop::land are not modelled. The reading is the query's meaning: the Target list holds in exactly the models of the Expr. TopEqFolder::fold reads the query before the boundary the same way: its meaning is that of its boundary translation (solverTerm); the SeaM nodes Target lacks (wide accesses, store-maps, memory-operation terms, pointer operators and observation markers) translate compositionally, so each has a value that is a function of its children's, as every Target node has; PTR_SEGMENT(k, a) has terminal children and translates to its twin constant obj.k, a leaf.",
+      "breaks": "A query whose Target reading differs from the Expr (a conjunct lost or merged by flattening or deduplication, a node shared with another meaning) would let the Ackermann, const-array, model-trail and fold theorems describe another query. Equality of terms by node identity is the separate hash-consing assumption.",
+      "lean": [
+        "SeaM.Boundary.Ackermann.Covered",
+        "SeaM.Boundary.ConstArrayDefs.Lowers",
+        "SeaM.Boundary.ElimInv.sat_iff",
+        "SeaM.Boundary.FoldTop.TrailRun.iff"
+      ],
+      "match": [
+        "boundary-target-reading"
+      ]
+    }
+  }
+}

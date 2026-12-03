@@ -1,0 +1,58 @@
+# The checks of every change: `pre-commit run --all-files` runs them
+# locally, the `lint` job of .github/workflows/ci.yml runs them on pull
+# requests and pushes. Kept light: whitespace and final newlines, YAML /
+# TOML / JSON syntax, the workflows (actionlint), licensing (SPDX headers,
+# REUSE) and the privacy check. Lean is checked by `lake build`, not here.
+# Hooks are pinned by commit (`# frozen:` is the tag); update them with
+# `pre-commit autoupdate --freeze` and review the diff.
+# Not taken from sea-bed's config: ruff (the tree has pre-existing
+# findings), shellcheck (there are no shell scripts) and
+# check-added-large-files (summary.json is over 1 MB).
+#
+# The license texts are excluded everywhere.
+minimum_pre_commit_version: "3.2.0"
+exclude: ^(LICENSES/|LICENSE$)
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^(m3/programs/.*\.mlir|validation/mfill/.*\.json)$
+      # Kept byte for byte: the m3 programs, whose SHA-256 the replay
+      # evidence records (m3/evidence), and captured tool output.
+      - id: end-of-file-fixer
+        exclude: ^(m3/programs/.*\.mlir|validation/mfill/.*\.json)$
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+        args: [--fix=lf]
+
+  - repo: https://github.com/Mateusz-Grzelinski/actionlint-py
+    rev: 805f85e558841bf4d852335e036b33d2b26be1cc # frozen: v1.7.12.25
+    hooks:
+      - id: actionlint
+
+  - repo: https://github.com/fsfe/reuse-tool
+    rev: ea739bff9c6daa1c4c8a5c5dfd069f3fb0374728 # frozen: v6.3.0
+    hooks:
+      - id: reuse
+
+  - repo: local
+    hooks:
+      - id: spdx
+        name: SPDX headers (utils/spdx.py)
+        entry: python3 utils/spdx.py --check
+        language: system
+        pass_filenames: false
+        always_run: true
+      # Generic patterns only, unless the checkout has an untracked
+      # .privacy-terms file or SEA_PRIVACY_TERMS names one.
+      - id: privacy
+        name: privacy check (utils/privacy-check.py)
+        entry: python3 utils/privacy-check.py
+        language: system
+        pass_filenames: false
+        always_run: true

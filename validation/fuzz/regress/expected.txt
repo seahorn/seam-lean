@@ -1,0 +1,12 @@
+# file                         variant  class           tag (nowrap_ok / gap / known)
+rstride-oob-entry.mlir         stride   BUG             known=rstride-entry-oob
+absorbk-rstride.mlir           stride   BUG             known=rstride-absorb-k
+kind-mirror.mlir               seam     EXPECTED        -
+arm-nodebase.mlir              lower    NO-CANDIDATE    -
+absolute-base-view.mlir        seam     CHECK-GAP       known=absolute-base-node
+arm-nodebase-inbounds.mlir     lower    NO-CANDIDATE    -
+ite-alternative-oob.mlir       seam     EXPECTED        -
+symbolic-offset-oob.mlir       seam     CHECK-GAP       gap=symbolic
+drop-havoc-reread.mlir         lower-only NO-CANDIDATE   -
+drop-havoc-xprov-read.mlir     lower-only CHECK-GAP      gap=numeral
+drop-havoc-oob-range.mlir      lower    CHECK-GAP       known=drop-havoc-oob-range

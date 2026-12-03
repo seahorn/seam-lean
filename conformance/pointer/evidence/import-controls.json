@@ -1,0 +1,26 @@
+[
+  {
+    "control": "schema",
+    "rejected": "expected schema 5 without A-INB assumptions"
+  },
+  {
+    "control": "ainb",
+    "rejected": "expected schema 5 without A-INB assumptions"
+  },
+  {
+    "control": "unknown-node",
+    "rejected": "unsupported node unsupported"
+  },
+  {
+    "control": "unbound-source",
+    "rejected": "missing input binding: nd.0_0"
+  },
+  {
+    "control": "pointer-width",
+    "rejected": "pointer address width mismatch"
+  },
+  {
+    "control": "name-collision",
+    "rejected": "symbol name collision"
+  }
+]

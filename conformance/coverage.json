@@ -1,0 +1,756 @@
+{
+  "description": "Data of the conformance coverage gate (conformance/coverage.py, `just conformance-coverage`). Lanes: how the suite imports C++ exports into Lean, the constructors each export operator becomes, and the Lean translations applied to every imported root. Roots: how each definition root of audit/conformance.json is exercised (theorem roots are bridges and need no entry). Awaiting evidence: the conformance-tier constructors that no conformance case contains yet. They are unaudited until conformance testing for them exists and is agreed adequate; they are not on the reading list. The gate fails on a constructor that is neither covered nor listed, and on a listed constructor that is covered.",
+  "evidence": "conformance/pointer/evidence/summary.json",
+  "evidence_limits": "The committed evidence has the per-root form: for each compared root (integer and address results), the Lean constructors the importer emits, apart from side conditions and probes. Memory-sorted roots are not compared, so constructors that occur only under them, such as StoreMaps, are not credited. The erased lane credits MapExpr.constMem and MapExpr.store from the input memory images the importer writes as terms; they encode inputs, not exported terms. The gate still reads the older coarse form (operators per run) if evidence in that form is committed.",
+  "solver_evidence": {
+    "file": "conformance/solver/evidence/summary.json",
+    "lane": "solver",
+    "syntax": "SeaM.Target",
+    "generator": "conformance/solver/cases.py",
+    "why": "The solver lane (conformance/solver) applies each Target constructor to literal operands and compares Target.eval with up to two oracles: sea-expr-eval (the C++ Expr -> z3 path, for the bit-vector constructors) and the pinned z3 on SMT-LIB text (every constructor; the only oracle for the Boolean connectives, which sea-expr-eval lacks). It credits the Lean constructors of the terms of each passing operator directly, with the oracles that checked them; no translation applies. The gate regenerates the cases and fails if the evidence no longer matches them."
+  },
+  "lanes": {
+    "raw": {
+      "why": "Raw exports (schema 2 or 3; the terms are the same) imported as Pointer.Term; the suite evaluates each root with Term.eval, its erasure with MapExpr.eval, and its lowering erase.expand.lower with Target.eval. Lowering (RangeExpr.lower, compile at the leaves) yields the Target term the suite evaluates.",
+      "field": "constructors",
+      "importer": "validation/import_export.py",
+      "schema": 2,
+      "syntax": "SeaM.Pointer.Term",
+      "translations": [
+        "SeaM.Pointer.Term.erase",
+        "SeaM.Pointer.Entries.erase",
+        "SeaM.Pointer.Indices.erase",
+        "SeaM.MapExpr.expand",
+        "SeaM.MapEntries.expand",
+        "SeaM.RangeExpr.lower",
+        "SeaM.compile"
+      ],
+      "ops": {
+        "bv": [
+          "SeaM.Pointer.Term.bv"
+        ],
+        "bool": [
+          "SeaM.Pointer.Term.bool"
+        ],
+        "var": [
+          "SeaM.Pointer.Term.var"
+        ],
+        "add": [
+          "SeaM.Pointer.Term.add"
+        ],
+        "sub": [
+          "SeaM.Pointer.Term.sub"
+        ],
+        "mul": [
+          "SeaM.Pointer.Term.mul"
+        ],
+        "concat": [
+          "SeaM.Pointer.Term.concat"
+        ],
+        "eq": [],
+        "ult": [
+          "SeaM.Pointer.Term.ult"
+        ],
+        "select": [
+          "SeaM.Pointer.Term.select"
+        ],
+        "constMem": [
+          "SeaM.Pointer.Term.constMem"
+        ],
+        "store": [
+          "SeaM.Pointer.Term.store"
+        ],
+        "ite": [
+          "SeaM.Pointer.Term.ite"
+        ],
+        "mset": [
+          "SeaM.Pointer.Term.mset"
+        ],
+        "mcopy": [
+          "SeaM.Pointer.Term.mcopy"
+        ],
+        "mhavoc": [
+          "SeaM.Pointer.Term.mhavoc"
+        ],
+        "mfill": [
+          "SeaM.Pointer.Term.mfill"
+        ],
+        "addr": [
+          "SeaM.Pointer.Term.addr"
+        ],
+        "toInt": [
+          "SeaM.Pointer.Term.toInt"
+        ],
+        "toBits": [
+          "SeaM.Pointer.Term.toBits"
+        ],
+        "fromInt": [
+          "SeaM.Pointer.Term.fromInt"
+        ],
+        "fromBits": [
+          "SeaM.Pointer.Term.fromBits"
+        ],
+        "diff": [
+          "SeaM.Pointer.Term.diff"
+        ],
+        "ptrEq": [
+          "SeaM.Pointer.Term.ptrEq"
+        ],
+        "unitOverlap": [
+          "SeaM.Pointer.Term.unitOverlap"
+        ],
+        "extract": [
+          "SeaM.Pointer.Term.extract"
+        ],
+        "wselect": [
+          "SeaM.Pointer.Term.wselect"
+        ],
+        "wstore": [
+          "SeaM.Pointer.Term.wstore"
+        ],
+        "and": [
+          "SeaM.Pointer.Term.boolAnd"
+        ],
+        "or": [
+          "SeaM.Pointer.Term.boolOr"
+        ],
+        "not": [
+          "SeaM.Pointer.Term.boolNot"
+        ],
+        "ule": [
+          "SeaM.Pointer.Term.ule"
+        ],
+        "slt": [
+          "SeaM.Pointer.Term.slt"
+        ],
+        "sle": [
+          "SeaM.Pointer.Term.sle"
+        ],
+        "zext": [
+          "SeaM.Pointer.Term.zext"
+        ],
+        "sext": [
+          "SeaM.Pointer.Term.sext"
+        ],
+        "smap": [
+          "SeaM.Pointer.Term.smap",
+          "SeaM.Pointer.Entries.nil"
+        ],
+        "index": [
+          "SeaM.Pointer.Term.index",
+          "SeaM.Pointer.Indices.nil"
+        ],
+        "offset": [
+          "SeaM.Pointer.Term.offset",
+          "SeaM.Pointer.Indices.nil"
+        ],
+        "ne": [],
+        "ugt": [
+          "SeaM.Pointer.Term.ugt"
+        ],
+        "uge": [
+          "SeaM.Pointer.Term.uge"
+        ],
+        "sgt": [
+          "SeaM.Pointer.Term.sgt"
+        ],
+        "sge": [
+          "SeaM.Pointer.Term.sge"
+        ],
+        "udiv": [
+          "SeaM.Pointer.Term.udiv"
+        ],
+        "sdiv": [
+          "SeaM.Pointer.Term.sdiv"
+        ],
+        "urem": [
+          "SeaM.Pointer.Term.urem"
+        ],
+        "srem": [
+          "SeaM.Pointer.Term.srem"
+        ],
+        "bvand": [
+          "SeaM.Pointer.Term.bvAnd"
+        ],
+        "bvor": [
+          "SeaM.Pointer.Term.bvOr"
+        ],
+        "bvxor": [
+          "SeaM.Pointer.Term.bvXor"
+        ],
+        "shl": [
+          "SeaM.Pointer.Term.shl"
+        ],
+        "lshr": [
+          "SeaM.Pointer.Term.lshr"
+        ],
+        "ashr": [
+          "SeaM.Pointer.Term.ashr"
+        ],
+        "umul_no_overflow": [
+          "SeaM.Pointer.Term.umulNoOverflow"
+        ],
+        "smul_no_overflow": [
+          "SeaM.Pointer.Term.smulNoOverflow"
+        ],
+        "smul_no_underflow": [
+          "SeaM.Pointer.Term.smulNoUnderflow"
+        ],
+        "implies": [
+          "SeaM.Pointer.Term.boolImpl"
+        ]
+      },
+      "lean_field": "lean_constructors"
+    },
+    "erased": {
+      "why": "Schema 1 production-erased exports imported as MapExpr with concrete sources substituted; the suite evaluates each root with MapExpr.eval and applies no translation.",
+      "field": "erased_constructors",
+      "importer": "validation/import_erased.py",
+      "schema": 1,
+      "syntax": "SeaM.MapExpr",
+      "translations": [],
+      "ops": {
+        "bv": [
+          "SeaM.MapExpr.core",
+          "SeaM.Expr.bv"
+        ],
+        "bool": [
+          "SeaM.MapExpr.core",
+          "SeaM.Expr.bool"
+        ],
+        "var": [
+          "SeaM.MapExpr.core",
+          "SeaM.Expr.bv"
+        ],
+        "add": [
+          "SeaM.MapExpr.add"
+        ],
+        "sub": [
+          "SeaM.MapExpr.sub"
+        ],
+        "mul": [
+          "SeaM.MapExpr.mul"
+        ],
+        "concat": [
+          "SeaM.MapExpr.concat"
+        ],
+        "eq": [],
+        "ult": [
+          "SeaM.MapExpr.ult"
+        ],
+        "select": [
+          "SeaM.MapExpr.select"
+        ],
+        "constMem": [
+          "SeaM.MapExpr.constMem"
+        ],
+        "store": [
+          "SeaM.MapExpr.store"
+        ],
+        "ite": [
+          "SeaM.MapExpr.ite"
+        ],
+        "mset": [
+          "SeaM.MapExpr.mset"
+        ],
+        "mcopy": [
+          "SeaM.MapExpr.mcopy"
+        ],
+        "mhavoc": [
+          "SeaM.MapExpr.mhavoc"
+        ],
+        "mfill": [
+          "SeaM.MapExpr.mfill"
+        ],
+        "extract": [
+          "SeaM.MapExpr.extract"
+        ],
+        "wselect": [
+          "SeaM.MapExpr.wselect"
+        ],
+        "wstore": [
+          "SeaM.MapExpr.wstore"
+        ],
+        "and": [
+          "SeaM.MapExpr.boolAnd"
+        ],
+        "or": [
+          "SeaM.MapExpr.boolOr"
+        ],
+        "not": [
+          "SeaM.MapExpr.boolNot"
+        ],
+        "smap": [
+          "SeaM.MapExpr.smap",
+          "SeaM.MapEntries.nil"
+        ],
+        "ule": [
+          "SeaM.MapExpr.ule"
+        ],
+        "slt": [
+          "SeaM.MapExpr.slt"
+        ],
+        "sle": [
+          "SeaM.MapExpr.sle"
+        ],
+        "zext": [
+          "SeaM.MapExpr.zext"
+        ],
+        "sext": [
+          "SeaM.MapExpr.sext"
+        ],
+        "ne": [],
+        "ugt": [
+          "SeaM.MapExpr.ugt"
+        ],
+        "uge": [
+          "SeaM.MapExpr.uge"
+        ],
+        "sgt": [
+          "SeaM.MapExpr.sgt"
+        ],
+        "sge": [
+          "SeaM.MapExpr.sge"
+        ],
+        "udiv": [
+          "SeaM.MapExpr.udiv"
+        ],
+        "sdiv": [
+          "SeaM.MapExpr.sdiv"
+        ],
+        "urem": [
+          "SeaM.MapExpr.urem"
+        ],
+        "srem": [
+          "SeaM.MapExpr.srem"
+        ],
+        "bvand": [
+          "SeaM.MapExpr.bvAnd"
+        ],
+        "bvor": [
+          "SeaM.MapExpr.bvOr"
+        ],
+        "bvxor": [
+          "SeaM.MapExpr.bvXor"
+        ],
+        "shl": [
+          "SeaM.MapExpr.shl"
+        ],
+        "lshr": [
+          "SeaM.MapExpr.lshr"
+        ],
+        "ashr": [
+          "SeaM.MapExpr.ashr"
+        ],
+        "umul_no_overflow": [
+          "SeaM.MapExpr.umulNoOverflow"
+        ],
+        "smul_no_overflow": [
+          "SeaM.MapExpr.smulNoOverflow"
+        ],
+        "smul_no_underflow": [
+          "SeaM.MapExpr.smulNoUnderflow"
+        ],
+        "implies": [
+          "SeaM.MapExpr.boolImpl"
+        ]
+      },
+      "lean_field": "erased_lean_constructors"
+    }
+  },
+  "roots": {
+    "SeaM.Pointer.Term.eval": {
+      "executed": {
+        "file": "validation/import_export.py",
+        "emits": "({name}.eval env)"
+      }
+    },
+    "SeaM.Pointer.Term.erase": {
+      "executed": {
+        "file": "validation/import_export.py",
+        "emits": "{name}.erase.eval (eraseEnv env)"
+      }
+    },
+    "SeaM.MapExpr.eval": {
+      "executed": {
+        "file": "validation/import_erased.py",
+        "emits": "({name}.eval env)"
+      }
+    },
+    "SeaM.MapExpr.expand": {
+      "executed": {
+        "file": "validation/import_export.py",
+        "emits": "{name}.erase.expand.lower.eval (eraseEnv env)"
+      }
+    },
+    "SeaM.RangeExpr.lower": {
+      "executed": {
+        "file": "validation/import_export.py",
+        "emits": "{name}.erase.expand.lower.eval (eraseEnv env)"
+      }
+    },
+    "SeaM.MapExpr.compileObservation": {
+      "via": [
+        "SeaM.MapExpr.expand",
+        "SeaM.RangeExpr.lower"
+      ],
+      "why": "expand, then lower on scalar sorts: the composition the suite evaluates."
+    },
+    "SeaM.RangeExpr.eval": {
+      "bridge": [
+        "SeaM.RangeExpr.lower_correct"
+      ],
+      "why": "The suite lowers expanded terms and never evaluates a RangeExpr; lower_correct relates the two for every term."
+    },
+    "SeaM.Expr.eval": {
+      "called_by": [
+        "SeaM.MapExpr.eval"
+      ],
+      "why": "Reached through MapExpr.core; the constructor coverage of Expr shows which leaves occur."
+    },
+    "SeaM.compile": {
+      "called_by": [
+        "SeaM.RangeExpr.lower"
+      ],
+      "why": "Reached through RangeExpr.core; the constructor coverage of Expr shows which leaves occur."
+    },
+    "SeaM.StoreMap.eval": {
+      "bridge": [
+        "SeaM.StoreMap.eval_toRecursive"
+      ],
+      "why": "Not executed; eval_toRecursive states StoreMap.eval q = MapExpr.eval of the recursive map q.toRecursive, for every q."
+    },
+    "SeaM.SMapList.eval": {
+      "called_by": [
+        "SeaM.StoreMap.eval"
+      ],
+      "why": "StoreMap.eval is SMapList.eval on the map's entries, base and memory, so the StoreMap.eval bridge pins it on every StoreMap."
+    },
+    "SeaM.Pointer.KeyedExpr.eval": {
+      "awaiting": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+      "lane": "companion"
+    },
+    "SeaM.Pointer.KeyedExpr.compileRead": {
+      "awaiting": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+      "lane": "companion"
+    },
+    "SeaM.Pointer.CompanionExpr.eval": {
+      "awaiting": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+      "lane": "companion"
+    },
+    "SeaM.Pointer.CompanionExpr.compile": {
+      "awaiting": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+      "lane": "companion"
+    },
+    "SeaM.InitialWords.encode": {
+      "awaiting": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+      "lane": "initial-words"
+    },
+    "SeaM.InitialWords.decode": {
+      "awaiting": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+      "lane": "initial-words"
+    },
+    "SeaM.Target.eval": {
+      "executed": {
+        "file": "validation/import_export.py",
+        "emits": "{name}.erase.expand.lower.eval (eraseEnv env)"
+      }
+    },
+    "SeaM.Target.readBytes": {
+      "called_by": [
+        "SeaM.RangeExpr.lower"
+      ]
+    },
+    "SeaM.Target.writeBytes": {
+      "called_by": [
+        "SeaM.RangeExpr.lower"
+      ]
+    },
+    "SeaM.Pointer.eraseEnv": {
+      "executed": {
+        "file": "validation/import_export.py",
+        "emits": "(eraseEnv env)"
+      }
+    },
+    "SeaM.readWide": {
+      "called_by": [
+        "SeaM.Pointer.Term.eval"
+      ]
+    },
+    "SeaM.writeWide": {
+      "called_by": [
+        "SeaM.Pointer.Term.eval"
+      ]
+    },
+    "SeaM.storeByte": {
+      "called_by": [
+        "SeaM.MapExpr.eval"
+      ]
+    },
+    "SeaM.packLE": {
+      "called_by": [
+        "SeaM.Pointer.Term.eval"
+      ]
+    },
+    "SeaM.byte": {
+      "called_by": [
+        "SeaM.Pointer.Term.eval"
+      ]
+    },
+    "SeaM.offset": {
+      "called_by": [
+        "SeaM.Pointer.Term.eval"
+      ]
+    },
+    "SeaM.storeBytes": {
+      "awaiting": "No conformance check evaluates it: the suite's wide stores go through writeWide.",
+      "lane": "memory"
+    },
+    "SeaM.Width.one": {
+      "awaiting": "No conformance check exercises it: objects and premise predicates are not evaluated by the suite.",
+      "lane": "memory"
+    },
+    "SeaM.distance": {
+      "awaiting": "No conformance check exercises it: objects and premise predicates are not evaluated by the suite.",
+      "lane": "memory"
+    },
+    "SeaM.Separate": {
+      "awaiting": "No conformance check exercises it: objects and premise predicates are not evaluated by the suite.",
+      "lane": "memory"
+    },
+    "SeaM.Obj.contains": {
+      "awaiting": "No conformance check exercises it: objects and premise predicates are not evaluated by the suite.",
+      "lane": "memory"
+    },
+    "SeaM.Obj.fits": {
+      "awaiting": "No conformance check exercises it: objects and premise predicates are not evaluated by the suite.",
+      "lane": "memory"
+    },
+    "SeaM.Obj.linearContains": {
+      "awaiting": "No conformance check exercises it: objects and premise predicates are not evaluated by the suite.",
+      "lane": "memory"
+    },
+    "SeaM.Obj.inBounds": {
+      "awaiting": "No conformance check exercises it: objects and premise predicates are not evaluated by the suite.",
+      "lane": "memory"
+    },
+    "SeaM.rangeCond": {
+      "awaiting": "No conformance check exercises it: objects and premise predicates are not evaluated by the suite.",
+      "lane": "memory"
+    },
+    "SeaM.RegistryDisjoint": {
+      "awaiting": "No conformance check exercises it: objects and premise predicates are not evaluated by the suite.",
+      "lane": "memory"
+    },
+    "SeaM.Pointer.CompanionTarget.eval": {
+      "awaiting": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+      "lane": "companion"
+    },
+    "SeaM.Pointer.KeyedReadTarget.eval": {
+      "awaiting": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+      "lane": "companion"
+    },
+    "SeaM.Pointer.eraseKeyedEnv": {
+      "awaiting": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+      "lane": "companion"
+    },
+    "SeaM.InitialWords.Query.source": {
+      "awaiting": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+      "lane": "initial-words"
+    },
+    "SeaM.InitialWords.Query.target": {
+      "awaiting": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+      "lane": "initial-words"
+    },
+    "SeaM.InitialWords.evalRead": {
+      "awaiting": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+      "lane": "initial-words"
+    },
+    "SeaM.InitialWords.Words": {
+      "awaiting": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+      "lane": "initial-words"
+    },
+    "SeaM.InitialWords.replayMemory": {
+      "awaiting": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+      "lane": "initial-words"
+    },
+    "SeaM.RangeLowered": {
+      "called_by": [
+        "SeaM.RangeExpr.lower"
+      ],
+      "why": "The type of lowered terms, computed inside RangeExpr.lower."
+    },
+    "SeaM.RangeLowered.Rel": {
+      "bridge": [
+        "SeaM.RangeExpr.lower_correct"
+      ],
+      "why": "lower_correct states Rel between every lowered term and its value."
+    }
+  },
+  "awaiting_evidence": {
+    "solver": {
+      "why": "To be validated against the solver: target terms, their meaning (Target.eval) and the lowering of core expressions into them.",
+      "constructors": {
+        "SeaM.Expr.add": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.ashr": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.awselect": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.awstore": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.boolAnd": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.boolEq": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.boolImpl": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.boolNe": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.boolNot": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.boolOr": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.bvAnd": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.bvOr": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.bvXor": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.cast": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.concat": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.constMem": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.eq": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.extract": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.ite": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.lshr": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.mul": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.ne": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.sdiv": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.select": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.sext": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.sge": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.sgt": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.shl": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.sle": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.slt": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.smulNoOverflow": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.smulNoUnderflow": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.srem": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.store": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.sub": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.udiv": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.uge": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.ugt": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.ule": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.ult": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.umulNoOverflow": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.urem": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.wselect": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.wstore": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Expr.zext": "The pointer pipeline reaches Expr only at leaves: Term.erase and the erased importer put var, bool and bv under MapExpr.core, and expansion keeps them under RangeExpr.core. No importer emits a compound Expr.",
+        "SeaM.Target.cast": "Target.cast retypes a term along a width equality and leaves its value unchanged; the C++ Expr language has no counterpart (sea-expr-eval has no identity or retype line), so the solver lane has nothing to compare it with.",
+        "SeaM.Target.constMem": "The solver lane (conformance/solver) checks bit-vector and Boolean terms only: sea-expr-eval builds closed bit-vector terms and has no array or memory sort. No conformance case lowers a term to this target constructor.",
+        "SeaM.Target.select": "The solver lane (conformance/solver) checks bit-vector and Boolean terms only: sea-expr-eval builds closed bit-vector terms and has no array or memory sort. Lowering builds it through RangeLowered.embed (memory variables read through select), which the image step does not unfold; under-credited, not untested in fact.",
+        "SeaM.Target.store": "The solver lane (conformance/solver) checks bit-vector and Boolean terms only: sea-expr-eval builds closed bit-vector terms and has no array or memory sort. No conformance case lowers a term to this target constructor."
+      }
+    },
+    "memory": {
+      "why": "To be validated against sea-run: byte memory, widths, objects and flat StoreMaps.",
+      "constructors": {
+        "SeaM.StoreMap.mk": "No importer builds a flat StoreMap. StoreMap.eval is tied to MapExpr.eval by StoreMap.eval_toRecursive (see roots).",
+        "SeaM.Width.mk": "A width is a numeral with bounds; no importer builds one as a term (the importers write it as an anonymous constructor the evidence does not record)."
+      }
+    },
+    "pointer": {
+      "why": "To be validated by the pointer suite (conformance/pointer): exported pointer terms and index flags.",
+      "constructors": {
+        "SeaM.Expr.bool": "The leaf the erasure of Term.bool and the erased importer's bool node put under MapExpr.core; no compared root of the committed pointer evidence contains a Boolean literal (see SeaM.Pointer.Term.bool).",
+        "SeaM.MapEntries.cons": "StoreMaps occur only in memory-sorted roots and in load probes. The suite compares integer and address roots, and the per-root evidence records only those roots. It would also follow from Entries.cons through Entries.erase.",
+        "SeaM.MapEntries.nil": "StoreMaps occur only in memory-sorted roots and in load probes. The suite compares integer and address roots, and the per-root evidence records only those roots.",
+        "SeaM.MapExpr.boolEq": "The erasure of Term.boolEq, which awaits evidence; no erased-lane run met the eq (Boolean operands) operator.",
+        "SeaM.MapExpr.boolImpl": "The erasure of Term.boolImpl, which awaits evidence; no erased-lane run met the implies operator.",
+        "SeaM.MapExpr.boolNe": "The erasure of Term.boolNe, which awaits evidence; no erased-lane run met the ne (Boolean operands) operator.",
+        "SeaM.MapExpr.cast": "No importer emits cast, and Term.cast, its erasure source, awaits evidence.",
+        "SeaM.MapExpr.mfill": "The erasure of Term.mfill, which awaits evidence; sea-mlir v0.6.1 translates a fill read at the solver boundary, so no erased form it exports contains mfill (only the schema-1 importer, import_erased.py, translates the node).",
+        "SeaM.MapExpr.smap": "StoreMaps occur only in memory-sorted roots and in load probes. The suite compares integer and address roots, and the per-root evidence records only those roots.",
+        "SeaM.Pointer.Entries.cons": "StoreMaps occur only in memory-sorted roots and in load probes. The suite compares integer and address roots, and the per-root evidence records only those roots.",
+        "SeaM.Pointer.Entries.nil": "StoreMaps occur only in memory-sorted roots and in load probes. The suite compares integer and address roots, and the per-root evidence records only those roots.",
+        "SeaM.Pointer.IndexFlag.nusw": "No fixture uses an index with the nusw flag.",
+        "SeaM.Pointer.IndexFlag.nuw": "No fixture uses an index with the nuw flag.",
+        "SeaM.Pointer.Term.bool": "No compared root of the committed pointer evidence contains a Boolean literal. Earlier runs credited it only through the importers' former lowering of or and not into ite over literals; the exports put Boolean literals only into firing sides (seen in the seam lanes), which the pointer suite does not compare.",
+        "SeaM.Pointer.Term.boolEq": "No run of the committed pointer evidence met the eq (Boolean operands) operator.",
+        "SeaM.Pointer.Term.boolImpl": "No run of the committed pointer evidence met the implies operator.",
+        "SeaM.Pointer.Term.boolNe": "No run of the committed pointer evidence met the ne (Boolean operands) operator.",
+        "SeaM.Pointer.Term.cast": "The importer has no operator for cast.",
+        "SeaM.Pointer.Term.concat": "No raw-lane run met the concat operator; it occurs only in the erased lane.",
+        "SeaM.Pointer.Term.mfill": "The fill term of sea-mlir v0.6.1 (--seam lanes, schema 5); the importers translate it (validation/test_import_mfill.py), but no conformance case with a sea.mem.fill has run yet.",
+        "SeaM.Pointer.Term.offset": "No run met the offset operator.",
+        "SeaM.Pointer.Term.smap": "StoreMaps occur only in memory-sorted roots and in load probes. The suite compares integer and address roots, and the per-root evidence records only those roots.",
+        "SeaM.RangeExpr.boolEq": "The expansion of MapExpr.boolEq, which awaits evidence.",
+        "SeaM.RangeExpr.boolImpl": "The expansion of MapExpr.boolImpl, which awaits evidence.",
+        "SeaM.RangeExpr.boolNe": "The expansion of MapExpr.boolNe, which awaits evidence.",
+        "SeaM.RangeExpr.cast": "Only raw-lane MapExpr terms are expanded, and MapExpr.cast occurs in no raw-lane erasure.",
+        "SeaM.RangeExpr.concat": "Only raw-lane MapExpr terms are expanded, and MapExpr.concat occurs in no raw-lane erasure.",
+        "SeaM.RangeExpr.mfill": "The expansion of MapExpr.mfill, which awaits evidence.",
+        "SeaM.SMapEntry.mk": "The image of MapEntries.cons under MapEntries.expand; it awaits evidence with it."
+      }
+    },
+    "companion": {
+      "why": "Keyed and companion sources and targets: no shipped conformance check executes them yet.",
+      "constructors": {
+        "SeaM.Pointer.CompanionExpr.boolImpl": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.boolean": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.bvTerm": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.cast": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.concat": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.diff": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.eq": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.extract": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.fromBits": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.index": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.ite": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.mcopy": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.memory": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.mhavoc": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.mset": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.pointer": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.ptrEq": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.read": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.select": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.store": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.toBits": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.unitOverlap": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.wselect": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionExpr.wstore": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionTarget.add": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionTarget.cast": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionTarget.concat": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionTarget.eq": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionTarget.extract": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionTarget.ite": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionTarget.memoryBuild": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionTarget.memoryReader": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionTarget.read": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionTarget.scalar": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionTarget.select": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionTarget.store": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionTarget.sub": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.CompanionTarget.ult": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.KeyedExpr.const": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.KeyedExpr.copy": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.KeyedExpr.ite": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.KeyedExpr.store": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.KeyedExpr.var": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.KeyedReadTarget.ite": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.KeyedReadTarget.read": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped.",
+        "SeaM.Pointer.KeyedReadTarget.scalar": "No shipped conformance check executes it: the companion batches were a pre-release experiment and are not shipped."
+      }
+    },
+    "initial-words": {
+      "why": "To be validated by an initial-word suite: the word encoding and the query language of its contracts.",
+      "constructors": {
+        "SeaM.InitialWords.Query.add": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+        "SeaM.InitialWords.Query.bool": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+        "SeaM.InitialWords.Query.bv": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+        "SeaM.InitialWords.Query.bvar": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+        "SeaM.InitialWords.Query.direct": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+        "SeaM.InitialWords.Query.eq": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+        "SeaM.InitialWords.Query.ite": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+        "SeaM.InitialWords.Query.masked": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+        "SeaM.InitialWords.Query.raw": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+        "SeaM.InitialWords.Query.sliced": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+        "SeaM.InitialWords.Query.vvar": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+        "SeaM.InitialWords.ReadKind.decoded": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits).",
+        "SeaM.InitialWords.ReadKind.direct": "No conformance case exercises InitialWords (conformance/pointer/README.md, Limits)."
+      }
+    }
+  }
+}

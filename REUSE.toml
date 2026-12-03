@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 The seam-lean Authors
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+
+# REUSE.toml: licensing of the files that carry no SPDX header of their
+# own (https://reuse.software/spec-3.3/). Every other file carries the
+# two-line SPDX header; `utils/spdx.py --check` (`just spdx`) checks it,
+# reading the paths below as its exclusions.
+version = 1
+
+# Markdown, YAML and JSON data and configuration (evidence, audit data,
+# the lake manifests), sea programs (conformance cases, m3 programs, fuzz
+# and validation inputs), the generated audit surfaces and their sign-off,
+# the fuzz expectations, the Lean toolchain pins, the license and authors
+# files and the images of docs/assets (the logo and the banner).
+[[annotations]]
+path = [
+  "**.md",
+  "**.yaml",
+  "**.yml",
+  "**.json",
+  "**.mlir",
+  "**lean-toolchain",
+  "audit/surface/*.txt",
+  "audit/manual.accepted",
+  "validation/fuzz/regress/expected.txt",
+  "LICENSE",
+  "AUTHORS",
+  "docs/assets/*.svg",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 The seam-lean Authors"
+SPDX-License-Identifier = "Apache-2.0 WITH LLVM-exception"
+
+# m3 programs adapted from sea-mlir's tests (the first line of each names
+# the source file and commit); sea-mlir has the same license.
+[[annotations]]
+path = [
+  "m3/programs/export-firings.mlir",
+  "m3/programs/memset-fold.mlir",
+  "m3/programs/stride-guarded-premise.mlir",
+  "m3/programs/stride-layout-premise.mlir",
+  "m3/programs/stride-wrap-pos.mlir",
+  "m3/programs/stride-wrap.mlir",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+  "2026 The sea-mlir Authors",
+  "2026 The seam-lean Authors",
+]
+SPDX-License-Identifier = "Apache-2.0 WITH LLVM-exception"

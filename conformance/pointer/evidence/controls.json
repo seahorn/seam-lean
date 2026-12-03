@@ -1,0 +1,30 @@
+[
+  {
+    "control": "probe",
+    "detected": "memory probe disagreement"
+  },
+  {
+    "control": "layout",
+    "detected": "erased side condition absent/false"
+  },
+  {
+    "control": "difference",
+    "detected": "result disagreement at loc(\"d\"): expected 252, got 4"
+  },
+  {
+    "control": "index",
+    "detected": "result disagreement at loc(\"q\"): expected 254, got 255"
+  },
+  {
+    "control": "pointer-source",
+    "detected": "result disagreement at loc(\"slot\"): expected 2, got 3"
+  },
+  {
+    "control": "unit-overlap",
+    "detected": "result disagreement at loc(\"x\"): expected 99, got 0"
+  },
+  {
+    "control": "production-erasure",
+    "detected": "production erasure disagreement"
+  }
+]

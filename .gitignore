@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 The seam-lean Authors
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+
+.lake/
+.z3-trace
+__pycache__/
+docs/verso/_out/
+
+conformance/results/
+m3/results/
+
+# Private regexes of utils/privacy-check.py; never tracked.
+.privacy-terms

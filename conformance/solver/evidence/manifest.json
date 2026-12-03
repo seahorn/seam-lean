@@ -1,0 +1,44 @@
+{
+  "sea_mlir_commit": "ed05bc4c82260b5095d5e9693294f3a5d14e60d3",
+  "sea_expr_eval_source_sha256": "2bcacfc310907c7562ade2c1075dc076fa888f3ebc737a45e21a08da58e4c3d4",
+  "local_binary_sha256": {
+    "sea-expr-eval": "51b4bb4a9eba7ba1f0adf32888e5431944aa54acb50da16bfee986328d1412e4",
+    "z3": "6004b7ea5683088d1ec2098823e68de8341b8f15b802674c8168f923f1756930"
+  },
+  "tool_version": [
+    "sea-expr-eval (sea-mlir 0.7.1 (v0.7.1))",
+    "LLVM/MLIR 24.0.0git at 302c842d6601",
+    "build: Release, assertions on"
+  ],
+  "build_directory": "sea-mlir/build-release",
+  "configure_cache": [
+    "CMAKE_BUILD_TYPE=Release",
+    "CMAKE_CXX_COMPILER=external/clang++-23",
+    "SEA_Z3=sea-mlir-solvers/bin/z3",
+    "Z3_ROOT=sea-mlir-solvers"
+  ],
+  "solver": "z3",
+  "solver_library": {
+    "soname": "libz3.so.5.3",
+    "path": "sea-mlir-solvers/lib/libz3.so.5.3.3.0",
+    "sha256": "7896a8a62115ced2ed84bfb51d48453ca0212e82ddc826410a1923359ade3114"
+  },
+  "z3_binary": "sea-mlir-solvers/bin/z3",
+  "solver_version": "Z3 version 5.3.3 - 64 bit - build hashcode 430d19e697e2ec9bad79ff210d41b4a7a5fcfa3e",
+  "compiler": "Ubuntu clang version 23.0.0 (++20260517031631+2f79d41e3e2e-1~exp1~20260517151758.3141)",
+  "lean_sources_sha256": "17b16b84ba3cb88e85ce5c00a8f455d05d1969631bc94b4b5be5b667fcf5c9db",
+  "seam_lean_version": "0.7.1",
+  "lean_input_status": "",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "source_sha256": {
+    "conformance/solver/cases.py": "83f3d6e810ee2ec678594cd1e535f84210aed0abb9d29167ce3c52ca126fbc4a",
+    "conformance/solver/run.py": "de7e6ef79b46fde16b2b6fccfae3a7777eadeab31b2fe6972451b23a9da83e39",
+    "conformance/portable.py": "4f7b611a305654710a16d77f82fb0c51784d89b0e594379582811716e7bad094",
+    "conformance/lean_identity.py": "13ebe465e800491594f17b0492e8174f48d7718a70362f227a040c7d63ee2750"
+  },
+  "wall_seconds": {
+    "lean": 36.24,
+    "sea-expr-eval": 0.44,
+    "z3": 0.59
+  }
+}

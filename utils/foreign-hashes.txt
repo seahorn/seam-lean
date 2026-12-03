@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 The seam-lean Authors
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+#
+# Hexadecimal words that utils/cited-shas.py accepts without resolving them:
+# public commits of other projects, cited in evidence records and as the
+# pinned revisions of CI actions and pre-commit hooks. One word per
+# line, then a description. A shorter citation of a listed word also passes.
+302c842d6601232c0fa75362404c82fb5ed1b433 LLVM/MLIR commit of the conformance build
+2f79d41e3e2e clang 23 package build of the conformance compiler
+eb6cafb7290e8bd5f2937522d8d804f58f02bafc Lean 4.35.0 release commit
+430d19e697e2ec9bad79ff210d41b4a7a5fcfa3e Z3 build hash code
+304b8561790c50222551c937ce02928df0d5b445 Verso revision of the manual build
+3d3c42e5aac5ba805825da76410c181273ba90b1 actions/checkout v7.0.1 (CI)
+6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 actions/setup-python v7.1.0 (CI)
+55cc8345863c7cc4c66a329aec7e433d2d1c52a9 actions/cache v6.1.0 (CI)
+b948419dd99f3fd78a6548d48f94e3df7f6bf3ed wagoid/commitlint-github-action v6.2.1 (CI)
+fc324d3547104276b827a68afc52ff2a11cc49c9 actions/upload-pages-artifact v5.0.0 (CI)
+368f82528645a54fb793d4d04e342629a3f51346 actions/deploy-pages v5.0.1 (CI)
+3e8a8703264a2f4a69428a0aa4dcb512790b2c8c pre-commit/pre-commit-hooks v6.0.0 (pre-commit)
+805f85e558841bf4d852335e036b33d2b26be1cc Mateusz-Grzelinski/actionlint-py v1.7.12.25 (pre-commit)
+ea739bff9c6daa1c4c8a5c5dfd069f3fb0374728 fsfe/reuse-tool v6.3.0 (pre-commit)

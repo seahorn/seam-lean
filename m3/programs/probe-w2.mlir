@@ -1,0 +1,44 @@
+!m = !sea.mem<!sea.addr<8>, i8>
+!a = !sea.addr<8>
+sea.program @main {
+  %x = sea.nondet "x" [0] : i8 loc("x")
+  %y = sea.nondet "y" [1] : i8 loc("y")
+  %b = sea.nondet "b" [2] : i1 loc("b")
+  %v8 = sea.nondet "v8" [5] : i8 loc("v8")
+  %c0 = sea.const 0 : i8
+  %c1 = sea.const 1 : i8
+  %c2 = sea.const 2 : i8
+  %c3 = sea.const 3 : i8
+  %c4 = sea.const 4 : i8
+  %g = sea.segment "g" base 16 : i8 size 32 : i8 align 4 kind "stack" : !a loc("g")
+  %h = sea.segment "h" base 64 : i8 size 16 : i8 align 4 kind "stack" : !a loc("h")
+  %m0 = sea.mem.const %c0 : !m
+  %px = sea.addr.add %g, %x : !a, i8 loc("px")
+  %py = sea.addr.add %g, %y : !a, i8 loc("py")
+  %w1 = sea.store %m0[%px], %v8 : !m, i8 loc("w1")
+  %r1 = sea.load %w1[%py] : !m -> i16 loc("r1")
+  %g1 = sea.addr.add %g, %c1 : !a, i8
+  %g3 = sea.addr.add %g, %c3 : !a, i8
+  %h1 = sea.addr.add %h, %c1 : !a, i8
+  %s = sea.select %b, %g1, %g3 : !a
+  %w2 = sea.store %m0[%g1], %v8 : !m, i8
+  %w3 = sea.store %w2[%h1], %v8 : !m, i8
+  %r2 = sea.load %w3[%s] : !m -> i8 loc("r2")
+  %r3 = sea.load %w2[%s] : !m -> i8 loc("r3")
+  %s2 = sea.select %b, %px, %h1 : !a
+  %r4 = sea.load %w3[%s2] : !m -> i8 loc("r4")
+  %e = sea.addr.cmp eq, %s, %h1 : !a loc("e")
+  %d = sea.addr.diff %s, %g : !a -> i8 loc("d")
+  %i1 = sea.addr.to_int %g1 : !a to i8
+  %i3 = sea.addr.to_int %g3 : !a to i8
+  %si = sea.select %b, %i1, %i3 : i8
+  %ig = sea.addr.to_int %g : !a to i8
+  %sd = sea.sub %si, %ig : i8 loc("sd")
+  %sx = sea.select %b, %x, %y : i8
+  %ps = sea.addr.add %g, %sx : !a, i8
+  %r5 = sea.load %w1[%ps] : !m -> i8 loc("r5")
+  %c8 = sea.const 8 : i8
+  %pz = sea.addr.add %g, %c8 : !a, i8
+  %r6 = sea.load %w2[%pz] : !m -> i8 loc("r6")
+  sea.halt
+}

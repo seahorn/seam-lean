@@ -1,0 +1,152 @@
+{
+  "tier": "conformance",
+  "description": "Roots of the conformance tier: source-level evaluators and lowerings, checked by executable conformance tests against the C++ implementation (conformance/). The manual closure stops at these roots. See audit/README.md.",
+  "groups": [
+    {
+      "group": "source syntax",
+      "why": "The term languages the C++ exporter's terms are imported into, and the intermediate languages Lean translates them through; tested where conformance/coverage.json says so. conformance/coverage.py checks that every constructor occurs in a conformance case or is listed as awaiting conformance evidence (unaudited).",
+      "roots": [
+        "SeaM.Expr",
+        "SeaM.RangeExpr",
+        "SeaM.MapExpr",
+        "SeaM.MapEntries",
+        "SeaM.Pointer.Term",
+        "SeaM.Pointer.Indices",
+        "SeaM.Pointer.Entries",
+        "SeaM.Pointer.CompanionExpr",
+        "SeaM.Pointer.KeyedExpr"
+      ]
+    },
+    {
+      "group": "core",
+      "roots": [
+        "SeaM.Expr.eval",
+        "SeaM.compile"
+      ]
+    },
+    {
+      "group": "byte memory",
+      "roots": [
+        "SeaM.RangeExpr.eval",
+        "SeaM.RangeExpr.lower",
+        "SeaM.MapExpr.eval",
+        "SeaM.MapExpr.expand",
+        {
+          "name": "SeaM.MapExpr.compileObservation",
+          "why": "The composed lowering (expand, lower, compile) named in the statements of MapExpr.rewrite_compiled and the pointer theorems; without it the manual closure would absorb RangeExpr.compileObservation and the lowering glue."
+        },
+        {
+          "name": "SeaM.SMapList.eval",
+          "why": "Newest-match lookup over an entry list; the StoreMap rule statements are written with it. Tied to the tested MapExpr.eval by kernel theorems, not executed by the conformance suite (see conformance/coverage.json)."
+        },
+        {
+          "name": "SeaM.StoreMap.eval",
+          "why": "Meaning of a flat StoreMap; tied to MapExpr.eval by StoreMap.eval_toRecursive, not executed by the conformance suite (see conformance/coverage.json)."
+        },
+        {
+          "name": "SeaM.RangeLowered",
+          "why": "The type of a lowered range term; its meaning is fixed by RangeExpr.lower."
+        },
+        {
+          "name": "SeaM.RangeLowered.Rel",
+          "why": "How a lowered term relates to a value; named in RangeExpr.lower_correct, fixed by RangeExpr.lower and Target.eval."
+        }
+      ]
+    },
+    {
+      "group": "pointers",
+      "roots": [
+        "SeaM.Pointer.Term.eval",
+        "SeaM.Pointer.Term.erase"
+      ]
+    },
+    {
+      "group": "companions",
+      "roots": [
+        "SeaM.Pointer.KeyedExpr.eval",
+        "SeaM.Pointer.KeyedExpr.compileRead",
+        "SeaM.Pointer.CompanionExpr.eval",
+        "SeaM.Pointer.CompanionExpr.compile"
+      ]
+    },
+    {
+      "group": "initial words",
+      "roots": [
+        "SeaM.InitialWords.encode",
+        "SeaM.InitialWords.decode"
+      ]
+    },
+    {
+      "group": "bridges",
+      "why": "Theorems that tie a root the suite does not execute to one it does (conformance/coverage.json, bridge). Their statements are roots so that everything they name lands in a tier.",
+      "roots": [
+        "SeaM.StoreMap.eval_toRecursive"
+      ]
+    },
+    {
+      "group": "solver",
+      "why": "Target terms and their meaning: what the solver sees. To be validated against the solver (lane: solver).",
+      "roots": [
+        "SeaM.Target",
+        "SeaM.Target.eval",
+        "SeaM.Target.readBytes",
+        "SeaM.Target.writeBytes"
+      ]
+    },
+    {
+      "group": "memory model",
+      "why": "Byte memory, widths and objects. To be validated against sea-run (lane: memory).",
+      "roots": [
+        "SeaM.Width",
+        "SeaM.Width.one",
+        "SeaM.offset",
+        "SeaM.distance",
+        "SeaM.byte",
+        "SeaM.packLE",
+        "SeaM.readWide",
+        "SeaM.writeWide",
+        "SeaM.storeByte",
+        "SeaM.storeBytes",
+        "SeaM.Separate",
+        "SeaM.Obj.contains",
+        "SeaM.Obj.fits",
+        "SeaM.Obj.linearContains",
+        "SeaM.Obj.inBounds",
+        "SeaM.rangeCond",
+        "SeaM.RegistryDisjoint"
+      ]
+    },
+    {
+      "group": "pointer anchors",
+      "why": "Pointer sorts index flags and the solver environment a pointer environment erases to (lane: pointer). The sorts, values, environments, EnvRel and observe that the statements quantify over are manual roots; the index promise predicates are rule side conditions (rules tier).",
+      "roots": [
+        "SeaM.Pointer.eraseEnv",
+        "SeaM.Pointer.IndexFlag"
+      ]
+    },
+    {
+      "group": "companion targets",
+      "why": "Companion targets and the erasure of keyed environments (lane: companion). The keyed environment types the statements quantify over are manual roots.",
+      "roots": [
+        "SeaM.Pointer.CompanionTarget",
+        "SeaM.Pointer.CompanionTarget.eval",
+        "SeaM.Pointer.KeyedReadTarget",
+        "SeaM.Pointer.KeyedReadTarget.eval",
+        "SeaM.Pointer.eraseKeyedEnv"
+      ]
+    },
+    {
+      "group": "initial-word queries",
+      "why": "The query language of the initial-word contracts and its evaluators (lane: initial-words).",
+      "roots": [
+        "SeaM.InitialWords.Query",
+        "SeaM.InitialWords.Query.source",
+        "SeaM.InitialWords.Query.target",
+        "SeaM.InitialWords.ReadKind",
+        "SeaM.InitialWords.evalRead",
+        "SeaM.InitialWords.Words",
+        "SeaM.InitialWords.replayMemory"
+      ]
+    }
+  ]
+}

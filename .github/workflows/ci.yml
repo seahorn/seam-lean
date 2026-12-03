@@ -1,0 +1,155 @@
+# The checks GitHub runs on every pull request and every push to main:
+#   lint     .pre-commit-config.yaml on every file: whitespace, final
+#            newlines, YAML / TOML / JSON syntax, the workflows (actionlint)
+#            and the privacy check, then the Python tests of the
+#            publication tools (`just utils-tests`)
+#   commits  Conventional Commits (.commitlintrc.yml), header <= 72
+#   build    `lake build` (SeaM and SeaMTest), the axiom gate, the audit
+#            surface check, and the Python tests that need no sea-mlir
+#            build: `just unit` and the conformance coverage gate
+#   docs     the Verso manual builds and its rendered site checks
+#            (scripts/build_verso.py, scripts/check_verso.py)
+# These are the required checks (.github/rulesets/main.json). The gates
+# that need a sea-mlir build or a solver (conformance lanes, parity
+# coverage, replay, fuzzing) run locally before a release.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Lean's thread pool; a hosted runner has 4 cores.
+env:
+  LEAN_NUM_THREADS: "4"
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install pre-commit
+        run: python -m pip install pre-commit==4.7.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
+      - name: pre-commit
+        run: pre-commit run --all-files --show-diff-on-failure --color=always
+      - name: Install just
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends just
+      - name: Tests of the publication tools
+        run: just utils-tests
+
+  commits:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: wagoid/commitlint-github-action@b948419dd99f3fd78a6548d48f94e3df7f6bf3ed # v6.2.1
+        with:
+          configFile: .commitlintrc.yml
+          helpURL: https://www.conventionalcommits.org/en/v1.0.0/
+
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-lean
+      - name: Install just
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends just
+      # The key is the toolchain, the dependency pins and the Lean sources,
+      # so a change that touches no Lean file reuses the build as is. Lake
+      # rebuilds what changed since a restored build (it compares hashes of
+      # the inputs), so an older cache of the same toolchain helps too.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ hashFiles('lakefile.toml', 'SeaM.lean', 'SeaMTest.lean', 'SeaM/**/*.lean', 'SeaMTest/**/*.lean') }}
+          restore-keys: |
+            lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      # The axiom gate and the surface check import every file under SeaM/
+      # and SeaMTest/; build each so a restored .lake cannot supply a stale
+      # .olean.
+      - name: Build SeaM and SeaMTest
+        run: |
+          lake build
+          lake build $(git ls-files 'SeaM/*.lean' 'SeaMTest/*.lean' | sed -e 's/\.lean$//' -e 's#/#.#g' -e 's/^/+/')
+      - name: Axiom gate
+        run: just axioms
+      - name: Audit surfaces are current
+        run: just surface-check
+      - name: Python unit tests (no sea-mlir needed)
+        run: just unit
+      - name: Conformance coverage
+        run: just conformance-coverage
+
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    # scripts/build_verso.py expects the Verso checkout next to this
+    # repository (docs/verso/lakefile.lean requires it by relative path),
+    # so both are checked out side by side in the workspace.
+    defaults:
+      run:
+        working-directory: seam-lean
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: seam-lean
+          persist-credentials: false
+      # Verso v4.35.0, the revision scripts/build_verso.py checks.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: leanprover/verso
+          ref: 304b8561790c50222551c937ce02928df0d5b445
+          path: verso
+          persist-credentials: false
+      - uses: ./seam-lean/.github/actions/setup-lean
+        with:
+          directory: seam-lean
+      # Verso and its dependencies (cloned at the revisions of Verso's
+      # lake-manifest.json) and the SeaM modules the manual imports, built
+      # in the root .lake.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            verso/.lake
+            seam-lean/.lake
+            seam-lean/docs/verso/.lake
+          key: docs-${{ runner.os }}-${{ hashFiles('seam-lean/lean-toolchain', 'seam-lean/docs/verso/lake-manifest.json', 'verso/lake-manifest.json') }}-${{ hashFiles('seam-lean/lakefile.toml', 'seam-lean/SeaM.lean', 'seam-lean/SeaMTest.lean', 'seam-lean/SeaM/**/*.lean', 'seam-lean/SeaMTest/**/*.lean', 'seam-lean/docs/verso/**/*.lean') }}
+          restore-keys: |
+            docs-${{ runner.os }}-${{ hashFiles('seam-lean/lean-toolchain', 'seam-lean/docs/verso/lake-manifest.json', 'verso/lake-manifest.json') }}-
+      - name: Fetch the Verso dependencies
+        working-directory: verso
+        run: lake env true
+      - name: Build the manual
+        run: python3 scripts/build_verso.py
+      - name: Check the rendered site
+        run: python3 scripts/check_verso.py

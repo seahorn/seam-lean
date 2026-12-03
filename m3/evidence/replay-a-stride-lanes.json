@@ -1,0 +1,635 @@
+{
+ "controls": {
+  "bool:counterexample": 72,
+  "bv:counterexample": 84,
+  "memory:counterexample": 31,
+  "ptr:counterexample": 31
+ },
+ "controls_not_refuted": [],
+ "export_refusals": [
+  {
+   "lane": "seam-stride",
+   "program": "wide-wrap",
+   "reason": "vc.wide-access"
+  },
+  {
+   "lane": "seam-inb0-stride",
+   "program": "wide-wrap",
+   "reason": "vc.wide-access"
+  },
+  {
+   "lane": "seam-stride",
+   "program": "gap-wrap",
+   "reason": "validation.export"
+  },
+  {
+   "lane": "seam-wide-stride",
+   "program": "gap-wrap",
+   "reason": "validation.export"
+  },
+  {
+   "lane": "seam-stride",
+   "program": "index-absorb",
+   "reason": "validation.export"
+  },
+  {
+   "lane": "seam-wide-stride",
+   "program": "index-absorb",
+   "reason": "validation.export"
+  },
+  {
+   "lane": "seam-stride",
+   "program": "probe-arm",
+   "reason": "vc.wide-access"
+  },
+  {
+   "lane": "seam-inb0-stride",
+   "program": "probe-arm",
+   "reason": "vc.wide-access"
+  },
+  {
+   "lane": "seam-stride",
+   "program": "probe-misc2",
+   "reason": "vc.wide-access"
+  },
+  {
+   "lane": "seam-inb0-stride",
+   "program": "probe-misc2",
+   "reason": "vc.wide-access"
+  },
+  {
+   "lane": "seam-stride",
+   "program": "probe-w2",
+   "reason": "vc.wide-access"
+  },
+  {
+   "lane": "seam-inb0-stride",
+   "program": "probe-w2",
+   "reason": "vc.wide-access"
+  },
+  {
+   "lane": "seam-stride",
+   "program": "probe-wide",
+   "reason": "vc.wide-access"
+  },
+  {
+   "lane": "seam-inb0-stride",
+   "program": "probe-wide",
+   "reason": "vc.wide-access"
+  },
+  {
+   "lane": "seam-stride",
+   "program": "stride-entry",
+   "reason": "validation.export"
+  },
+  {
+   "lane": "seam-wide-stride",
+   "program": "stride-entry",
+   "reason": "validation.export"
+  },
+  {
+   "lane": "seam-stride",
+   "program": "stride-wrap-pos",
+   "reason": "vc.wide-access"
+  },
+  {
+   "lane": "seam-inb0-stride",
+   "program": "stride-wrap-pos",
+   "reason": "vc.wide-access"
+  }
+ ],
+ "firings": 1475,
+ "labels_in_rules": {
+  "add.normalize": {
+   "proved": 36
+  },
+  "add.pull-ite": {
+   "proved": 6
+  },
+  "arm.range": {
+   "proved": 1
+  },
+  "arm.skip": {
+   "proved": 1
+  },
+  "bool.and": {
+   "proved": 4
+  },
+  "bool.ite-and-or": {
+   "proved": 17
+  },
+  "bool.ite-neg-cond": {
+   "proved": 32
+  },
+  "bool.ite-same-cond": {
+   "proved": 5
+  },
+  "bool.neg": {
+   "proved": 3
+  },
+  "bool.or": {
+   "proved": 8
+  },
+  "bv.ac.mul": {
+   "proved": 64
+  },
+  "bv.concat.flatten": {
+   "proved": 11
+  },
+  "bv.concat.merge": {
+   "proved": 4
+  },
+  "bv.concat.num": {
+   "proved": 4
+  },
+  "bv.eq.linear": {
+   "proved": 99
+  },
+  "bv.eq.order": {
+   "proved": 6
+  },
+  "bv.extract.concat": {
+   "proved": 9
+  },
+  "bv.extract.extract": {
+   "proved": 6
+  },
+  "bv.extract.full": {
+   "proved": 3
+  },
+  "bv.extract.num": {
+   "proved": 3
+  },
+  "bv.ite-merge": {
+   "proved": 14
+  },
+  "bv.sext.num": {
+   "proved": 3
+  },
+  "bv.zext.num": {
+   "proved": 3
+  },
+  "cmp.bvnum": {
+   "proved": 56
+  },
+  "cmp.cancel": {
+   "proved": 17
+  },
+  "cmp.congruence": {
+   "proved": 24
+  },
+  "cmp.diff-base": {
+   "proved": 59
+  },
+  "cmp.ite-push": {
+   "proved": 63
+  },
+  "cmp.layout": {
+   "proved": 6
+  },
+  "cmp.neq": {
+   "proved": 6
+  },
+  "cmp.refl": {
+   "proved": 136
+  },
+  "cmp.same-base": {
+   "proved": 161
+  },
+  "cmp.stride": {
+   "proved": 9
+  },
+  "decide.memo-hits": {
+   "proved": 97
+  },
+  "decide.pairs": {
+   "proved": 28
+  },
+  "diff.erase": {
+   "proved": 49
+  },
+  "diff.ite-same-base": {
+   "proved": 4
+  },
+  "diff.same-base": {
+   "proved": 21
+  },
+  "diff.self": {
+   "proved": 9
+  },
+  "ite.bool": {
+   "proved": 69
+  },
+  "ite.false": {
+   "proved": 16
+  },
+  "ite.same": {
+   "proved": 7
+  },
+  "ite.true": {
+   "proved": 25
+  },
+  "mem.empty": {
+   "proved": 4
+  },
+  "mem.in-exact": {
+   "proved": 42
+  },
+  "mem.in-layout": {
+   "proved": 4
+  },
+  "mem.in-push": {
+   "proved": 7
+  },
+  "ptr.eq.cancel-num": {
+   "proved": 18
+  },
+  "ptr.eq.order": {
+   "proved": 13
+  },
+  "ptr.load-resolve": {
+   "proved": 11
+  },
+  "ptr.load-resolve-ite": {
+   "proved": 1
+  },
+  "ptr.overlap.cancel-num": {
+   "proved": 3
+  },
+  "ptr.overlap.order": {
+   "proved": 15
+  },
+  "ptr.to-int-view": {
+   "proved": 4
+  },
+  "ptrindex.absorb-k": {
+   "proved": 2
+  },
+  "ptrindex.fold": {
+   "proved": 14
+  },
+  "ptrindex.fold-dropped-flags": {
+   "proved": 3
+  },
+  "ptrindex.merge": {
+   "proved": 23
+  },
+  "ptrindex.pull-ite": {
+   "proved": 17
+  },
+  "ptrindex.trivial": {
+   "proved": 6
+  },
+  "row.const-array": {
+   "proved": 124
+  },
+  "row.leaf-split": {
+   "proved": 4
+  },
+  "row.leaf-split-refused": {
+   "proved": 15
+  },
+  "row.mcopy": {
+   "proved": 19
+  },
+  "row.mcopy-hit": {
+   "proved": 3
+  },
+  "row.mcopy-skip": {
+   "proved": 8
+  },
+  "row.mhavoc": {
+   "proved": 9
+  },
+  "row.mhavoc-hit": {
+   "proved": 3
+  },
+  "row.mhavoc-skip": {
+   "proved": 3
+  },
+  "row.mset": {
+   "proved": 50
+  },
+  "row.mset-hit": {
+   "proved": 14
+  },
+  "row.mset-skip": {
+   "proved": 19
+  },
+  "row.smap-abort": {
+   "proved": 46
+  },
+  "row.smap-abort-skip": {
+   "proved": 4
+  },
+  "row.smap-abort-stride": {
+   "proved": 9
+  },
+  "row.smap-hit": {
+   "proved": 15
+  },
+  "row.smap-miss": {
+   "proved": 9
+  },
+  "row.store": {
+   "proved": 94
+  },
+  "row.store-hit": {
+   "proved": 43
+  },
+  "row.store-skip": {
+   "proved": 65
+  },
+  "shadow.distinct-base": {
+   "proved": 3
+  },
+  "smap.insert": {
+   "proved": 21
+  },
+  "smap.lookup": {
+   "proved": 56
+  },
+  "smap.move": {
+   "proved": 18
+  },
+  "smap.new": {
+   "proved": 28
+  },
+  "smap.noop": {
+   "proved": 6
+  },
+  "smap.rebuild": {
+   "proved": 3
+  },
+  "smap.scan": {
+   "proved": 6
+  },
+  "sub.const": {
+   "proved": 15
+  },
+  "sub.ite-same-base": {
+   "proved": 1
+  },
+  "sub.same-base": {
+   "proved": 8
+  },
+  "sub.self": {
+   "proved": 3
+  },
+  "view.offset-node": {
+   "proved": 29
+  },
+  "view.offset-sum": {
+   "proved": 3
+  },
+  "wide.byte-in": {
+   "proved": 6
+  },
+  "wide.const-array": {
+   "proved": 8
+  },
+  "wide.expand-write": {
+   "proved": 11
+  },
+  "wide.hit": {
+   "proved": 2
+  },
+  "wide.ite-split": {
+   "proved": 3
+  },
+  "wide.memop-empty": {
+   "proved": 1
+  },
+  "wide.memop-hit": {
+   "proved": 1
+  },
+  "wide.memop-skip": {
+   "proved": 1
+  },
+  "wide.memop-split": {
+   "proved": 1
+  },
+  "wide.row-aligned": {
+   "proved": 1
+  },
+  "wide.row-congruent": {
+   "proved": 1
+  },
+  "wide.skip": {
+   "proved": 3
+  },
+  "wide.smap-split": {
+   "proved": 1
+  },
+  "wide.splice": {
+   "proved": 1
+  },
+  "wide.split-read": {
+   "proved": 7
+  },
+  "wide.sub": {
+   "proved": 4
+  },
+  "wide.undecided-eqw": {
+   "proved": 3
+  },
+  "wide.undecided-neqw": {
+   "proved": 2
+  },
+  "wide.undecided-over-byte": {
+   "proved": 1
+  },
+  "wow.collapse": {
+   "proved": 3
+  },
+  "wow.commute": {
+   "proved": 3
+  }
+ },
+ "labels_in_rules_only_proved_firings": [
+  "add.normalize",
+  "add.pull-ite",
+  "arm.range",
+  "arm.skip",
+  "bool.and",
+  "bool.ite-and-or",
+  "bool.ite-neg-cond",
+  "bool.ite-same-cond",
+  "bool.neg",
+  "bool.or",
+  "bv.ac.mul",
+  "bv.concat.flatten",
+  "bv.concat.merge",
+  "bv.concat.num",
+  "bv.eq.linear",
+  "bv.eq.order",
+  "bv.extract.concat",
+  "bv.extract.extract",
+  "bv.extract.full",
+  "bv.extract.num",
+  "bv.ite-merge",
+  "bv.sext.num",
+  "bv.zext.num",
+  "cmp.bvnum",
+  "cmp.cancel",
+  "cmp.congruence",
+  "cmp.diff-base",
+  "cmp.ite-push",
+  "cmp.layout",
+  "cmp.neq",
+  "cmp.refl",
+  "cmp.same-base",
+  "cmp.stride",
+  "decide.memo-hits",
+  "decide.pairs",
+  "diff.erase",
+  "diff.ite-same-base",
+  "diff.same-base",
+  "diff.self",
+  "ite.bool",
+  "ite.false",
+  "ite.same",
+  "ite.true",
+  "mem.empty",
+  "mem.in-exact",
+  "mem.in-layout",
+  "mem.in-push",
+  "ptr.eq.cancel-num",
+  "ptr.eq.order",
+  "ptr.load-resolve",
+  "ptr.load-resolve-ite",
+  "ptr.overlap.cancel-num",
+  "ptr.overlap.order",
+  "ptr.to-int-view",
+  "ptrindex.absorb-k",
+  "ptrindex.fold",
+  "ptrindex.fold-dropped-flags",
+  "ptrindex.merge",
+  "ptrindex.pull-ite",
+  "ptrindex.trivial",
+  "row.const-array",
+  "row.leaf-split",
+  "row.leaf-split-refused",
+  "row.mcopy",
+  "row.mcopy-hit",
+  "row.mcopy-skip",
+  "row.mhavoc",
+  "row.mhavoc-hit",
+  "row.mhavoc-skip",
+  "row.mset",
+  "row.mset-hit",
+  "row.mset-skip",
+  "row.smap-abort",
+  "row.smap-abort-skip",
+  "row.smap-abort-stride",
+  "row.smap-hit",
+  "row.smap-miss",
+  "row.store",
+  "row.store-hit",
+  "row.store-skip",
+  "shadow.distinct-base",
+  "smap.insert",
+  "smap.lookup",
+  "smap.move",
+  "smap.new",
+  "smap.noop",
+  "smap.rebuild",
+  "smap.scan",
+  "sub.const",
+  "sub.ite-same-base",
+  "sub.same-base",
+  "sub.self",
+  "view.offset-node",
+  "view.offset-sum",
+  "wide.byte-in",
+  "wide.const-array",
+  "wide.expand-write",
+  "wide.hit",
+  "wide.ite-split",
+  "wide.memop-empty",
+  "wide.memop-hit",
+  "wide.memop-skip",
+  "wide.memop-split",
+  "wide.row-aligned",
+  "wide.row-congruent",
+  "wide.skip",
+  "wide.smap-split",
+  "wide.splice",
+  "wide.split-read",
+  "wide.sub",
+  "wide.undecided-eqw",
+  "wide.undecided-neqw",
+  "wide.undecided-over-byte",
+  "wow.collapse",
+  "wow.commute"
+ ],
+ "meta": {
+  "address_bits": 8,
+  "exporter_sha256": "fb6a05388893f396e36ac7cff19bf7e0793f2314fefd8df1dda6325c1a4368ca",
+  "lanes": [
+   "seam-stride",
+   "seam-inb0-stride",
+   "seam-wide-stride"
+  ],
+  "lean": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "lean_sources_sha256": "17b16b84ba3cb88e85ce5c00a8f455d05d1969631bc94b4b5be5b667fcf5c9db",
+  "note": "sea-mlir v0.7.1 (ed05bc4), Release, clang-23",
+  "prelude_sha256": "8d563f31f254a6397a14be4b52ad7e6a799fad16cddc03feff477dad31b43f47",
+  "programs": {
+   "bool-ops": "a704d62a8433b6ffa8ec04486603dd9eabf0e1ecc273404c3418f0123dec6824",
+   "byte-select": "a9bcfea2d8dacf10f3e0a7fdc5f7dbdc7a1b523183f526cc42065cb1921b8f1c",
+   "export-firings": "5c0576591fe566320de3e6fe85276ec2bd0348d47314a9898f7616711cfa8375",
+   "gap-wrap": "e088ddcead61536ecf82104d3eebb56b031b0975d19a1dd9cd7001141943f6ce",
+   "index-absorb": "bb36b807d8c5596141e642e3b55f7ae913e38c771af3835559373a84394c15b5",
+   "ite-alternative": "f53bc97e96fbfa8702695887261d75dc40ba351baaca79722fe73aa0595a23e1",
+   "ite-same-flags": "c494626034e5e4824e4d957458d9e1ffae79bdda2a806fb0b80c597e6b0ad2a0",
+   "load-overwrite": "7639fc9202b06cd624c17de8142d34fb362457b824d76afcdc0313c09f946f80",
+   "memory-condition": "5a7d0ff0d9041b0a90e3d620c776e0189977a3dbef30e6bb1a31483f34667919",
+   "memset-fold": "2947c4c02df7e2f4b34dbcccd883f1d0a046418731a8af6776f6949e9b80806e",
+   "mul-overflow": "fad8ba5ebeccdd5e06050e07a85a53961bc609c2b9cff1e9355119a4392d1daf",
+   "pointer-load": "7d0c9e95b49db1f9359d85132124aaf9a0f8e3f065b7d96fe07da3b747a8dc38",
+   "pointer-ops": "4d16dda5c6910f414f73b78d6e90740df1966667ce18518efa3c1fa682c7883e",
+   "probe-arm": "bf248ff0a91418e1fd4b72c9e200a877bfa7c647070e9cf9f5a697a3fef60853",
+   "probe-bv": "6fa2a808d99c8682616a9dc1bda342956af2f46b061fff66cb105819ec8a90d9",
+   "probe-mem1": "b942285f7eada74a768229505f6b77b533eec0c4cf679795119d7700c2870c1a",
+   "probe-mem2": "9cc69129837e565410d765cea50c2fded146ca31efe645de7c4c8eca9f226692",
+   "probe-misc": "6be89553355008c84a433067d8fc0e2d22eeed14c7609118a3212583443ed5f6",
+   "probe-misc2": "14ecd19d1b4bae60dd6e00d9139cd416f73fba4c0118bec9ad5ab9144b0a75ed",
+   "probe-misc3": "9d483ea237eb47ae1eba3ed56bc38fca7da085adda2d6c5ffcf4dc6235a3bb93",
+   "probe-ptr": "be703cdcfea3e083e42b36047dde311c4a7f464a4eda3118a8e97673dced6dda",
+   "probe-w2": "4e38c1c20d7df1852d9c4dc1ef18cb446449aa7b5d79983ece5162ea422c6767",
+   "probe-wide": "bf3c805b824b28e35e6e1c6fb091e5ab7d0b5ef0dd34a809cf4041842e9089b7",
+   "ptr-via-memory": "36aaa5edf18084fd95269ac29b3a8bf41351ba55446cc7c26c958b9a2dbfe7b1",
+   "ranges": "a76a71a7d8357c4ddaac2ffb95a893fb1e9fb785c9524fc22eca7b50ef2a35f4",
+   "scalar-ops": "eab307269858ad1b1e5b15191983c563b5e5a11b73605ba2b72a45fd8750443e",
+   "storemap": "c169ecba0e47a65889bb40518fdc0a27d95319de8ae717bfe3192478f0329e4c",
+   "stride-entry": "1ab8f29291bd27e379c12d52885ade85c35d9ea17a8804783e68bb74c56d42ef",
+   "stride-guarded-premise": "ef50b54b62201299a71f04951590872b37653feeed07862730cf65de3a4609dc",
+   "stride-layout-premise": "56e32d5449679eb3ce2dab5c69d1f6bcb2d9e71d2622fe6b3c175958a3fe633d",
+   "stride-wrap": "40d24a19519f571f4deb095ee06671460c8698aee913efa9141f41b7d1b42343",
+   "stride-wrap-pos": "a437c2ec528e809077f783ac2bf8891d2cd16a0b9e5f8beb15342cfa220af2e3",
+   "symbolic-offset": "fdbe59bcfb149d5db7adfe1dcfe8562486e694cd9ccd23335ebb5c82bd37bb91",
+   "wide-wrap": "58b27de4c6169334c02b99a643b15060f0d558bd72f3ea6d51c239ba3fa18f81"
+  },
+  "sea_mlir": "ed05bc4c82260b5095d5e9693294f3a5d14e60d3",
+  "sea_mlir_branch": "HEAD",
+  "seam_lean_version": "0.7.1",
+  "wall_seconds": 700.5
+ },
+ "not_proved": [],
+ "premise_firings": {
+  "A-SEP:proved": 59,
+  "ALIGN:proved": 1,
+  "LAYOUT,PTR-INDEX:proved": 9,
+  "LAYOUT:proved": 13,
+  "none:proved": 1393
+ },
+ "proved_ms": {
+  "max": 6173,
+  "median": 170,
+  "total": 405648
+ },
+ "status": {
+  "proved": 1475
+ }
+}

@@ -1,0 +1,597 @@
+{
+  "_doc": "Scope of the parity inventory over sea-mlir include/, lib/, tools/ (inventory.py). `files`: every C++/TableGen source must match exactly one entry (exact path, else exactly one glob): `rules` (scanned for dotted rule labels: FILES in inventory.py), `sites` (holds meaning-relevant decisions listed under `sites`), or `out` (no meaning-relevant decision on VC terms or memory; one-line reason). `sites`: unlabeled decisions, key `<path>::<name>`; `anchor` must occur in the file at the revision; status by field: `theorems` (mapped, + optional `obligation`), `refuted` (a Lean control shows the C++ as written changes the verdict; `theorems` may hold the controls and the corrected statement), `excluded` (reason), or none of them (unmapped: a gap).",
+  "files": {
+    "include/sea/Expr/SeaMRules.hh": {"scope": "rules"},
+    "include/sea/Expr/BvRules.hh": {"scope": "rules"},
+    "include/sea/Expr/StoreMap.hh": {"scope": "rules"},
+    "include/sea/Expr/ExprRewriteRules.hh": {"scope": "rules"},
+    "include/sea/Expr/MemOps.hh": {"scope": "rules"},
+    "include/sea/Expr/InitialWords.hh": {"scope": "rules"},
+    "lib/VC/OpSem.cpp": {"scope": "rules"},
+
+    "include/sea/Expr/AckRelax.hh": {"scope": "sites"},
+    "include/sea/Expr/Ackermann.hh": {"scope": "sites"},
+    "include/sea/Expr/AddrRangeMap.hh": {"scope": "sites"},
+    "include/sea/Expr/BvRange.hh": {"scope": "sites"},
+    "include/sea/Expr/DiffDecider.hh": {"scope": "sites"},
+    "include/sea/Expr/LinearForms.hh": {"scope": "sites"},
+    "include/sea/Expr/LowBits.hh": {"scope": "sites"},
+    "include/sea/Expr/SumNames.hh": {"scope": "sites"},
+    "include/sea/Expr/ExprOpBool.hh": {"scope": "sites"},
+    "include/sea/Expr/ExprOpPtr.hh": {"scope": "sites"},
+    "include/sea/Expr/ExprRewriter.hh": {"scope": "sites"},
+    "include/sea/Expr/Smt/ConstArrayDefs.hh": {"scope": "sites"},
+    "lib/Expr/ConstArrayDefs.cpp": {"scope": "sites"},
+    "include/sea/Transforms/WidthDomain.h": {"scope": "sites"},
+    "lib/Dialect/Sea/SeaOps.cpp": {"scope": "sites"},
+    "lib/Dialect/Sea/SeaIntRanges.cpp": {"scope": "sites"},
+    "lib/Transforms/ApplyTracking.cpp": {"scope": "sites"},
+    "lib/Transforms/AssumeFold.cpp": {"scope": "sites"},
+    "lib/Transforms/CheckAlign.cpp": {"scope": "sites"},
+    "lib/Transforms/CheckInb.cpp": {"scope": "sites"},
+    "lib/Transforms/CheckPtrIndex.cpp": {"scope": "sites"},
+    "lib/Transforms/DropFreshMemHavoc.cpp": {"scope": "sites"},
+    "lib/Transforms/ExpandIntrinsics.cpp": {"scope": "sites"},
+    "lib/Transforms/ExpandMemSet.cpp": {"scope": "sites"},
+    "lib/Transforms/ExpandSmallMemMove.cpp": {"scope": "sites"},
+    "lib/Transforms/GuardNullMemHavoc.cpp": {"scope": "sites"},
+    "lib/Transforms/LowerBoxAll.cpp": {"scope": "sites"},
+    "lib/Transforms/LowerFatPointers.cpp": {"scope": "sites"},
+    "lib/Transforms/PtrIntIdiom.cpp": {"scope": "sites"},
+    "lib/Transforms/LowerTracking.cpp": {"scope": "sites"},
+    "lib/Transforms/MergeAsserts.cpp": {"scope": "sites"},
+    "lib/Transforms/PlaceStatic.cpp": {"scope": "sites"},
+    "lib/Transforms/PruneEdges.cpp": {"scope": "sites"},
+    "lib/Transforms/RangeFold.cpp": {"scope": "sites"},
+    "lib/Transforms/ScalarizeStructs.cpp": {"scope": "sites"},
+    "lib/Transforms/SinkAssumes.cpp": {"scope": "sites"},
+    "lib/Transforms/SplitAsserts.cpp": {"scope": "sites"},
+    "lib/Transforms/SplitAtChecks.cpp": {"scope": "sites"},
+    "lib/Transforms/SplitCriticalEdges.cpp": {"scope": "sites"},
+    "lib/Transforms/SplitWideAccess.cpp": {"scope": "sites"},
+    "lib/Transforms/WidenMemory.cpp": {"scope": "sites"},
+    "lib/Transforms/ReachTarget.cpp": {"scope": "sites"},
+    "lib/VC/VCGen.cpp": {"scope": "sites"},
+    "lib/VC/JoinCases.cpp": {"scope": "sites"},
+    "lib/VC/Split.cpp": {"scope": "sites"},
+    "lib/VC/Reach.cpp": {"scope": "sites"},
+    "tools/sea-vc/sea-vc.cpp": {"scope": "sites"},
+    "tools/sea-vc/CheckInbJob.h": {"scope": "sites"},
+    "lib/Transforms/ExpandMemFill.cpp": {"scope": "sites"},
+    "lib/Transforms/LowerSeaImp.cpp": {"scope": "sites"},
+    "lib/VC/FoldTopEqs.cpp": {"scope": "sites"},
+    "include/sea/Expr/CanonicalSums.hh": {"scope": "sites"},
+    "lib/Transforms/Lcssa.cpp": {"scope": "sites"},
+    "lib/Transforms/Unroll.cpp": {"scope": "sites"},
+    "tools/sea-vc/CutCheck.h": {"scope": "sites"},
+
+    "include/sea/Dialect/Sea/*.td": {"scope": "out", "reason": "TableGen op/type declarations; the folders and patterns they declare live in SeaOps.cpp (sites)"},
+    "include/sea/Dialect/Sea/*.h": {"scope": "out", "reason": "dialect declarations and attribute names"},
+    "lib/Dialect/Sea/SeaDialect.cpp": {"scope": "out", "reason": "dialect registration and type parsing"},
+    "lib/Dialect/Sea/Semantics.cpp": {"scope": "out", "reason": "the reference op semantics (interpreter, oracles), not a transformation"},
+    "include/sea/Expr/ArithShape.hh": {"scope": "out", "reason": "census of arithmetic shapes for reports"},
+    "include/sea/Expr/BaseRegistry.hh": {"scope": "out", "reason": "data: registered object bases; read by the rules (rules files)"},
+    "include/sea/Expr/Expr.hh": {"scope": "out", "reason": "umbrella header and declarations"},
+    "include/sea/Expr/ExprAPInt.hh": {"scope": "out", "reason": "APInt <-> numeral conversion"},
+    "include/sea/Expr/ExprApi.hh": {"scope": "out", "reason": "API declarations"},
+    "include/sea/Expr/ExprCore.hh": {"scope": "out", "reason": "hash-consed term DAG (construction, refcounts), no folding"},
+    "include/sea/Expr/ExprGmp.hh": {"scope": "out", "reason": "GMP numeral terms"},
+    "include/sea/Expr/ExprInterp.hh": {"scope": "out", "reason": "term evaluator (models, replay), not a transformation"},
+    "include/sea/Expr/ExprMlir.hh": {"scope": "out", "reason": "MLIR <-> term helpers"},
+    "include/sea/Expr/ExprNumericUtils.hh": {"scope": "out", "reason": "numeric helpers"},
+    "include/sea/Expr/ExprOpArray.hh": {"scope": "out", "reason": "array/memory operators and plain constructors (no folds)"},
+    "include/sea/Expr/ExprOpBind.hh": {"scope": "out", "reason": "binder constructors (lambda encoding, not --seam)"},
+    "include/sea/Expr/ExprOpBinder.hh": {"scope": "out", "reason": "lambda binder and bind::lite (lambda memory encoding, not --seam)"},
+    "include/sea/Expr/ExprOpBv.hh": {"scope": "out", "reason": "bit-vector operators and plain constructors (no folds)"},
+    "include/sea/Expr/ExprOpCompare.hh": {"scope": "out", "reason": "comparison operators (declarations)"},
+    "include/sea/Expr/ExprOpCore.hh": {"scope": "out", "reason": "core operators and type checks"},
+    "include/sea/Expr/ExprOpGate.hh": {"scope": "out", "reason": "gate operators (declarations)"},
+    "include/sea/Expr/ExprOpMisc.hh": {"scope": "out", "reason": "misc operators (declarations)"},
+    "include/sea/Expr/ExprOpNum.hh": {"scope": "out", "reason": "numeric operators (declarations)"},
+    "include/sea/Expr/ExprOpSort.hh": {"scope": "out", "reason": "sorts"},
+    "include/sea/Expr/ExprOpStruct.hh": {"scope": "out", "reason": "struct operators (declarations)"},
+    "include/sea/Expr/ExprOpTerminalSort.hh": {"scope": "out", "reason": "terminal sorts"},
+    "include/sea/Expr/ExprOpVariant.hh": {"scope": "out", "reason": "variant names"},
+    "include/sea/Expr/ExprOverflow.hh": {"scope": "out", "reason": "overflow predicates as native solver operators (an encoding definition, checked by sea-expr-eval's semantics oracle)"},
+    "include/sea/Expr/ExprSimplifier.hh": {"scope": "out", "reason": "Boolean simplifier used only by ExprUtil.cpp helpers, which sea-vc does not call"},
+    "include/sea/Expr/ExprVisitor.hh": {"scope": "out", "reason": "traversal framework"},
+    "include/sea/Expr/ReadCells.hh": {"scope": "out", "reason": "default cells of a model for printing (counterexample display), not the query"},
+    "include/sea/Expr/RewriteTrail.hh": {"scope": "out", "reason": "firing log for --seam-check / export"},
+    "include/sea/Expr/SmallArith.hh": {"scope": "out", "reason": "64-bit fast paths equal to their GMP definitions (unit-tested); arithmetic, not a decision"},
+    "include/sea/Expr/TypeChecker*.hh": {"scope": "out", "reason": "type checker"},
+    "include/sea/Expr/Smt/*": {"scope": "out", "reason": "solver backends and marshalling: a one-to-one translation of the boundary term (ConstArrayDefs.hh is classified separately; Smt2Dialect.hh and LogicGuard.h with their .cpp)"},
+    "lib/Expr/Smt2Dialect.cpp": {"scope": "out", "reason": "the SMT-LIB dialect of a printed query (--smt2, --split-smt2, --ack-relax-smt2; --smt2-dialect): the written file, not the query sea-vc solves"},
+    "lib/Expr/LogicGuard.cpp": {"scope": "out", "reason": "--z3-logic guard: a term outside the logic is an error (z3-logic-mismatch) and is not asserted; it changes no term"},
+    "include/sea/Expr/AckCellsPlan.hh": {"scope": "out", "reason": "--ack-cells-plan: a dry run that counts, per group of objects, what a cell mode would cost; its lowering is discarded, the query is not changed"},
+    "include/sea/Expr/ScopedMarks.hh": {"scope": "out", "reason": "transient node sets on mark bits (a data structure)"},
+    "include/sea/Dialect/SeaImp/*.td": {"scope": "out", "reason": "TableGen declarations of the seaimp dialect (imperative variables and region accesses); lowered by sea-lower-seaimp (site)"},
+    "include/sea/Dialect/SeaImp/*.h": {"scope": "out", "reason": "seaimp dialect declarations"},
+    "lib/Dialect/SeaImp/SeaImpDialect.cpp": {"scope": "out", "reason": "seaimp dialect registration"},
+    "lib/Dialect/SeaImp/SeaImpOps.cpp": {"scope": "out", "reason": "the seaimp verifier and the Mem2Reg slot hooks sea-lower-seaimp calls (the variable's initial value: a nondet op); classified at LowerSeaImp.cpp::LowerSeaImpPass"},
+    "lib/Transforms/EraseMemSsa.cpp": {"scope": "out", "reason": "not in sea-vc's pipeline (sea-opt only): memory SSA to a seaimp region, the inverse of sea-lower-seaimp"},
+    "tools/sea-vc/MemWatch.h": {"scope": "out", "reason": "--mem-trace census and the --max-nodes / --max-rss budgets: a report or a stop, no term decision"},
+    "include/sea/Interp/*": {"scope": "out", "reason": "interpreter / fuzzer (reference executions)"},
+    "include/sea/Reduce/*": {"scope": "out", "reason": "test-case reducer"},
+    "include/sea/Support/*": {"scope": "out", "reason": "logging, stats, diagnostics, timers"},
+    "include/sea/Analysis/Wto.h": {"scope": "out", "reason": "weak topological order of a CFG region (loop structure for a future unroller); read-only, no decision on VC terms or memory"},
+    "lib/Analysis/Wto.cpp": {"scope": "out", "reason": "weak topological order of a CFG region (loop structure for a future unroller); read-only, no decision on VC terms or memory"},
+    "include/sea/Transforms/Passes.h": {"scope": "out", "reason": "pass declarations and attribute names"},
+    "include/sea/Transforms/RangeFold.h": {"scope": "out", "reason": "RangeFold mode enum and the sext/zext bound inversion used by RangeFold.cpp (site)"},
+    "include/sea/Transforms/AssumeFold.h": {"scope": "out", "reason": "declarations of sea-assume-fold and its fact collection (matchConnective, collectAssumedValues); the code is in AssumeFold.cpp (site)"},
+    "include/sea/Transforms/PruneEdges.h": {"scope": "out", "reason": "pass declaration and counter attribute name; the pass is PruneEdges.cpp (site)"},
+    "include/sea/VC/*": {"scope": "out", "reason": "VC declarations and accessors; the code is in lib/VC"},
+    "lib/Expr/ArithShape.cpp": {"scope": "out", "reason": "census of arithmetic shapes for reports"},
+    "lib/Expr/BitwuzlaModelImpl.cpp": {"scope": "out", "reason": "solver model access"},
+    "lib/Expr/BitwuzlaSolverImpl.cpp": {"scope": "out", "reason": "solver backend (uses ConstArrayDefs, a site)"},
+    "lib/Expr/ExprCore.cpp": {"scope": "out", "reason": "term DAG"},
+    "lib/Expr/ExprToZ.cpp": {"scope": "out", "reason": "marshalling to z3, one-to-one"},
+    "lib/Expr/ExprUtil.cpp": {"scope": "out", "reason": "term utilities; its simplify/norm/nnf are not called on the VC path"},
+    "lib/Expr/MarshalBitwuzla.cpp": {"scope": "out", "reason": "marshalling to Bitwuzla, one-to-one"},
+    "lib/Expr/MarshalYices.cpp": {"scope": "out", "reason": "marshalling to Yices, one-to-one"},
+    "lib/Expr/SolverFactory.cpp": {"scope": "out", "reason": "solver construction and options"},
+    "lib/Expr/TypeChecker.cpp": {"scope": "out", "reason": "type checker"},
+    "lib/Expr/Yices2ModelImpl.cpp": {"scope": "out", "reason": "solver model access"},
+    "lib/Expr/Yices2SolverImpl.cpp": {"scope": "out", "reason": "solver backend (uses ConstArrayDefs, a site)"},
+    "lib/Expr/Z3Error.cpp": {"scope": "out", "reason": "error handling"},
+    "lib/Expr/ZToExpr.cpp": {"scope": "out", "reason": "unmarshalling from z3 (models)"},
+    "lib/Expr/ZToExprNoRec.cpp": {"scope": "out", "reason": "unmarshalling from z3 (models)"},
+    "lib/Interp/*": {"scope": "out", "reason": "interpreter / fuzzer (reference executions)"},
+    "lib/Reduce/*": {"scope": "out", "reason": "test-case reducer"},
+    "lib/Support/*": {"scope": "out", "reason": "logging, stats, diagnostics, timers"},
+    "lib/Transforms/LowerPtrIndex.cpp": {"scope": "out", "reason": "not in sea-vc's pipeline (Passes.cpp: sea.ptr.index stays for the VC); a standalone lowering"},
+    "lib/Transforms/PassLog.cpp": {"scope": "out", "reason": "pass logging"},
+    "lib/Transforms/PassUtils.h": {"scope": "out", "reason": "postcondition checks and index helpers"},
+    "lib/Transforms/Passes.cpp": {"scope": "out", "reason": "pipeline assembly; each pass is its own entry"},
+    "lib/Transforms/PrintRefs.cpp": {"scope": "out", "reason": "print ops weak <-> strong; prints do not change the assertion"},
+    "lib/Transforms/TestInsertPrints.cpp": {"scope": "out", "reason": "test-only pass"},
+    "lib/Transforms/PrintWto.cpp": {"scope": "out", "reason": "sea-print-wto: prints each program's weak topological order on stderr; read-only, the module is unchanged"},
+    "lib/Transforms/Canonicalize.cpp": {"scope": "out", "reason": "sea-canonicalize: upstream canonicalize with its default options (the folders and patterns of the loaded dialects; sea's are SeaOps.cpp, sites) inside a BlockOrderScope, which only lets mayBeClobberedBefore (site) answer its reachability question by a cached block order; the same rewrites"},
+    "lib/Dialect/Sea/BlockOrder.cpp": {"scope": "out", "reason": "block reachability for the no-clobber guard of the load folds (a topological order of a loop-free region, cached in a BlockOrderScope and invalidated on IR changes; else the backward walk); it answers the question of SeaOps.cpp::mayBeClobberedBefore, a site excluded because it only refuses folds"},
+    "lib/Transforms/UnrollLoops.cpp": {"scope": "out", "reason": "the loops file (sea-dump-loops, --unroll-loops-out: a report of each program's loops) and the per-loop bounds read from it (--unroll-bounds); the bounds are handed to sea-unroll (Unroll.cpp, site), no decision on VC terms or memory"},
+    "include/sea/Transforms/Lcssa.h": {"scope": "out", "reason": "declarations of sea-lcssa (Lcssa.cpp, site)"},
+    "include/sea/Transforms/Unroll.h": {"scope": "out", "reason": "declarations of sea-unroll, the cut query and the cut names (Unroll.cpp, site)"},
+    "include/sea/Transforms/UnrollLoops.h": {"scope": "out", "reason": "declarations of the loops file (UnrollLoops.cpp)"},
+    "tools/sea-vc/OptionTokens.h": {"scope": "out", "reason": "the command line as option tokens for the jobs sea-vc runs as processes (CheckInbJob.h, CutCheck.h); no term decision"},
+    "lib/Transforms/WrapFlags.cpp": {"scope": "out", "reason": "not in sea-vc's pipeline (sea-opt only); the VC ignores nsw/nuw"},
+    "lib/VC/Names.cpp": {"scope": "out", "reason": "VC constant names"},
+    "lib/VC/Origins.cpp": {"scope": "out", "reason": "origin table for reports"},
+    "lib/VC/Replay.cpp": {"scope": "out", "reason": "replay of a model on the program (validation of sat), not the query"},
+    "lib/VC/SymStore.cpp": {"scope": "out", "reason": "symbolic register store (read/write/havoc of registers), no term decision"},
+    "tools/sea-vc/ArithStats.h": {"scope": "out", "reason": "arithmetic census report"},
+    "tools/sea-vc/EqAudit.h": {"scope": "out", "reason": "--eq-audit sampling report, not the query"},
+    "tools/sea-expr-eval/*": {"scope": "out", "reason": "semantics oracle tool"},
+    "tools/sea-opt/*": {"scope": "out", "reason": "pass driver (the passes are classified themselves)"},
+    "tools/sea-reduce/*": {"scope": "out", "reason": "test-case reducer"},
+    "tools/sea-run/*": {"scope": "out", "reason": "interpreter driver"},
+    "tools/sea-seam-export/*": {"scope": "out", "reason": "firing export for validation"}
+  },
+  "sites": {
+    "include/sea/Expr/SeaMRules.hh::SeaMRewriter::solverTerm": {
+      "anchor": "Expr solverTerm(const Expr &e, std::string &why) {",
+      "decides": "the solver boundary: width terms expanded (WideExpander), store-maps expanded, pointer sort erased (nodes to arithmetic, PTR_EQ to EQ, IS_OVERLAP to the circular test); refuses a term it cannot translate",
+      "theorems": ["SeaM.Boundary.compileBoundary_correct", "SeaM.Boundary.staged_correct", "SeaM.Pointer.Term.erase_correct", "SeaM.Boundary.emittedOverlap_iff"],
+      "obligation": "Labelled parts: wide.expanded, smap.expanded, ptrindex.expanded (theorem-map.json). This entry records the driver itself."
+    },
+    "lib/VC/OpSem.cpp::SeaOpSem::exec": {
+      "anchor": "LogicalResult SeaOpSem::exec(Block &b, OpSemContext &ctx) {",
+      "decides": "the VC meaning of every sea op (loads/stores to select/store or wselect/wstore, icmp, i1 as bv1 via toBool/fromBool, segments to the layout facts, intrinsics, pointer ops); every input symbol (sea.nondet, sea.mem.nondet, the fresh array of sea.memhavoc) is named by its site and context (nondetName, nd.<site>[.<ctx>...]), distinct for distinct (site, context) pairs (sea-mlir 82b3982)"
+    },
+    "lib/VC/OpSem.cpp::SeaOpSem::execRangeOp": {
+      "anchor": "LogicalResult SeaOpSem::execRangeOp(Operation &op, OpSemContext &ctx) {",
+      "decides": "memset/memmove/memhavoc: a lambda (lambda mode), a memory-operation term (--seam, execRangeTerm; labelled memop.translated) or a store-chain expansion of a constant length (array encoding; vc.mem-op-* diagnostics)"
+    },
+    "lib/VC/OpSem.cpp::SeaOpSem::classifyOutOfObject": {
+      "anchor": "void SeaOpSem::classifyOutOfObject() {",
+      "decides": "the landing class (object, shared, unknown, null, gap) of each static out-of-object access, pairwise over all of them; the class picks the premises the vc.seam-out-of-object warning says are broken",
+      "theorems": ["SeaM.Report.ASep_of_report", "SeaM.Report.ANull_of_report", "SeaM.ReportExamples.gs_not_ASep", "SeaM.ReportExamples.wrapEnd_not_ANoWrap", "SeaM.ReportExamples.nu_not_ANull"],
+      "obligation": "Modelled at sea-mlir 19a433a (SeaM.Report: outOfObjectSpans with the wrap flag, definiteGapSpans, the pairwise step with the accesses not flagged whose address is an ite, the names of the warning). Sound on the known fragment only (hS: every access in bounds or a flagged access with one numeral leaf and a known width): no object/shared landing gives A-SEP (ASep_of_report), all gap gives A-NULL (ANull_of_report). Outside the fragment, SeaM.ReportExamples (SeaMTest/Core/Report.lean): at 19a433a the report names A-NOWRAP for wrap, pairs gs (shared) and names A-NULL for nu, all missed at 5d4c546; ev (a violation per pair of accesses neither of which is flagged) is still not reported; wrapEnd: the A-NOWRAP test reads only the start of an access, so a span that ends past 2^n is not named (the header reading of A-NOWRAP, narrower than SeaM.Premises.ANoWrap). Not modelled: an ite address is read as an access with more than one leaf."
+    },
+    "include/sea/Expr/Ackermann.hh::Ackermannizer::analyze": {
+      "anchor": "void analyze(const Expr &root) {",
+      "decides": "which array constants are lowered: only those used solely as the array of a select (bv -> bv, no binder); every other array is kept",
+      "theorems": ["SeaM.Boundary.AckermannAnalyze.eval_updLow_of_solution", "SeaM.Boundary.AckermannAnalyze.lowEval_of_solution", "SeaM.Boundary.AckermannAnalyze.orig_iff_origSat", "SeaM.Boundary.AckermannAnalyze.equisat_target", "SeaM.Boundary.AckermannAnalyze.unsat_sound_target", "SeaM.Boundary.AckermannAnalyze.sat_of_checked_target", "SeaMTest.Boundary.AckermannAnalyze.shape_needs_analyze"],
+      "obligation": "`bad` (SeaM.Boundary.AckermannAnalyze.bad) is analyze's test: an array constant that is a kid of a node other than a select at position 0, or the root. With it the query depends on a lowered array only through its reads (eval_updLow_of_solution), the shape SeaM.Boundary.Ackermann assumes; orig_iff_origSat wires it into equisat, unsat_sound and sat_of_checked. The bv -> bv and no-binder conditions are vacuous on Target (memories are bv n -> bv 8, no binders). Reads are keyed by index term (hash-consing); merging by linear form (Ackermann.hh:716-728) is shared_eq with SeaM.Boundary.Ackermann.merge_lowSat_iff (identifying the constants of two reads whose indices are equal in every model preserves the lowered query's satisfiability). The C++ solver query is read as a list of Target conjuncts (boundary-target-reading)."
+    },
+    "include/sea/Expr/Ackermann.hh::Ackermannizer::lower": {
+      "anchor": "Expr lower(const Expr &root) {",
+      "decides": "reads become fresh constants, merged when their linear forms are equal; functional-consistency constraints for every pair no test drops (the drop tests are the vc.ackermann-*-pairs labels)",
+      "theorems": ["SeaM.Boundary.Linear.shared_eq", "SeaM.Boundary.Linear.eval_lin", "SeaM.Boundary.Ackermann.merge_lowSat_iff", "SeaM.Boundary.Ackermann.unsat_sound", "SeaM.Boundary.Ackermann.equisat", "SeaM.Boundary.Ackermann.merge_unsat_sound", "SeaM.Boundary.Ackermann.merge_equisat", "SeaMTest.Boundary.merge_wrong_unsat"],
+      "obligation": "Two selects share one read constant when their linear forms are equal (Ackermann.hh:716-728): shared_eq makes their indices equal in every model, and merge_lowSat_iff shows that identifying the two constants then preserves LowSat. merge_wrong_unsat: merging reads whose indices differ is unsound (a satisfiable query becomes unsat). The pair loop must visit every pair of reads of one array and constrain every pair no test drops (SeaM.Boundary.Ackermann.Covered); the C++ loop is assumed complete, not checked. The C++ solver query is read as a list of Target conjuncts (boundary-target-reading)."
+    },
+    "include/sea/Expr/Ackermann.hh::AckermannModel": {
+      "anchor": "class AckermannModel : public sea::solver::Model {",
+      "decides": "rebuilds the lowered arrays from a model of the lowered query (table value(i_k) -> value(r_k), a default elsewhere; of two different values at one index, an executed read's wins)",
+      "theorems": ["SeaM.Boundary.Ackermann.model_solution", "SeaM.Boundary.Ackermann.sat_of_consistent"],
+      "obligation": "readMem/asArray (memory terms over a lowered array) are not modelled. For a consistent model the table is the one model_solution builds. For a model with a dropped pair at one index (stride rule, ownership drop) the C++ keeps the first executed read's cell (sea-mlir cfe9cc3): not modelled. The C++ solver query is read as a list of Target conjuncts (boundary-target-reading)."
+    },
+    "include/sea/Expr/Ackermann.hh::Ackermannizer::narrowPair[decider]": {
+      "anchor": "return decided(deciders, k, nullptr, a.low, b.low);",
+      "decides": "the difference decider on the k-bit narrowed offsets of two reads of one base (sea-vc --narrow-offsets, off by default; --ack-decider, on by default), with no layout values (the base cancels): a NEVER drops the pair's constraint",
+      "theorems": ["SeaM.VCDefs.drop_leafDiffRepr", "SeaM.VCDefs.drop_leafDiffFeasible", "SeaM.VCDefs.narrow_eq_iff"],
+      "obligation": "For k <= w, a NEVER at k bits makes the narrowed indices base + zext_w(t_a) and base + zext_w(t_b) differ in every model: drop_leafDiffRepr with the ranges of BvRanges::repr at k bits and no range hypothesis, drop_leafDiffFeasible with the ranges as a hypothesis. The certificate must be found at k bits; a w-bit one does not carry over (SeaMTest.DiffInterval.no_reuse_at_k). Narrowing is off by default (--narrow-offsets); which reads are narrowed and their k are chosen at tools/sea-vc/sea-vc.cpp::main[narrow-own-table] (not modelled). The C++ solver query is read as a list of Target conjuncts (boundary-target-reading)."
+    },
+    "include/sea/Expr/AckRelax.hh::runAckRelax": {
+      "anchor": "inline AckRelaxOutcome runAckRelax(",
+      "decides": "sea-vc --ack-relax: the lazy Ackermann constraint loop; an unsat answer only omits constraints of the lowered query, a sat model is checked against every omitted one",
+      "excluded": "diagnosis mode (--ack-relax), off by default"
+    },
+    "include/sea/Expr/DiffDecider.hh::DiffDecider::decide": {
+      "anchor": "  Result decide(ENode *a, ENode *b) {",
+      "decides": "NEVER / ALWAYS / unknown for two w-bit terms (sea-vc --ack-decider, on by default): residue, interval, congruence and signed tests on the cancelled linear difference, first on the unsplit forms, then on every feasible pair of leaves (ite conditions tracked, a leaf cap)",
+      "theorems": ["SeaM.Boundary.Linear.diffApart_sound", "SeaM.Boundary.Linear.always_eq", "SeaM.Boundary.Linear.neverByFeasible_sound", "SeaM.Boundary.Ackermann.never_of_leafDiffFeasible", "SeaM.Boundary.Linear.BvRange.neverByRepr_sound", "SeaM.Boundary.Ackermann.never_of_leafDiffRepr"],
+      "obligation": "Each NEVER class is a DiffApart certificate (intervalCheck_cert, never_of_congr_interval). With the ranges of BvRanges::repr (the site include/sea/Expr/BvRange.hh::BvRanges::repr; reprRange) only the layout values are a hypothesis (ValuesHold): neverByRepr_sound, never_of_leafDiffRepr."
+    },
+    "include/sea/Expr/BvRange.hh::BvRanges::repr": {
+      "anchor": "  const BvInterval &repr(const Expr &e) {",
+      "decides": "an integer interval holding a representative of each w-bit term (numerals, constants, zext, sext, concat, extract, and, or, urem, udiv, shifts by a numeral, add, sub, neg, mul, ite; layout constants as points): the ranges of the difference decider",
+      "theorems": ["SeaM.Boundary.Linear.BvRange.reprRange_sound", "SeaM.Boundary.Linear.BvRange.unsignedRange_sound", "SeaM.Boundary.Linear.BvRange.repHold_reprRanges", "SeaM.Boundary.Linear.BvRange.rangesHold_unsignedRanges", "SeaM.Boundary.Linear.BvRange.reprApart_sound", "SeaM.Boundary.Linear.BvRange.neverByRepr_sound", "SeaM.Boundary.Ackermann.never_of_leafDiffRepr", "SeaM.VCDefs.drop_leafDiffRepr", "SeaM.Boundary.Linear.BvRange.zextRange_sound", "SeaM.Boundary.Linear.BvRange.sextRange_sound", "SeaM.Boundary.Linear.BvRange.concatRange_sound", "SeaM.Boundary.Linear.BvRange.extractRange_sound", "SeaM.Boundary.Linear.BvRange.andRange_sound", "SeaM.Boundary.Linear.BvRange.orRange_sound", "SeaM.Boundary.Linear.BvRange.uremRange_sound", "SeaM.Boundary.Linear.BvRange.udivRange_sound", "SeaM.Boundary.Linear.BvRange.lshrRange_sound", "SeaM.Boundary.Linear.BvRange.shlRange_sound"],
+      "obligation": "reprRange is compute on the index terms, case for case (numerals, constants, zext, sext, concat, extract, bvand, bvor, bvurem, bvudiv, bvlshr / bvshl by a numeral, add, sub, neg, mul, ite; layout constants as points under ValuesHold), with the rule of each operator (zextRange_sound, sextRange_sound, concatRange_sound, extractRange_sound, andRange_sound, orRange_sound, uremRange_sound, udivRange_sound, lshrRange_sound, shlRange_sound; SMT-LIB total semantics: bvurem x 0 = x, bvudiv x 0 = ~0, shifts by >= w give 0); reprRange_sound: every model of the layout values has a representative of each term in its interval, and the two range tables hold (repHold_reprRanges, rangesHold_unsignedRanges), so the decider theorems need no range hypothesis. Idx is indexed by the width, so the operands of zext, sext, concat and extract are terms of their own widths, walked by the C++ rules but without layout values. Differences: n-ary bvadd and bvmul are binary in Lean and clamp after each step; the intervals can differ, never the soundness (n-ary bvand, bvor and concat as nested binary terms get the same interval). The C++ looks up layout values on any node (BvRange.hh:188-192); Lean only on atoms, and not inside the operands of zext, sext, concat and extract (at any width, including n). A C++ term of unknown width has no range (known = false); every Lean term has its width, and a term whose width arguments do not fit (never built by the C++) gets the full range."
+    },
+    "include/sea/Expr/LinearForms.hh::LinearForms::compute": {
+      "anchor": "  Linear compute(ENode *n) {",
+      "decides": "the linear form S + c of a w-bit index term: bvadd, binary bvsub, bvneg, bvmul by a numeral, numerals, an ite whose branches have one constant; layout constants as numerals; every other term an atom",
+      "theorems": ["SeaM.Boundary.Linear.eval_lin", "SeaM.Boundary.Linear.shared_eq"],
+      "obligation": "Moved out of Ackermann.hh (0997b89 :233-300); the one change is that a bvsub of another arity than two is an atom (bvsub is binary at 19a433a, as Idx.sub is)."
+    },
+    "include/sea/Expr/LowBits.hh::LowBits::of": {
+      "anchor": "  Expr of(const Expr &e, unsigned k) {",
+      "decides": "a k-bit term equal to the low k bits of a term, its arithmetic rebuilt at k bits (sea-vc --narrow-offsets, off by default)",
+      "theorems": ["SeaM.VCDefs.BE.lowBits_eval"],
+      "obligation": "BE mirrors the operators that build inspects, case by case (SeaM/VCDefs/LowBits.lean, written against 3688701; LowBits.hh is unchanged at 19a433a)."
+    },
+    "include/sea/Expr/SumNames.hh::SumNamer::name": {
+      "anchor": "  Expr name(const Expr &query) {",
+      "decides": "sea-vc --vc-defs (default inline: not run): shared index sums get names def.<k> defined from a parent sum (eq, hidden), or are replaced by the nested definition term (nest)",
+      "theorems": ["SeaM.VCDefs.Sums.definition_exact", "SeaM.VCDefs.Sums.rewrite_eval", "SeaM.VCDefs.Sums.equisat", "SeaM.VCDefs.Sums.equisat_hidden", "SeaM.VCDefs.Sums.nest_exact"],
+      "obligation": "Plan.WF is a hypothesis, established by the C++ planning (collect/findParents/chooseNames), not modelled. The Lean model is single-width (sums of different widths are different units in the C++, Set::w); SumNames.lean lists this difference."
+    },
+    "include/sea/Expr/AddrRangeMap.hh::AddrRangeAnalysis": {
+      "anchor": "class AddrRangeAnalysis {",
+      "decides": "alpha(term): per base an offset interval; disjoint maps decide a pointer compare (fired through the arm.* labels)",
+      "theorems": ["SeaM.Pointer.Arm.alpha_claim", "SeaM.Pointer.Arm.disjoint_sound"]
+    },
+    "include/sea/Expr/ExprOpBool.hh::boolop::land/lor/limp/lite/lneg": {
+      "anchor": "inline Expr land(const Expr &e1, const Expr &e2) {",
+      "decides": "construction-time folds used everywhere terms are built: x&&x=x, true/false units and absorbers, true->x=x, x->true=true, false->x=true, x->x=true, ite(true/false,..), ite(c,t,t)=t, !true, !false, !!x",
+      "theorems": ["SeaM.Target.boolAndList_drop_unit", "SeaM.Target.boolAndList_absorber", "SeaM.Target.boolAndList_duplicate", "SeaM.Target.boolOrList_drop_unit", "SeaM.Target.boolOrList_absorber", "SeaM.Target.boolOrList_duplicate", "SeaM.Target.boolean_impl_true_left", "SeaM.Target.boolean_impl_false_left", "SeaM.Target.boolean_impl_true_right", "SeaM.Target.boolean_impl_self", "SeaM.Target.ite_true", "SeaM.Target.ite_false", "SeaM.Target.ite_equal_branches", "SeaM.Target.boolean_not_true", "SeaM.Target.boolean_not_false", "SeaM.Target.boolean_not_not"],
+      "obligation": "Same equations as the labelled bool.*/ite.* rules; ite(c,t,t)=t here is on syntactic equality (hash-consing)."
+    },
+    "include/sea/Expr/ExprOpBool.hh::boolop::naryFold": {
+      "anchor": "Expr naryFold(const R &r, ExprFactory &efac, Bin binary) {",
+      "decides": "n-ary land/lor: the binary folds over the operand list",
+      "theorems": ["SeaM.Target.boolAndList_drop_unit", "SeaM.Target.boolAndList_absorber", "SeaM.Target.boolOrList_drop_unit", "SeaM.Target.boolOrList_absorber"]
+    },
+    "include/sea/Expr/ExprOpPtr.hh::withByteOffset/addressPlus/byteAddress": {
+      "anchor": "inline Expr addressPlus(const Expr &a, const Expr &o) {",
+      "decides": "byte addresses at the boundary and in the rules: K on a promised node, a numeral folded mod 2^n on an unflagged node, k pushed into ite leaves",
+      "theorems": ["SeaM.Pointer.ViewRewrites.addressPlus_addr", "SeaM.Boundary.eval_byteAddress"],
+      "obligation": "Value-exact. The mod-2^n fold on an unflagged node feeds ptrindex.absorb-k, whose interaction with R-STRIDE is a known wrong unsat at 0997b89 (see the cmp.stride / row.smap-abort-stride rows)."
+    },
+    "include/sea/Expr/ExprOpPtr.hh::promise": {
+      "anchor": "inline Expr promise(const Expr &node, unsigned n) {",
+      "decides": "the P1-P3 no-wrap formula of a flagged ptr.index (what sea-check-ptr-index asserts and the stride rule trusts)"
+    },
+    "include/sea/Expr/ExprOpPtr.hh::PtrIndexExpander": {
+      "anchor": "class PtrIndexExpander {",
+      "decides": "ptr.index nodes to b + sum x_k*s_k + c + K, markers erased, PTR_DIFF/PTR_EQ/IS_OVERLAP erased",
+      "theorems": ["SeaM.Pointer.Term.erase_correct", "SeaM.Boundary.circularOverlap_iff", "SeaM.Boundary.emittedOverlap_iff", "SeaM.Boundary.emittedOverlapSat_iff"],
+      "obligation": "Counted as ptrindex.expanded (theorem-map.json)."
+    },
+    "include/sea/Expr/ExprRewriter.hh::ExprRewriter": {
+      "anchor": "\"rewriter stopped at maxRuleCalls; term not rewritten\"",
+      "decides": "the fixpoint engine: rules applied bottom-up under congruence, normal forms cached per node and reused; on maxRuleCalls it returns the input term unchanged",
+      "theorems": ["SeaM.derivation_sound"],
+      "obligation": "Cache reuse is sound when every rule's premise is global to the run (SeaM's Condition is one per derivation); a context-dependent rule would need the context in the cache key."
+    },
+    "include/sea/Expr/Smt/ConstArrayDefs.hh::ConstArrayDefs": {
+      "anchor": "bool joinsExclusive(const std::function<bool(expr::Expr)> &isTrue) const;",
+      "decides": "Yices/Bitwuzla: an equation a = t or a join g_i -> a = t_i with a const-array leaf is dropped and a substituted by its definition (ite over the guards); exact iff no two join guards hold together, checked on a sat model",
+      "theorems": ["SeaM.Boundary.ConstArrayDefs.step_holds_lowered", "SeaM.Boundary.ConstArrayDefs.lowers_sat", "SeaM.Boundary.ConstArrayDefs.lowers_unsat_sound", "SeaM.Boundary.ConstArrayDefs.step_holds_orig", "SeaM.Boundary.ConstArrayDefs.lowers_holds_orig", "SeaM.Target.eval_substMem"],
+      "obligation": "Unsat of the inlined query is sound with no exclusivity premise (lowers_unsat_sound), under TailFresh: the tail constName(a) + \"!free\" (ConstArrayDefs.cpp:167-169) is a constant of its own, which the C++ does not check (a name collision would identify a tail with another constant). Sat needs at most one guard per join (lowers_holds_orig). Not modelled: memory equalities nested inside a formula (Target has none; the substitution is the same), the search for the definitions, Yices' rewriteConstArraySelects. The C++ solver query is read as a list of Target conjuncts (boundary-target-reading)."
+    },
+    "lib/Expr/ConstArrayDefs.cpp::ConstArrayDefs::joinsExclusive": {
+      "anchor": "bool ConstArrayDefs::joinsExclusive(",
+      "decides": "the model check that makes a sat answer under the substituted joins trustworthy (unsat is sound without it)",
+      "theorems": ["SeaM.Boundary.ConstArrayDefs.exclusive_back_iff", "SeaM.Boundary.ConstArrayDefs.lowers_holds_orig", "SeaM.Boundary.ConstArrayDefs.check_fails_of_unsat", "SeaMTest.Boundary.ConstArrayDefs.spurious_sat"],
+      "obligation": "exclusive_back_iff: the check evaluates each stored guard with every definition substituted (apply) in the solver's model, i.e. exclusivity in the model lowers_holds_orig builds. check_fails_of_unsat: every spurious sat answer fails the check (the backends answer unknown). spurious_sat: without the check sat is unsound. The C++ solver query is read as a list of Target conjuncts (boundary-target-reading)."
+    },
+    "include/sea/Transforms/WidthDomain.h::inWideByteDomain": {
+      "anchor": "inline bool inWideByteDomain(MemType memTy, unsigned bits) {",
+      "decides": "a wide byte-memory access stays one width term iff 0 < bytes <= 2^n (shared by sea-split-wide-access{keep-byte-wide} and the VC entry)",
+      "theorems": ["SeaM.Expr.eval_byteInFixed", "SeaM.read_write_hit"],
+      "obligation": "The Lean width domain admits bytes <= 2^n including the full circle (byteInFixed)."
+    },
+    "lib/Dialect/Sea/SeaOps.cpp::SimplifyCondBr": {
+      "anchor": "struct SimplifyCondBr : OpRewritePattern<CondBrOp> {",
+      "decides": "canonicalizer: cond_br on a constant becomes br (and the CFG cleanup that follows)"
+    },
+    "lib/Dialect/Sea/SeaOps.cpp::SimplifyBr": {
+      "anchor": "struct SimplifyBr : OpRewritePattern<BrOp> {",
+      "decides": "canonicalizer: merges a block into its single predecessor (canon.fold.br-merge), keeping reach-site blocks"
+    },
+    "lib/Dialect/Sea/SeaOps.cpp::FoldConstAssume/FoldConstAssert": {
+      "anchor": "struct FoldConstAssume : OpRewritePattern<AssumeOp> {",
+      "decides": "canonicalizer: assume/assert of a constant (true: erased; false: the block's rest becomes unreachable / the assert stays reported); labels canon.fold.assume-*/assert-*",
+      "theorems": ["SeaM.Passes.fold_assume_true", "SeaM.Passes.fold_assume_false", "SeaM.Passes.fold_assert_true", "SeaM.Passes.fold_assert_false"],
+      "obligation": "Straight-line model with checks of a constant (SeaM.Passes.CStmt); reach-site markers, region simplification and the VC's block reachability are not modelled."
+    },
+    "lib/Dialect/Sea/SeaOps.cpp::ForwardStoredValue": {
+      "anchor": "struct ForwardStoredValue : OpRewritePattern<LoadOp> {",
+      "decides": "canonicalizer: load(store(m, p, v), p) = v for integers when the access spans at most 2^w index units and no in-place consumer of the store's result may write the cells first (mayBeClobberedBefore), every layout (byte, word, keyed, shadow); label canon.fold.load-stored",
+      "theorems": ["SeaM.read_write_hit"],
+      "obligation": "Lean covers the byte layout (w <= 2^n bytes, the C++ guard); word, keyed and shadow layouts are not modelled."
+    },
+    "lib/Dialect/Sea/SeaOps.cpp::LoadOp::fold": {
+      "anchor": "OpFoldResult LoadOp::fold(FoldAdaptor) {",
+      "decides": "folder: an integer load of a sea.mem.const %v of a constant %v is that constant once per cell (a non-constant %v is not folded), on an address-indexed exact or keyed memory, without align above 1, a flagged ptr.index on the address chain or a possible clobber (mayBeClobberedBefore); label canon.fold.load-const-mem",
+      "theorems": ["SeaM.Pointer.Term.select_constMem", "SeaM.Pointer.Term.wselect_constMem"],
+      "obligation": "The array read axiom on a byte memory (keyed cells and shadow memories are not modelled); see the canon.fold.load-const-mem row. Only a constant value folds (since sea-mlir 7d234d2), and a constant has no pointer marker, so the folder creates no provenance; the 2563aae route, a load of sea.mem.const (sea.addr.to_bits p) folded to to_bits(p) and resolved by ptr.load-resolve to p, is closed, as seam::constArrayCell refuses it for the rewriter."
+    },
+    "lib/Dialect/Sea/SeaOps.cpp::mayBeClobberedBefore": {
+      "anchor": "static bool mayBeClobberedBefore(Value mem, Operation *read, Value addr,",
+      "decides": "the no-clobber guard of the two load folds (ForwardStoredValue, LoadOp::fold): a fold is refused when an in-place consumer of the memory version (a store, memset, memmove destination, memhavoc, mem.fill, through branches) may run before the load and may write its cells (writesOutside, rootFixedOver); since sea-mlir 82b3982 the reachability of the read's block is answered by ReachesBlock (BlockOrder.h: a cached topological order inside sea-canonicalize's BlockOrderScope, else the backward walk it replaced), the same question",
+      "excluded": "refuses folds only: in the VC every memory version is a value, so each fold it allows is the read-over-write or read axiom equation of its row; it keeps the in-place interpreter's no-clobber-violated replay diagnostic visible"
+    },
+    "lib/Dialect/Sea/SeaOps.cpp::foldByEval": {
+      "anchor": "static OpFoldResult foldByEval(Operation *op, ArrayRef<Attribute> operands) {",
+      "decides": "constant folding of pure ops by evaluating sea's semantics (SCCP and the canonicalizer use it); flagged add/sub/mul/shl/abs fold only constants that keep the promise (foldWrap, brokenWrapPromise); select/abs folds"
+    },
+    "lib/Dialect/Sea/SeaOps.cpp::identityFolds": {
+      "anchor": "static OpFoldResult foldWrap(Operation *op, ArrayRef<Attribute> operands) {",
+      "decides": "Folders with a non-constant operand, by identities of sea's semantics: x + 0, x - 0, x - x, x * 0, x * 1 (flagged only above width 1), x << 0 (also with nsw / nuw); and / or / xor with x itself, 0 or all-ones, (x ^ k) ^ k (foldBitIdentity); icmp of x with itself or an unsigned bound against 0; addr.cmp of one address or of two constant addresses (constAddress)"
+    },
+    "lib/Dialect/Sea/SeaIntRanges.cpp::inferResultRanges": {
+      "anchor": "void ShlOp::inferResultRanges(ArrayRef<ConstantIntRanges> argRanges,",
+      "decides": "interval transfer functions of the pure ops (nsw/nuw used when present) that sea-range-fold folds with"
+    },
+    "lib/Transforms/ApplyTracking.cpp::ApplyTrackingPass": {
+      "anchor": "class ApplyTrackingPass",
+      "decides": "sets `tracked` on each update by its closest dominating tracking marker and erases the markers"
+    },
+    "lib/Transforms/LowerBoxAll.cpp::LowerBoxAllPass": {
+      "anchor": "class LowerBoxAllPass",
+      "decides": "a sea.box.all used only in assert polarity becomes its body at a nondet index t with assume(t < N) (Skolemization); other uses refused"
+    },
+    "lib/Transforms/ScalarizeStructs.cpp::ScalarizeStructsPass": {
+      "anchor": "class ScalarizeStructsPass",
+      "decides": "struct values to their leaves (selects, block arguments, nondet split per leaf; pointer leaves of struct.nondet are null)"
+    },
+    "lib/Transforms/DropFreshMemHavoc.cpp::DropFreshMemHavocPass": {
+      "anchor": "class DropFreshMemHavocPass",
+      "decides": "drops a memhavoc of an object whose chain back to sea.mem.nondet passes no update of it and no read of a version before it may read it (DropFreshMemHavoc.cpp:473-546); keeps a memhavoc whose block can reach itself, and under --memhavoc-null=error one whose pointer may be null; reports A-SEP reliance when any access precedes the drop or the range is not provably in its object",
+      "theorems": ["SeaM.Passes.drop_havoc_iff", "SeaM.Passes.fixDrop_sound", "SeaM.Passes.abDrop_sound", "SeaM.Passes.abDropAux_fix"],
+      "obligation": "Straight-line code only: abDrop models the pass on a straight-line program with every object allocated before it and every pointer of known provenance; it drops what fixDrop drops and counts at least as much (abDropAux_fix), so abDrop_sound follows from fixDrop_sound. Not modelled: allocations inside the program (HappensBefore), branches, joins and block arguments, the coarse walk of priorAccesses, pointers of unknown allocation (the pass keeps the havoc or treats the read as reading the object), sea.mem.const roots (kept) and the null modes (noop: a maybe-null drop is counted with the null guards, an open semantics decision; error: kept), memset, memmove and mem.fill (as updates, and a memmove source as a read); accesses wider than one byte (Stmt has one-byte load and store); reset-modified, is-modified and print ops; a pointer through a select over several allocations (Ptr has one provenance). Loops: a havoc whose block can reach itself is kept (:497), so a dropped havoc runs at most once per execution, the one-site premise of drop_havoc_iff. At sea-mlir 5d4c546 the pass was refuted (SeaMTest.Passes.DropFreshMemHavoc: doubleHavoc_*, a read between two havocs of one object; xprov_*, A-SEP broken and not reported); at 19a433a it keeps doubleHavoc's second havoc and reports xprov (doubleHavoc_ab, xprov_ab)."
+    },
+    "lib/Transforms/GuardNullMemHavoc.cpp::GuardNullMemHavocPass": {
+      "anchor": "class GuardNullMemHavocPass",
+      "decides": "a memhavoc whose pointer may be null runs only when it is not null",
+      "theorems": ["SeaM.Passes.guardNull_eq"]
+    },
+    "lib/Transforms/LowerTracking.cpp::LowerTrackingPass": {
+      "anchor": "class LowerTrackingPass",
+      "decides": "modified-object sets as a shadow memory keyed by sea.ptr.base (store and mem.fill: 1; range op: n != 0 ? 1 : old; reset: 0)"
+    },
+    "lib/Transforms/LowerFatPointers.cpp::LowerFatPointersPass": {
+      "anchor": "class LowerFatPointersPass",
+      "decides": "offset/size companions of every pointer and companion memories; sea.ptr.base to p - off(p), sea.ptr.dereferenceable to the bounds test; a loaded pointer gets the companions stored with its cell, so its metadata is the stored pointer's only under ptr-meta-intact (counted: a query of a loaded pointer's metadata without the address check), unless the default --ptr-meta-root=zero (constant 0 root companions, a pointer loaded from a never-written cell has size 0; fat.ptr-load-unwritten) and no integer or partial pointer write into a pointer-holding memory establish it by syntax; --ptr-meta-addr=check adds an address companion and strengthens the job's checks of loaded pointers to to_int(p) == addr(p), resting on ptr-int-copy-inb when integer copies or partial pointer writes can reach pointer cells (counters on the program, sea.ptr_meta)"
+    },
+    "lib/Transforms/PtrIntIdiom.cpp::PtrIntIdiomPass": {
+      "anchor": "class PtrIntIdiomPass",
+      "decides": "sea-vc --ptr-int-idiom (off by default): a choice between a pointer and null written through integers (from_int(select(c, 0, to_int(p))), from_int(sext(b) & to_int(p))) becomes a select of pointers, so the result has p's object where it had none (size 0 in the lowering, PTR_FROM_INT in the VC); every other from_int stays. Rests on the named assumption ptrint-provenance (the integer round trip keeps p's object), reported as assume.ptrint-provenance and in check-inb's under=. Not modelled: an MLIR transform before the VC; the Lean model starts from the rewritten program."
+    },
+    "lib/Transforms/PlaceStatic.cpp::PlaceStaticPass": {
+      "anchor": "class PlaceStaticPass",
+      "decides": "places every object at a constant address (segments; null at 0, size-0 objects one unit; a redzone of --place-redzone units, at least 1, after every object, so that an address in an object or one past its end is in no other object; by default each object but null owns a power-of-two slot aligned to its size, --place-slots=aligned, else every object at its own align, warning place.slots-fallback); an allocation of non-constant size gets max-symbolic-size units and, by --symbolic-size, an assume that the size fits (counted on the program where it is made: assume.symbolic-size-bound), a premise assert (sea.premise; its failure is premise.failed, main[premise-failed]) or an error; objects are named by their site and context (<kind>.<siteKey>, so unrolled copies of an allocation are distinct objects) and an allocation inside a loop is refused (place.alloc-in-loop)"
+    },
+    "lib/Transforms/CheckAlign.cpp::CheckAlignPass": {
+      "anchor": "class CheckAlignPass",
+      "decides": "the A-ALIGN discharge job: before every load / store / memset / memmove (destination and source) with align a >= 2, asserts (addr & (a-1)) == 0 on that op's own address value (CheckAlign.cpp:63-100), so only on executions that reach the op; drops the program's own asserts (not the premise asserts, sea.premise, which nothing assumes)",
+      "theorems": ["SeaM.aligned_iff_mask", "SeaM.aligned_iff_mask_any", "SeaM.Pointer.Term.wide_row_aligned"],
+      "obligation": "Discharged = consumed. The consumers (accessAligns, SeaMRules.hh:2456-2465, wide.row-aligned; sea-widen-memory's align test, WidenMemory.cpp:128-131) use the align of an access at that access's address term, which is the asserted value whatever its def chain (block argument, loaded pointer); the mask, a - 1 truncated to n bits (CheckAlign.cpp:80-82), makes the test Aligned for every power of two a = 2^k (aligned_iff_mask for k <= n, aligned_iff_mask_any for every k: for a > 2^n the mask is all ones and only address 0 passes). The firing's stated premise (accessAligns) is unguarded per leaf term while the assertion holds only on executions reaching the access: stronger than needed, not a gap. At sea-mlir 5d4c546 the mask APInt(n, a-1) aborted a Debug build for a > 2^n."
+    },
+    "lib/Transforms/CheckPtrIndex.cpp::CheckPtrIndexPass": {
+      "anchor": "class CheckPtrIndexPass",
+      "decides": "the GEP-promise discharge job: before every load / store / memset / memmove (destination and source) / mem.fill asserts, for each flagged ptr.index on the address's def chain (the GEP, its base, a ptr.add / addr.add base, both operands of a sea.select), guard -> P1-P3 of that GEP (signed for inbounds/nusw, unsigned for nuw, both if both), the guard the conjunction of the enclosing select conditions (CheckPtrIndex.cpp:107-152, 154-231); the walk stops at a block argument (warning check-ptr-index.phi), at any other op it does not follow (a load, addr.from_bits, ...: warning check-ptr-index.not-followed; silent at sea-mlir 5d4c546), and silently at a fresh object, null or a nondeterministic pointer; drops the program's own asserts (not the premise asserts, sea.premise, which nothing assumes)",
+      "theorems": ["SeaM.Pointer.CheckPtrIndexExamples.discharged_iff_consumed", "SeaM.Pointer.Term.smap_stride_skip_promised"],
+      "refuted": "SeaM.Pointer.CheckPtrIndexExamples.blockArg_then_stride_wrong and viaMemory_then_stride_wrong: the consumer (accessPtrIndexPremise, SeaMRules.hh:1052-1084, R-STRIDE :996-1041) uses the promise of every flagged leaf of the read's address term under its ite guards; a GEP reaching the access through a block argument or through memory (store + load, addr.to_bits / addr.from_bits) is such a leaf but gets no assertion (at 19a433a a warning names the def where the walk stops), so the job answers unsat while sea-vc --seam --seam-stride gives a wrong unsat. On the chains the walk follows the assertion equals the consumed premise guard for guard (discharged_iff_consumed); the per-node formula (CheckPtrIndex.cpp:154-215) matches op::ptr::promise and IndexPromise (both flags: the VC keeps nusw, the job asserts both: stronger)."
+    },
+    "lib/Transforms/WidenMemory.cpp::WidenMemoryPass": {
+      "anchor": "class WidenMemoryPass",
+      "decides": "each byte memory class becomes a memory of k-byte cells for the largest k in K, K/2, ..., 2 for which all its accesses are aligned k-byte words (alignment proved or taken from `align`; per-class=false tries only K)",
+      "theorems": ["SeaM.Passes.widen_store", "SeaM.Passes.widen_load"],
+      "obligation": "Assumes every promised access is aligned (`align` is a compiler-justified type property; a broken promise is a hard stop, as for an A-SEP violation); SeaMTest.Passes.WidenMemory.misaligned_store_differs is the control. memset/memmove/memhavoc on words, and a mem.fill's data packed into words (little-endian, whole aligned words only), not modelled."
+    },
+    "lib/Transforms/WidenMemory.cpp::constWord": {
+      "anchor": "// a constant memory: every word is k copies of its byte",
+      "decides": "A sea.mem.const at the root of a class widened to k gets the word of k copies of its byte (a splat constant, or a concat tree of the byte)"
+    },
+    "lib/Transforms/ExpandSmallMemMove.cpp::ExpandSmallMemMovePass": {
+      "anchor": "class ExpandSmallMemMovePass",
+      "decides": "a memmove of constant length <= K becomes len loads then len stores",
+      "theorems": ["SeaM.Passes.expandSmallMemMove_eq"]
+    },
+    "lib/Transforms/ExpandMemSet.cpp::ExpandMemSetPass": {
+      "anchor": "class ExpandMemSetPass",
+      "decides": "memset/memmove of symbolic length: assume(n <= K) and K guarded stores (not under --seam)",
+      "theorems": ["SeaM.Passes.expandMemSet_eq", "SeaM.Passes.expandMemMove_eq"],
+      "obligation": "Exact for len <= K; executions with len > K are cut by the assume, counted on the program where it is made (assume.memset-bound; a bound a later fold removes still counts)."
+    },
+    "lib/Transforms/ExpandMemFill.cpp::ExpandMemFillPass": {
+      "anchor": "class ExpandMemFillPass",
+      "decides": "sea.mem.fill to one store per cell, in order, at addr + k * c (k = 0 .. N-1, the first at addr itself), after sea-widen-memory (the memory's cell type); with keep-bytes (sea-vc --seam) the fills of byte memories stay (the mfill term), the others (word layouts, keyed) are expanded; counters vc.expand-mem-fill",
+      "theorems": ["SeaM.rangeFill_eq_fillStores", "SeaM.fillStores_eq_rangeFill"],
+      "obligation": "Byte memories: the in-order byte stores from addr are fillStores m d 0 data (byte i at d + i) and equal rangeFill (rangeFill_eq_fillStores, data.length <= 2^n; the op verifier gives N * c < 2^w). Not modelled: word layouts (the data packed into k-byte words by sea-widen-memory, one k-byte store per word), keyed memories and memories whose cells are not i8 (expanded-other); under --seam (keep-bytes) the pass expands only these."
+    },
+    "lib/Transforms/LowerSeaImp.cpp::LowerSeaImpPass": {
+      "anchor": "class LowerSeaImpPass",
+      "decides": "seaimp variables to SSA values (first in the VC lowering; a no-op without seaimp ops): each region access becomes get / sea op inplace / set of the memory, then MLIR's Mem2Reg promotes every variable (joins get block arguments; a get no set reaches reads the variable's initial value, a nondet op made at the entry: sea.nondet, sea.struct.nondet, sea.mem.nondet, sea.ptr.null for pointers, sea.mem.const for a memory with init). Not modelled: the seaimp dialect; the Lean model starts from sea programs."
+    },
+    "lib/VC/FoldTopEqs.cpp::TopEqFolder::fold": {
+      "anchor": "Expr TopEqFolder::fold(Expr query) {",
+      "decides": "--vc-fold-top-eqs, step 1 (on by default where it applies: --simplify on, no --reach, no --ack-relax): the top-level facts of the query (T = c, the parts of concat(a, b) = c, Boolean constants; a term that mentions an object is skipped) are substituted into the other conjuncts, the defining conjunct kept, and the query simplified again, to a fixpoint or 64 rounds, before the solver boundary; in each round after the re-simplification, the concat-ite hoist (--vc-fold-concat-ite, numeral mode by default); after the last round, the facts a kept round substituted where no conjunct stated them and that no conjunct of the result states are conjoined again (re-added).",
+      "theorems": ["SeaM.Boundary.FoldTop.LostRun.iff_readd", "SeaM.Boundary.FoldTop.LostRun.sat_iff_readd", "SeaM.Boundary.FoldTop.LostRun.iff", "SeaM.Boundary.FoldTop.round_of_lost", "SeaM.Boundary.FoldTop.TrailRun.iff", "SeaM.Boundary.FoldTop.TrailRun.sat_iff", "SeaM.Boundary.FoldTop.TrailRun.imp", "SeaM.Boundary.FoldTop.TrailRun.iff_of_stated", "SeaM.Boundary.FoldTop.TrailRun.iff_of_kept", "SeaM.Boundary.FoldTop.factsOn_sound", "SeaM.Boundary.FoldTop.hoist_eval", "SeaMTest.Boundary.FoldTopEqs.readded_unsat", "SeaMTest.Boundary.FoldTopEqs.lost_readded", "SeaMTest.Boundary.FoldTopEqs.owned_not_lost", "SeaMTest.Boundary.FoldTopEqs.dropped_round", "SeaMTest.Boundary.FoldTopEqs.unstated_new_fact", "SeaMTest.Boundary.FoldTopEqs.unsound_lookup", "SeaMTest.Boundary.FoldTopEqs.unregistered_path", "SeaMTest.Boundary.FoldTopEqs.unsound_owner", "SeaMTest.Boundary.FoldTopEqs.incomplete_owner", "SeaMTest.Boundary.FoldTopEqs.owner_substituted", "SeaMTest.Boundary.FoldTopEqs.simp_changes_models", "SeaMTest.Boundary.FoldTopEqs.unstated_needed", "SeaMTest.Boundary.FoldTopEqs.sat_without_trail", "SeaMTest.Boundary.FoldTopEqs.unowned_fact", "SeaMTest.Boundary.FoldTopEqs.substituted_defining", "SeaMTest.Boundary.FoldTopEqs.unprotected_path", "SeaMTest.Boundary.FoldTopEqs.two_conditions"],
+      "obligation": "At sea-mlir 15538fc (FoldTopEqs.cpp unchanged since a8ea692) each round (FoldTopEqs.cpp:509-580) registers facts (factsOf, :525-541; they hold where their conjunct does, factsOn_sound), decides ownership (a conjunct owns the keys it states with the map's value, :536-539), substitutes the whole map, a conjunct that owns a key rebuilt by keep and the others substituted (:543-549), re-simplifies and hoists (:550-553), and records the keys it replaced where no conjunct of the round owns them (roundLost, :443-452); a round whose result is its query is dropped with its lost keys (:559-560), a kept one merges them (:561-563). After the last round the lost facts that no conjunct of the result states with the map's value are conjoined again, as registered (lostAtoms, :454-485; :568-576), and sea-vc sends that query (sea-vc.cpp:7381) and uses the round maps for origins only (:7382-7384). Modelled by LostRun: a run whose rounds satisfy seven hypotheses (the new facts are facts of the query; the lookup returns facts of the trail; every stated key is registered before the substitution; sound and complete ownership; owners kept, the others substituted; the re-simplification and the hoist keep the models), each needed (controls unstated_new_fact, unsound_lookup, unregistered_path, unsound_owner, incomplete_owner, owner_substituted, simp_changes_models). For every environment Q0 holds iff the lost facts and the result hold (LostRun.iff), and iff the result with the lost facts it does not state holds (LostRun.iff_readd), so the two are equisatisfiable (LostRun.sat_iff_readd), under hst: the C++ test stated (:462-472) reports only facts of a conjunct of the result (control unstated_needed). Examples: lost_readded and readded_unsat (the x * x = 5 run of sat_without_trail, unsatisfiable again with its lost fact), owned_not_lost, dropped_round. Constant facts are re-added too (:478-482); step 2 eliminates them (TopConstEliminator::eliminate, ElimInv). Taking the C++ as an instance of LostRun is a reading of :509-580 against the seven hypotheses, not proved. At cfe9cc3 sea-vc sent the result without the lost facts (sea-vc.cpp:7169-7172 there), so only every model of the query was one of the result (TrailRun.imp; controls sat_without_trail, unowned_fact). The registered facts form a trail (the map facts, never rewritten; roundMaps, :565) and the query is equivalent to the trail conjoined with the result (TrailRun.iff, TrailRun.sat_iff); the result alone is equivalent to the query when it still states every trail fact (TrailRun.iff_of_stated), and a part of the trail suffices when the result states the rest (TrailRun.iff_of_kept). Whether a rewrite loses an owner (the open points of docs/design/FoldTopEqs.md, \"Step 1's trail\", in sea-mlir) bears only on whether the lost facts are empty, not on the equivalence. Controls: substituted_defining (no conjunct kept: x = 5 becomes 5 = 5), unprotected_path (the skipped concatenation on the defining path substituted). The concat-ite hoist is an equation (hoist_eval, for any part); two_conditions: parts on two conditions do not hoist. The skip of the terms that mention an object (mentionsObject, skipped-base) is a parameter: the theorems hold for every skip, none included; the C++ skips them so that the premise rules keep the objects they read, which the value of the query does not need. The re-simplification fires SeaM rules, each covered by its own theorem; a premise rule's theorem gives the same models only under its premise, so the re-simplification step is exact only where those premises hold. Open: whether a value fact substituted here can enable a premise-rule firing whose premise the program does not give; --seam-check reports the trail context fold-top-eqs as unexpressible, so no oracle checks such firings. Modelled over Target conjuncts (SeaM/Boundary/FoldTopEqs.lean): factsOf, splitConcat, substMap and keep, with binary concatenations; the lookup is any function that returns facts of the map; in LostRun ownership and the kept conjuncts are those the C++ decides (ownOf, keptOf), in TrailRun they are the round's arguments. Not modelled: the flattening and deduplication of conjuncts, boolop::land, the n-ary concatenation, a part of unknown width (skipped-untyped), the hoist's traversal and its numeral mode, the order and repetitions of the lost facts, image(). The reading of n-ary nodes (concat, bvadd, bvand) as nested binary ones is not injective (concat(a, b, c) and concat(a, concat(b, c)) read alike), so taking the C++ as an instance needs the reading injective on the nodes that occur, which hash-consing and the boundary reading cover. The C++ query before the boundary is read as a list of Target conjuncts (boundary-target-reading)."
+    },
+    "lib/VC/FoldTopEqs.cpp::TopConstEliminator::eliminate": {
+      "anchor": "Expr TopConstEliminator::eliminate(Expr query) {",
+      "decides": "--vc-fold-top-eqs, step 2, after the Ackermann lowering: the top-level definitions x = c of constants (c a numeral or a Boolean constant; the layout facts obj.k = a and the Ackermann reads among them) leave the query: every conjunct is substituted, to a fixpoint, a conflicting redefinition is kept and becomes false; the model trail extends the solver's model by the eliminated values (TrailModel); counters vc.model-trail.",
+      "theorems": ["SeaM.Boundary.ElimInv.round", "SeaM.Boundary.ElimInv.sat_iff", "SeaM.Boundary.ElimInv.extend_models"],
+      "obligation": "Each round (FoldTopEqs.cpp:303-335) keeps or drops conjuncts, a dropped one a definition whose entries agree with the trail (ElimInv.round); the result is equisatisfiable with the query (ElimInv.sat_iff) and a model of it extended by the trail is a model of the query (ElimInv.extend_models). Modelled over Target queries: the C++ Expr query after the boundary and the Ackermann lowering is read as a Target list, as for the other boundary theorems. Not modelled: the flattening and deduplication of conjuncts, boolop::land, the hash-consed node identity, and the search (which conjuncts a round takes), as SeaM/Boundary/ModelTrail.lean says. The C++ solver query is read as a list of Target conjuncts (boundary-target-reading)."
+    },
+    "include/sea/Expr/CanonicalSums.hh::CanonicalSums": {
+      "anchor": "class CanonicalSums {",
+      "decides": "sea-vc --vc-canonical-sums (off by default): the last encoding step before the solver spells every maximal bit-vector sum as P + ~N + c over one leaf order and balances equalities with a sum side. Not modelled: a non-default exact encoding with no Lean model."
+    },
+    "lib/Transforms/MergeAsserts.cpp::MergeAssertsPass": {
+      "anchor": "class MergeAssertsPass",
+      "decides": "BMC form: every assert P becomes cond_br P to a continuation with assume P, else to the exit with false; halts to exit(true)"
+    },
+    "lib/Transforms/SplitWideAccess.cpp::SplitWideAccessPass": {
+      "anchor": "class SplitWideAccessPass",
+      "decides": "an n-cell load/store becomes n cell accesses at index + i (little-endian concat/extract); keep-byte-wide keeps width-domain accesses whole"
+    },
+    "lib/Transforms/ExpandIntrinsics.cpp::ExpandIntrinsicsPass": {
+      "anchor": "class ExpandIntrinsicsPass",
+      "decides": "min/max, abs, bswap, funnel shifts, overflow ops expanded to plain ops (is_int_min_poison becomes nsw on 0 - x)"
+    },
+    "lib/Transforms/RangeFold.cpp::RangeFoldPass": {
+      "anchor": "class RangeFoldPass",
+      "decides": "folds an icmp, an i1 and/or/xor or a select condition when operand ranges (refined by dominating assume facts) settle it"
+    },
+    "lib/Transforms/AssumeFold.cpp::AssumeFoldPass": {
+      "anchor": "class AssumeFoldPass",
+      "decides": "Uses of an i1 that a dominating assume or assert, or every edge into a dominating block, fixes become constants (conjuncts, negations, and / or with their select forms, xor and icmp with a constant, integer equalities among the facts); on by default in the VC lowering (sea-vc --lower-disable=assume-fold)"
+    },
+    "lib/Transforms/PruneEdges.cpp::PruneEdgesPass": {
+      "anchor": "class PruneEdgesPass",
+      "decides": "CFG edges on which no execution reaches an assert or a halt (constant block arguments that make the target's leading assume false, targets whose paths all block) are removed: a cond_br with one such edge becomes an assume of the other side and a br, a branch with none live sea.unreachable; rounds with assume-fold's rewrite, canonicalize (sea-canonicalize since sea-mlir 82b3982, the same rewrites) and cse; on by default in the VC lowering, off under --reach"
+    },
+    "lib/Transforms/SinkAssumes.cpp::SinkAssumesPass": {
+      "anchor": "class SinkAssumesPass",
+      "decides": "--sink-assumes (default off): all assumes replaced by one assume of the path conjunction before the final assert; blocks that never reach the exit lose their assumes"
+    },
+    "lib/Transforms/SplitCriticalEdges.cpp::SplitCriticalEdgesPass": {
+      "anchor": "class SplitCriticalEdgesPass",
+      "decides": "adds a forwarding block on every critical edge",
+      "excluded": "CFG shape only: the new blocks only branch with the edge's arguments; no value or assertion changes"
+    },
+    "lib/Transforms/SplitAtChecks.cpp::SplitAtChecksPass/SplitAssertFailuresPass": {
+      "anchor": "class SplitAssertFailuresPass",
+      "decides": "--reach: each check site starts its own block; --reach-failures: each tagged assert failure a target",
+      "excluded": "--reach mode (a reachability question, not the safety VC); block splits keep values"
+    },
+    "lib/Transforms/ReachTarget.cpp::ReachTargetPass": {
+      "anchor": "class ReachTargetPass",
+      "decides": "R_T: drops every assert, assert(false) at target T, other halts unreachable",
+      "excluded": "--reach programs: a different question by design (reachability of T), not the safety VC"
+    },
+    "lib/VC/Reach.cpp::mkReachQuery": {
+      "anchor": "Expr mkReachQuery(OpSemContext &ctx) {",
+      "decides": "the reach query (guard of the target block with the side conditions)",
+      "excluded": "--reach mode, not the safety VC"
+    },
+    "lib/VC/VCGen.cpp::VCGen::genVc": {
+      "anchor": "LogicalResult VCGen::genVc(ProgramOp program, OpSemContext &ctx) {",
+      "decides": "block guards (path conditions) and the ite joins of block arguments and memories (computePathCondForBb)"
+    },
+    "lib/VC/VCGen.cpp::mkQuery": {
+      "anchor": "Expr mkQuery(OpSemContext &ctx) {",
+      "decides": "the safety query: side conditions and guarantees with the negated final assertion"
+    },
+    "lib/VC/JoinCases.cpp::JoinCases::reorder": {
+      "anchor": "Expr JoinCases::reorder(Expr c, Reorder r, JoinKind kind) {",
+      "decides": "--vc-join-cases with --vc-cases-reorder / --vc-cases-drop-default (opt-in, change the query): rotate the default, drop it under edge exclusivity; without them the cases term expands to the ite chain"
+    },
+    "lib/VC/Split.cpp::SplitRun": {
+      "anchor": "Expr SplitRun::partCondition(ExprFactory &efac) const {",
+      "decides": "--split: a part is VC[t := value] /\\ condition per level (leafCases, onValue, onGuard); the parts' disjunction must be the VC",
+      "obligation": "Remaining C++ obligation, not proved: each split query part must keep the layout facts (ADDR(obj) = base), because SeaM.Pointer.Decide.LayoutQuery needs them for placed_of_models and valuesHold_of_models. At sea-mlir 59f16cb the boundary adds them to each part's query, after the part condition (SeaOpSem::withLayoutFacts, OpSem.cpp:420-435; sea-vc.cpp:7373, 7984)."
+    },
+    "tools/sea-vc/sea-vc.cpp::main[ackermann-auto]": {
+      "anchor": "!ack.hasStore()",
+      "decides": "whether the query is Ackermann-lowered (auto: no store, not Bitwuzla)",
+      "theorems": ["SeaM.Boundary.Ackermann.equisat", "SeaM.Boundary.Ackermann.unsat_sound"],
+      "obligation": "A choice between two equisatisfiable encodings (the analyze precondition: SeaM.Boundary.AckermannAnalyze.equisat_target). equisat needs no stride drops (--ack-stride=false); with --ack-stride (the default) unsat_sound holds for every model, and sat_of_checked / sat_of_firstChecked cover a sat model with no stride mismatch. At sea-mlir 19a433a a sat model with a stride mismatch is answered sat and judged by its replay (main[stride-promise-broken]); a model whose stride mismatches all have a read that does not execute (strideIdle > 0, strideBroken = 0) is answered sat on the ordinary replay verdicts; only --reach reruns without the rule (main[stride-retry])."
+    },
+    "tools/sea-vc/sea-vc.cpp::main[stride-retry]": {
+      "anchor": "sea::diag::warn(\"vc.ack-stride-reach-retry\",",
+      "decides": "--reach: a model of the lowered query that puts two stride-dropped reads, both executed in the model, at one index with different cells reruns every query without the stride rule (warning vc.ack-stride-reach-retry)",
+      "theorems": ["SeaM.Boundary.Ackermann.sat_of_firstChecked", "SeaM.Boundary.Ackermann.consistent_of_firstChecked", "SeaM.Boundary.Ackermann.sat_of_checked", "SeaM.Boundary.Ackermann.consistent_of_cover", "SeaMTest.Boundary.dropped_model_probe_fails"],
+      "obligation": "The probe (AckermannModel::build, Ackermann.hh:1600-1649; executed() :1651-1669) compares each read with the first read at its index value, replaced by the first read that executes in the model; a stride mismatch counts as strideBroken only when both reads execute, else as strideIdle. With strideBroken() = strideIdle() = 0 the model is FirstChecked (consistent_of_firstChecked) and gives a model of the original (sat_of_firstChecked). Gap (sea-mlir cfe9cc3): a model with strideIdle() > 0 and strideBroken() = 0 is neither rerun nor FirstChecked; that its idle reads do not matter is a claim about the program's executions, not about the query. Not modelled: the execution conditions of the reads (Read::exec, the guards of their loads' blocks). At 56a6d75 every stride mismatch counted and every mode reran."
+    },
+    "lib/Transforms/CheckInb.cpp::CheckInbPass": {
+      "anchor": "class CheckInbPass",
+      "decides": "the A-INB discharge job's instrumentation (sea-vc --check-inb): before every load / store / memset / memhavoc / memmove (destination and source) / mem.fill (its data's cells) of an abstract program, asserts that the span lies in its pointer's object (sea.ptr.dereferenceable: not null, off <=u size, n <=u size - off; a symbolic length n gets n == 0 || deref; under memhavoc-null-noop a memhavoc whose pointer may be null also passes for null); a pointer made by ptr.from_int, ptr.null, func_addr or ptr.nondet has an object of size 0; tier (a) drops a check proved with constants; drops the program's asserts but the premise asserts. Not modelled: the instrumentation and its static discharge (SeaM.Premises.AInb states the premise the job checks)."
+    },
+    "lib/Transforms/SplitAsserts.cpp::SplitAssertsPass": {
+      "anchor": "class SplitAssertsPass",
+      "decides": "one program per assert (sea-vc --check-inb): part i keeps assert i, assumes the other asserts, ends after assert i and keeps only its block's CFG ancestors (a cond_br out of them becomes an assume and a br); a program fails some assert iff some part fails. Not modelled: the split and its assume-guarantee argument."
+    },
+    "lib/Transforms/Lcssa.cpp::LcssaPass": {
+      "anchor": "class LcssaPass : public PassWrapper<LcssaPass, OperationPass<ProgramOp>> {",
+      "decides": "sea-lcssa (sea-vc --unroll, before sea-unroll): loop-closed SSA over the weak topological order: a value defined in a loop and used outside it reaches the use through exit block arguments (on-demand SSA reconstruction); values are unchanged, only block arguments and branch operands are added (postcondition sea-lcssa.postcondition). Not modelled: an MLIR pass; the Lean model starts from a loop-free sea program."
+    },
+    "lib/Transforms/Unroll.cpp::UnrollPass": {
+      "anchor": "class UnrollPass : public PassWrapper<UnrollPass, OperationPass<ProgramOp>> {",
+      "decides": "sea-unroll{bound=k} (sea-vc --lower --unroll=k, per-loop bounds --unroll-at / --unroll-bounds): copies each loop's blocks per context up to k head executions; a copied site op keeps its site and gets the context (ctx [i, j]); a feedback edge past the bound goes to a cut block ending in sea.unreachable, so the program's answer holds for executions within the bound only, the assumption unroll-bound (assume.unroll-bound, and under= of check-inb), unless the cut check discharges it (CutCheck.h::run). An irreducible CFG is refused. Not modelled: an MLIR pass and its bounded-execution argument."
+    },
+    "lib/Transforms/Unroll.cpp::makeCutQuery": {
+      "anchor": "FailureOr<SmallVector<UnrollCut>> makeCutQuery(ProgramOp program) {",
+      "decides": "the cut query of an unrolled program (sea-unroll-cut-query, --unroll-check-cuts): the program's asserts become assumes (an assert over sea.box.all is dropped: it has no assume form, and assuming less only finds more cuts), each cut an assert of false. Not modelled."
+    },
+    "tools/sea-vc/CutCheck.h::run": {
+      "anchor": "inline int run(const Job &job, out::Emitter &out) {",
+      "decides": "--unroll-check-cuts after an unsat answer of an unrolled program: the cut query as a sea-vc job of its own, in rounds: unsat (no cut reachable) drops assume.unroll-bound; a sat whose replay confirms it reports the cut reached (unroll-bound-reached, status 9) and blocks that cut for the next round; an unknown round is status 3 if no cut was reached before it, else 9 with incomplete=unknown; an error of a round is the run's status. Not modelled: the job driver and the cut query's argument (an execution beyond the bound passes every assert before its first cut)."
+    },
+    "tools/sea-vc/CheckInbJob.h::runJob[verdict]": {
+      "anchor": "std::string verdict = sat                                 ? \"sat\"",
+      "decides": "the --check-inb verdict: a part whose assert folds to true is unsat without a solver; sat if a part's failure replayed (a bounds violation); a failed premise assert is status 4 (premise.failed) with the result unknown; unsat iff every part is unsat and none was skipped (--check-inb-max-time); else unknown; a budget stop is status 8. Not modelled: the job driver and the runs of its parts."
+    },
+    "tools/sea-vc/CheckInbJob.h::runJob[discharges]": {
+      "anchor": "what = \"a-inb a-sep a-null\";",
+      "decides": "what an unsat --check-inb answer discharges (check-inb.discharges): A-INB, A-SEP and A-NULL, and A-NOWRAP only when the largest placed object has fewer than 2^(w-1) units (else warning check-inb.nowrap-not-implied); under= lists the parts' named assumptions in effect but the discharged ones, placement's *-assume warnings, and the job's own: addr0-is-null, memhavoc-null-noop, symbolic-size-bound, ptrint-provenance, ptr-meta-intact, ptr-int-copy-inb, and unroll-bound on an unrolled program with cuts (sea-vc --unroll: the checks hold within the bound only)",
+      "theorems": ["SeaM.Premises.ANull_of_AInb", "SeaM.Premises.ASep_of_AInb", "SeaM.Premises.ANoWrap_of_AInb_small", "SeaM.PremisesExamples.f2_not_ANoWrap", "SeaM.PremisesExamples.hdr_not_ANoWrap"],
+      "obligation": "Each listed premise follows from A-INB (SeaM.Premises.AInb) over the execution's accesses, each labelled with its pointer's run-time (metadata) object, the object CheckInbPass checks it against: A-NULL with no side condition (ANull_of_AInb); A-SEP when the used objects are disjoint and fit (ASep_of_AInb, UsedDisjoint); A-NOWRAP under the job's size test, every placed segment below 2^(w-1) units (CheckInbJob.h:532-542, :631, :829-831 at sea-mlir 82b3982), with fitting objects and the integer offset of each access equal to the header's signed reading of addr - base (ANoWrap_of_AInb_small). Controls: f2_not_ANoWrap (object of 2^(w-1) units or more) and hdr_not_ANoWrap (integer offset not the header reading). Remaining C++ obligations, not proved: the CheckInb instrumentation (lib/Transforms/CheckInb.cpp::CheckInbPass, an MLIR pass) asserts A-INB for every access, with its offset and size companions the access's offset in and the size of the object of its provenance, and the split (SplitAssertsPass) and job verdict (runJob[verdict]) are sound; placement (PlaceStaticPass) gives disjoint, fitting objects. ANoWrap_of_AInb_small takes the header's reading of each access's integer offset as a hypothesis. The C++ consumers do not need more: R-STRIDE takes K != 0 only in the window b + size - 2^w <= K <= b (SeaMRules.hh:1030-1037, :1080-1084), where A-INB of the read and P3 of its node put b + O + K in [b, b + size); the Ackermann stride's K != 0 only weakens unsat answers, and sat answers are replayed (docs/design/PtrIndex.md section 0b). Not proved in Lean: that hypothesis for the stride accesses. cx_header fails A-INB (cx_not_AInb), so no unsat job covers it. Remaining: the premises a --seam decision reads are over the accesses labelled with view bases, which agree with these under view-provenance: at sea-mlir 59f16cb a decision reads a view base only when it is the pointer's metadata provenance (Rules::view, provAgrees, armInbGap, the ite.same guard), and a pointer rebuilt from loaded bytes (ptr.load-resolve) has the loaded pointer's metadata object under ptr-meta-intact or ptr-int-copy-inb, which under= names (CheckInbJob.h:806-820 at 82b3982, read from the lowering's counters, :556; PtrMetaCounts, include/sea/Transforms/Passes.h:354-389), or, with neither named under --ptr-meta-addr=off, under the lowering's zero-root syntactic condition (metaIntactBySyntax, reported as check-inb.ptr-meta intact=syntax, CheckInbJob.h:730-745 at 82b3982). under= also names ptrint-provenance when --ptr-int-idiom rewrote an idiom (:802-805), an assumption on the input program that the Lean model does not state (it starts from the rewritten program)."
+    },
+    "tools/sea-vc/sea-vc.cpp::main[stride-promise-broken]": {
+      "anchor": "if (replayFailed && strideBroken) {",
+      "decides": "--ack-stride: a sat model with stride-dropped reads at one index, both executed (strideBroken > 0), is answered sat; when its replay fails and the run breaks a GEP promise at an executed access, sea-vc reports vc.ack-stride-promise-broken and exits 4 (the promise is trusted; the access named is the run's first whose address carries a broken promise, not necessarily one of the colliding reads); with no broken promise the replay's usual verdicts apply. Not modelled: the interpreter replay."
+    },
+    "tools/sea-vc/sea-vc.cpp::main[premise-failed]": {
+      "anchor": "reportPremiseFailed(premise.getValue(), *pa, replay.run, replayModel,",
+      "decides": "--symbolic-size=assert: a confirmed sat whose replay fails a premise assert (sea.premise: placement's assert that an allocation of non-constant size fits its room) reports premise.failed and exits 4 (inconclusive), not a property failure. Not modelled: the interpreter replay and placement."
+    },
+    "tools/sea-vc/sea-vc.cpp::main[companion-retry]": {
+      "anchor": "kRetryExactCompanion",
+      "decides": "--ptr-companion=assume: a sat answer under A-PTRINT reruns with exact companions",
+      "theorems": ["SeaM.Pointer.CompanionExpr.modes_agree_iff_guard"],
+      "obligation": "The rerun is what makes sat exact; unsat under assume mode rests on A-PTRINT."
+    },
+    "tools/sea-vc/sea-vc.cpp::main[out-of-object-fallback]": {
+      "anchor": "kRetryWithoutPremises",
+      "decides": "--seam-out-of-object=fallback: a static out-of-object access reruns without the premises (the stride rule's premise-free firings and the drop-fresh A-SEP drops stay: vc.seam-fallback-conditional)"
+    },
+    "tools/sea-vc/sea-vc.cpp::main[lambda-final-simplify]": {
+      "anchor": "query = sea::z3_simplify(fz3, query);",
+      "decides": "z3's simplifier on the whole query",
+      "excluded": "lambda memory encoding only (lambdaMem && lambdaFinalSimplify), not --seam"
+    },
+    "tools/sea-vc/sea-vc.cpp::main[split-part]": {
+      "anchor": "if (expr::Expr c = splitRun->partCondition(efac))",
+      "decides": "conjoins the part's condition to the query (see lib/VC/Split.cpp::SplitRun)"
+    },
+    "tools/sea-vc/sea-vc.cpp::main[narrow-own-table]": {
+      "anchor": "expr::NarrowTable narrowTable, ownTable;",
+      "decides": "Which read indices the Ackermann lowering narrows (--narrow-offsets) or treats as owned (--ack-own), both off by default: a load's own reads (not shared, not made by the boundary; --ack-own also boundary reads), every address leaf a view into one registered object of size 1 .. 2^63, k the bit length of size - 1. Not modelled: SeaM.VCDefs.use_lemma lists what the VC must supply for a narrowed read and SeaM/Core/Premises.lean states A-OWN; the selection made here is not modelled."
+    },
+    "tools/sea-vc/sea-vc.cpp::main[ro-arrays-uf]": {
+      "anchor": "const bool ufOn = roArrays == RoArrays::Uf && !ackOn;",
+      "decides": "sea-vc --ro-arrays=uf: read-only array constants not lowered are stated as uninterpreted functions of their index. Not modelled: A non-default alternative encoding (UF applications; Ackermannizer::setUf :1071 and lowerUf :1391-1440, Ackermann.hh) with no Lean model."
+    },
+    "tools/sea-vc/sea-vc.cpp::main[ack-relax]": {
+      "anchor": "relaxOut = expr::runAckRelax(",
+      "decides": "sea-vc --ack-relax: the lazy Ackermann constraint loop (AckRelax.hh)",
+      "excluded": "non-default diagnosis mode"
+    }
+  }
+}
