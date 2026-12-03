@@ -100,7 +100,9 @@ jobs:
       - name: Build SeaM and SeaMTest
         run: |
           lake build
-          lake build $(git ls-files 'SeaM/*.lean' 'SeaMTest/*.lean' | sed -e 's/\.lean$//' -e 's#/#.#g' -e 's/^/+/')
+          mapfile -t modules < <(git ls-files 'SeaM/*.lean' 'SeaMTest/*.lean' \
+            | sed -e 's/\.lean$//' -e 's#/#.#g' -e 's/^/+/')
+          lake build "${modules[@]}"
       - name: Axiom gate
         run: just axioms
       - name: Audit surfaces are current
