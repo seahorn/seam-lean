@@ -44,9 +44,10 @@ The C++ correspondence is pinned to one sea-mlir commit, recorded in
 [`conformance/pin.json`](../conformance/pin.json) (`exporter_commit`).
 That file is the one machine-readable record of the pin:
 `conformance/check.py` refuses a sea-mlir checkout at any other commit,
-and the committed conformance evidence names the same commit in its
-manifests. Pass the same commit to `just coverage --rev` to check the
-theorem map against it.
+and the committed conformance evidence names the commit it was recorded
+at in its manifests (ed05bc4 for the provisional pin; see
+[conformance/README.md](../conformance/README.md)). Pass the pin to
+`just coverage --rev` to check the theorem map against it.
 
 <!-- TODO(v0.8.0-tag): the pin below is provisional (sea-mlir main ad732ed);
 re-pin to the v0.8.0 tag, recheck the rows whose cited C++ changed since
@@ -142,8 +143,8 @@ The C++ sources that changed between pins:
   rules `shadow.key-*`, the shadow steps of `rowMemOp`, the box.set
   refusal of `writesOutside`), `include/sea/Expr/AckCellsPlan.hh` (an
   iterative find), the solver layer (`include/sea/Expr/Smt/Solver.hh`,
-  `Z3.hh`, `Z3SolverImpl.hh`, the new `Z3Error.h` and
-  `lib/Expr/Z3Error.cpp`: memory-out and statistics), the dialect
+  `Z3.hh`, `Z3SolverImpl.hh`, `Z3Error.h` and `lib/Expr/Z3Error.cpp`:
+  memory-out and statistics), the dialect
   (`include/sea/Dialect/Sea/SeaOps.h`, `SeaOps.td`, `SeaTypes.td`,
   `Semantics.h`, `lib/Dialect/Sea/SeaDialect.cpp`, `SeaOps.cpp`,
   `Semantics.cpp`, the new `ShadowMemory.h` and `ShadowMemory.cpp`; the
@@ -151,7 +152,8 @@ The C++ sources that changed between pins:
   fuzzer (`include/sea/Interp/Fuzz.h`, `Interpreter.h`, `ReachTargets.h`,
   `lib/Interp/Fuzz.cpp`, `FuzzIntrospect.cpp`, `Interpreter.cpp`,
   `ReachTargets.cpp`), `include/sea/Support/Diag.h`, `lib/Support/Diag.cpp`,
-  the new `include/sea/Support/UnionFind.h`, the passes
+  the new `include/sea/Support/UnionFind.h` (out of scope: its users decide
+  the classes), the passes
   (`include/sea/Transforms/Passes.h`, `Unroll.h`, `UnrollLoops.h`,
   `lib/Transforms/ApplyTracking.cpp`, `CheckInb.cpp`, `CheckPtrIndex.cpp`,
   `DropFreshMemHavoc.cpp`, `EraseMemSsa.cpp`, `ExpandMemFill.cpp`,
@@ -170,19 +172,36 @@ The C++ sources that changed between pins:
   (`tools/sea-opt/sea-opt.cpp`, `tools/sea-run/sea-run.cpp`,
   `tools/sea-vc/CheckInbJob.h`, `CutCheck.h`, `sea-vc.cpp`).
   `add.cancel-neg` and `ptrindex.cancel-neg` are new and proved; the
-  seven `shadow.key-*` labels and `vc.box-set` are excluded as unmodelled
+  seven `shadow.key-*` labels are known gaps, rewrites with no Lean model
   (seam-lean has no pair-keyed shadow model; it is planned together with
-  the exporter's shadow nodes); the four `vc.ackermann-*-pairs` labels,
-  unmapped before, are mapped awaiting replay. Re-judged at ad732ed, with
+  the exporter's shadow nodes); `vc.box-set`, an error that stops the run
+  outside `--mem=lambda`, is excluded; the four `vc.ackermann-*-pairs`
+  labels, unmapped before, are mapped awaiting replay. Re-judged at ad732ed, with
   their citations re-lined: `add.normalize` and `add.pull-ite` (the
   cancel step is inserted before the sort; the firing is otherwise
   unchanged), `shadow.access` (its obligation names the pair-keyed shadow
   memories of `MemoryRoles`), `row.mcopy-hit`, `row.mcopy`, `row.mset` and
   `row.mhavoc` (on a pair-keyed shadow memory `rowMemOp` now takes the
   `shadow.key-in` and `shadow.key-copy` steps, which these rows do not
-  state; the data-memory firing is unchanged). The other rows are
-  unaffected: the other `ptrIndex` steps keep their conditions, the bases
-  of `wow.commute` are never pair keys, `writesOutside` only refuses more,
+  state; the data-memory firing is unchanged). Re-judged at ad732ed
+  because a firing on a pair-keyed shadow memory may take a known-gap step
+  as the decision or compare it is given, the data-memory firing
+  unchanged: `row.store-skip` (`shadow.key-apart` through `decidePair`,
+  and the writes `shadow.key-index` skips), `row.smap-abort-skip`
+  (`shadow.key-apart` through `decideEq`), `row.mcopy-skip`,
+  `row.mset-skip`, `row.mhavoc-skip`, `row.mfill-skip`,
+  `row.mfill-skip-disjoint` and `row.mfill-split` (`shadow.key-apart`
+  through `decideInPair`), `row.store`, `row.store-group`,
+  `row.smap-abort` and `row.smap-group` (`shadow.key-eq` through
+  `rowCompare`); the undecided `row.mcopy`, `row.mset` and `row.mhavoc`
+  name `shadow.key-apart` beside `shadow.key-in`. The other rows are
+  unaffected: `row.store-hit`, `row.smap-abort-hit` and the other hit rows
+  take only decisions of equality, which no pair-key rule makes;
+  `row.smap-skip` does not fire on a shadow memory; the `wide.*` rows never
+  see a pair-keyed memory (sea-widen-memory widens byte memories only,
+  `isByteMemory`); the other `ptrIndex` steps keep their conditions, the
+  bases of `wow.commute` are never pair keys (`shadowCommutes` compares
+  registered bases), `writesOutside` only refuses more,
   `companion.access` and `companion.unmirrored` cite `settleKeyed`, whose
   change is the warning text, and the union-find refactors of
   `LowerTracking.cpp`, `LowerFatPointers.cpp` and `WidenMemory.cpp` do not
@@ -206,15 +225,17 @@ stride gap reasons) are records of a review, not change markers.
 `validation/closure/theorem-map.json` maps each C++ rewrite label to the
 Lean theorems that cover it, with a parity mark;
 `validation/closure/exclusions.json` lists the labels that do not touch
-the query, and the rewrites with no Lean model (a known gap), each with a
-reason, and `validation/closure/sites.json` classifies
+the query, with a reason, and the rewrites with no Lean model (class
+`known-gap`), with a reason and the gap, and
+`validation/closure/sites.json` classifies
 every sea-mlir source file and each unlabelled decision site.
 [Validation.md](Validation.md), "Known gaps", explains the marks. The
 manual's trust ledger (generated by `just ledger` into
 `docs/verso/Audit/TrustLedger.lean`) counts the rows of each class and
 lists them. At the pin ad732ed the map covers 216 labels: 137
-parity-equal, 51 awaiting replay and 28 with a gap; 63 labels are
-excluded.
+parity-equal, 51 awaiting replay and 28 with a gap; 56 labels are
+excluded (they rewrite nothing) and 7 are known gaps, rewrites with no
+Lean model (the pair-keyed shadow rules).
 
 ## Checks
 

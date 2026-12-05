@@ -11,6 +11,8 @@ seam-lean 0.7.1, the first public release, takes its version from the
 sea-mlir release it is pinned to (v0.7.1). The version is in
 `lakefile.toml`; the sea-mlir commit is in `conformance/pin.json`
 (`exporter_commit`), the one machine-readable record of the pin.
+<!-- TODO(v0.8.0-tag): pin.json is provisional; update at the v0.8.0 tag. -->
+It records the provisional sea-mlir ad732ed, ahead of v0.8.0.
 
 ## The gates
 

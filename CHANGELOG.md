@@ -17,13 +17,16 @@ to the v0.8.0 tag and record the conformance evidence there. -->
   `cancelNeg_stride_needed`.
 - The pair-keyed shadow rules (`shadow.key-apart`, `shadow.key-eq`,
   `shadow.key-in`, `shadow.key-in-low`, `shadow.key-in-residue`,
-  `shadow.key-copy`, `shadow.key-index`) and `vc.box-set` are excluded as
-  unmodelled, a known gap: seam-lean has no pair-keyed shadow model; it is
-  planned together with the exporter's shadow nodes.
+  `shadow.key-copy`, `shadow.key-index`) are known gaps, a new class of
+  `exclusions.json` that the trust ledger counts on its own: rewrites with
+  no Lean model. seam-lean has no pair-keyed shadow model; it is planned
+  together with the exporter's shadow nodes. `vc.box-set`, an error that
+  stops the run, is excluded.
 - The four `vc.ackermann-*-pairs` labels are mapped, awaiting replay.
 - The theorem map covers 216 C++ rewrite labels: 137 judged equal to the
   C++ firing condition, 51 awaiting replay of the real rule, 28 with a
-  known gap; 63 labels are excluded.
+  known gap; 56 labels are excluded (they rewrite nothing) and 7 are
+  known gaps with no Lean model.
 
 ## 0.7.1
 

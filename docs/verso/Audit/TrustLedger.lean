@@ -61,7 +61,7 @@ classifies and lists rewrite labels that no entry maps.
 *
   * parity-equal
   * 137 labels
-  * a guard-parity review judged the Lean hypotheses equal to the C++ firing condition at the sea-mlir revision in the row's `judged_at` (4 at the pin ad732ed); `just coverage --rev <pin>` lists the rows whose cited C++ changed since; nothing re-checks the judgment
+  * a guard-parity review judged the Lean hypotheses equal to the C++ firing condition at the sea-mlir revision in the row's `judged_at` (9 at the pin ad732ed); `just coverage --rev <pin>` lists the rows whose cited C++ changed since; nothing re-checks the judgment
   * a misread firing condition, or a C++ change after the row's `judged_at`
 *
   * awaiting replay
@@ -104,13 +104,18 @@ classifies and lists rewrite labels that no entry maps.
   * a Lean control shows the C++ changes the verdict
   * not trusted: the C++ is known wrong here
 *
+  * known gap, no Lean model
+  * 7 labels
+  * none: a C++ rewrite with no Lean model; its reason names the gap and the C++ argument for the step
+  * the step is wrong; nothing here would notice
+*
   * excluded
-  * 63 labels, 8 sites
-  * a reason why the name or decision does not touch the query, or why a rewrite with no Lean model is a known gap
-  * an excluded name that rewrites while its reason says it does not
+  * 56 labels, 8 sites
+  * a reason why the name or decision does not touch the query
+  * an excluded name that does rewrite
 *
   * out of scope
-  * 104 file entries
+  * 105 file entries
   * a reason why the file holds no meaning-relevant decision
   * a file that does decide something
 :::
@@ -240,7 +245,7 @@ them.
 
 A label whose parity mark in `theorem-map.json` is `equal` was judged
 parity-equal by a guard-parity review at the sea-mlir revision its `judged_at`
-names (4 of them at the pin ad732ed): a reviewer read the C++ firing
+names (9 of them at the pin ad732ed): a reviewer read the C++ firing
 condition and found it equal to the hypotheses of the Lean theorems. `just
 coverage --rev <pin>` lists the rows judged at another revision whose cited C++
 changed since, to recheck. A row decided through labelled reasons (a hit or skip
@@ -462,7 +467,7 @@ carry a gap; the Gaps section lists them.
   * —
 *
   * `row.mcopy` (assumes `layout-sides`)
-  * k and the in-test come from per-leaf-pair decisions (decideIn, buildIn); the theorems take the selected pair's difference and decision as hypotheses. Rechecked at sea-mlir ad732ed: the data-memory firing is unchanged; the pair-keyed shadow steps are those of excluded labels (see the obligation).
+  * k and the in-test come from per-leaf-pair decisions (decideIn, buildIn); the theorems take the selected pair's difference and decision as hypotheses. Rechecked at sea-mlir ad732ed: the data-memory firing is unchanged; the pair-keyed shadow steps are those of known-gap labels (see the obligation).
   * keeps access, int, prov
   * [`RangeAction.byte_unknown_sound`](source/SeaM/MemOps/Wide.lean.html#L278), [`RangeAction.byte_unknown_at_sound`](source/SeaM/MemOps/Undecided.lean.html#L54), [`RangeExpr.guard_at_eval`](source/SeaM/MemOps/Undecided.lean.html#L69) and 11 more
   * 108
@@ -480,43 +485,43 @@ carry a gap; the Gaps section lists them.
   * —
 *
   * `row.mfill-skip`
-  * decided by decideIn / decideInPair (several routes); no replayed program has a fill at sea-mlir v0.6.1
+  * decided by decideIn / decideInPair (several routes); no replayed program has a fill at sea-mlir v0.6.1. Rechecked at sea-mlir ad732ed (rowFill :7015-7027, rowFillLeaves :7056): on a pair-keyed shadow memory (sea-lower-shadow rewrites a mem.fill's pointer too) the read may be decided outside the fill by shadow.key-apart (decideInPair :6446-6450, through decideIn :6528-6571), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged.
   * keeps access
   * [`Pointer.Term.mfill_skip`](source/SeaM/Pointer/MemFill.lean.html#L59), [`Pointer.Readings.mfill_skip_reading`](source/SeaM/Pointer/Readings.lean.html#L1164)
   * —
 *
   * `row.mfill-skip-disjoint` (assumes `covered-accesses`, `view-provenance`)
-  * decided by decideIn / decideInPair (several routes); no replayed program has a fill at sea-mlir v0.6.1
+  * decided by decideIn / decideInPair (several routes); no replayed program has a fill at sea-mlir v0.6.1. Rechecked at sea-mlir ad732ed (rowFill :7015-7027, rowFillLeaves :7056): on a pair-keyed shadow memory (sea-lower-shadow rewrites a mem.fill's pointer too) the read may be decided outside the fill by shadow.key-apart (decideInPair :6446-6450, through decideIn :6528-6571), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged.
   * consumes prov, access; keeps access
   * [`Pointer.Term.mfill_skip_disjoint`](source/SeaM/Pointer/MemFill.lean.html#L72), [`Pointer.Term.mfill_skip_ASep`](source/SeaM/Pointer/MemFill.lean.html#L82), [`Pointer.Term.mfill_skip_ANull_range`](source/SeaM/Pointer/MemFill.lean.html#L97) and 5 more
   * —
 *
   * `row.mfill-split`
-  * decided by decideIn / decideInPair (several routes); no replayed program has a fill at sea-mlir v0.6.1
+  * decided by decideIn / decideInPair (several routes); no replayed program has a fill at sea-mlir v0.6.1. Rechecked at sea-mlir ad732ed (rowFill :7015-7027, rowFillLeaves from :7056): on a pair-keyed shadow memory (sea-lower-shadow rewrites a mem.fill's pointer too) a leaf pair may be decided by shadow.key-apart (decideInPair :6446-6450, through decideIn :6528-6571), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged.
   * keeps access, int, prov
   * [`Pointer.Term.mfill_split_dst`](source/SeaM/Pointer/MemFill.lean.html#L122), [`Pointer.Term.mfill_split_read`](source/SeaM/Pointer/MemFill.lean.html#L131), [`Pointer.Readings.select_ite_reading`](source/SeaM/Pointer/Readings.lean.html#L489) and 4 more
   * —
 *
   * `row.mhavoc` (assumes `layout-sides`)
-  * k and the in-test come from per-leaf-pair decisions (decideIn, buildIn); the theorems take the selected pair's difference and decision as hypotheses. Rechecked at sea-mlir ad732ed: the data-memory firing is unchanged; the pair-keyed shadow steps are those of excluded labels (see the obligation).
+  * k and the in-test come from per-leaf-pair decisions (decideIn, buildIn); the theorems take the selected pair's difference and decision as hypotheses. Rechecked at sea-mlir ad732ed: the data-memory firing is unchanged; the pair-keyed shadow steps are those of known-gap labels (see the obligation).
   * keeps access
   * [`RangeAction.byte_unknown_sound`](source/SeaM/MemOps/Wide.lean.html#L278), [`RangeAction.byte_unknown_at_sound`](source/SeaM/MemOps/Undecided.lean.html#L54), [`RangeExpr.guard_at_eval`](source/SeaM/MemOps/Undecided.lean.html#L69) and 10 more
   * 36
 *
   * `row.mset` (assumes `layout-sides`)
-  * k and the in-test come from per-leaf-pair decisions (decideIn, buildIn); the theorems take the selected pair's difference and decision as hypotheses. Rechecked at sea-mlir ad732ed: the data-memory firing is unchanged; the pair-keyed shadow steps are those of excluded labels (see the obligation).
+  * k and the in-test come from per-leaf-pair decisions (decideIn, buildIn); the theorems take the selected pair's difference and decision as hypotheses. Rechecked at sea-mlir ad732ed: the data-memory firing is unchanged; the pair-keyed shadow steps are those of known-gap labels (see the obligation).
   * keeps access
   * [`RangeAction.byte_unknown_sound`](source/SeaM/MemOps/Wide.lean.html#L278), [`RangeAction.byte_unknown_at_sound`](source/SeaM/MemOps/Undecided.lean.html#L54), [`RangeExpr.guard_at_eval`](source/SeaM/MemOps/Undecided.lean.html#L69) and 10 more
   * 126
 *
   * `row.smap-abort-skip` (assumes `covered-accesses`, `view-provenance`, `layout-sides`)
-  * per-entry decideEq routes; cmp.diff-base, arm.skip and cmp.size0-vacuous are awaiting replay under their own labels
+  * per-entry decideEq routes; cmp.diff-base, arm.skip and cmp.size0-vacuous are awaiting replay under their own labels. Rechecked at sea-mlir ad732ed (rowStoreMap :6187, the R-ABORT walk :6213-6245, decideEq per entry :6227-6228, row.smap-abort-skip :6237): on a pair-keyed shadow memory an entry may be skipped by shadow.key-apart (decidePairUncached :3959-3962, through decideEq :4154), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged.
   * consumes prov, access; keeps access
   * [`StoreMap.abortRead_sound`](source/SeaM/StoreMap/Rewrite.lean.html#L163), [`SMapList.readDecided_sound`](source/SeaM/StoreMap/Rewrite.lean.html#L104), [`SMapList.skip_entry_sep`](source/SeaM/StoreMap/PremiseRules.lean.html#L82) and 11 more
   * —
 *
   * `row.store` (assumes `covered-accesses`, `view-provenance`)
-  * leaves of the compare tree not decided by A-SEP are delegated to rowCompare / decideEq
+  * leaves of the compare tree not decided by A-SEP are delegated to rowCompare / decideEq. Rechecked at sea-mlir ad732ed (row :7401-7404, rowCompare :6078-6088): on a pair-keyed shadow memory the compare of two keys of one object is shadowKeyEq's (:6852-6876, rowCompare :6080-6085), a step of shadow.key-eq (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the compare it is given. The data-memory firing is unchanged.
   * consumes prov, access
   * [`Pointer.Term.row`](source/SeaM/Pointer/Rules.lean.html#L45), [`Pointer.Term.row_tree_sep`](source/SeaM/Pointer/PremiseRules.lean.html#L151), [`Pointer.Term.unitOverlap_false_sep`](source/SeaM/Pointer/PremiseRules.lean.html#L138) and 6 more
   * 68
@@ -815,7 +820,7 @@ A row that also awaits replay states both reasons.
   * —
 *
   * `row.smap-abort` (assumes `covered-accesses`, `view-provenance`)
-  * SHAPE + coverage: the compare tree with A-SEP / A-NULL false leaves (rowCompare) has no theorem; readDecided has plain equality leaves only. Awaiting replay: the compare tree (rowCompare) built when leafSplit refuses
+  * SHAPE + coverage: the compare tree with A-SEP / A-NULL false leaves (rowCompare) has no theorem; readDecided has plain equality leaves only. Awaiting replay: the compare tree (rowCompare) built when leafSplit refuses. Rechecked at sea-mlir ad732ed (rowStoreMap's R-ABORT walk :6213-6283, rowCompare :6283): on a pair-keyed shadow memory an entry's compare may be shadowKeyEq's (:6852-6876, rowCompare :6080-6085), a step of shadow.key-eq (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the compare it is given. The data-memory firing is unchanged.
   * consumes prov, access; keeps access
   * [`StoreMap.abortRead_sound`](source/SeaM/StoreMap/Rewrite.lean.html#L163), [`SMapList.readDecided_sound`](source/SeaM/StoreMap/Rewrite.lean.html#L104), [`SMapList.skip_entry_sep`](source/SeaM/StoreMap/PremiseRules.lean.html#L82) and 5 more
   * —
@@ -827,7 +832,7 @@ A row that also awaits replay states both reasons.
   * —
 *
   * `row.smap-group`
-  * SHAPE: the grouped compare the C++ builds differs from the mapped equations. Awaiting replay: grouped entry compares are composed by rowCompare
+  * SHAPE: the grouped compare the C++ builds differs from the mapped equations. Awaiting replay: grouped entry compares are composed by rowCompare. Rechecked at sea-mlir ad732ed (the grouped entries :6272-6283): on a pair-keyed shadow memory a grouped compare may be shadowKeyEq's (:6852-6876, rowCompare :6080-6085), a step of shadow.key-eq (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the compare it is given. The data-memory firing is unchanged.
   * keeps access
   * [`Pointer.GroupedRead.sound`](source/SeaM/Pointer/Grouping.lean.html#L78), [`Pointer.Term.smap_same_group`](source/SeaM/Pointer/Grouping.lean.html#L121), [`Pointer.Readings.smap_hit_reading`](source/SeaM/Pointer/Readings.lean.html#L1231) and 1 more
   * —
@@ -1135,7 +1140,7 @@ mapped with a gap: the `Gap` column says why the theorems cover the decision onl
   * [`aligned_iff_mask`](source/SeaM/Core/WideOps.lean.html#L198), [`aligned_iff_mask_any`](source/SeaM/Core/WideOps.lean.html#L228), [`Pointer.Term.wide_row_aligned`](source/SeaM/Pointer/Rules.lean.html#L173)
 *
   * `lib/Transforms/DropFreshMemHavoc.cpp::DropFreshMemHavocPass`
-  * drops a memhavoc of an object whose chain back to sea.mem.nondet passes no update of it and no read of a version before it may read it (DropFreshMemHavoc.cpp:473-546); keeps a memhavoc whose block can reach itself, and under --memhavoc-null=error one whose pointer may be null; reports A-SEP reliance when any access precedes the drop or the range is not provably in its object Since sea-mlir ad732ed a memhavoc of a shadow memory is never dropped (null is a key there), and a sea.box.set counts as an update.
+  * drops a memhavoc of an object whose chain back to sea.mem.nondet passes no update of it and no read of a version before it may read it (DropFreshMemHavoc.cpp:473-546); keeps a memhavoc whose block can reach itself, and under --memhavoc-null=error one whose pointer may be null; reports A-SEP reliance when any access precedes the drop or the range is not provably in its object. Since sea-mlir ad732ed a memhavoc of a shadow memory is never dropped (null is a key there), and a sea.box.set counts as an update.
   * Straight-line code only: abDrop models the pass on a straight-line program with every object allocated before it and every pointer of known provenance; it drops what fixDrop drops and counts at least as much (abDropAux\_fix), so abDrop\_sound follows from fixDrop\_sound. Not modelled: allocations inside the program (HappensBefore), branches, joins and block arguments, the coarse walk of priorAccesses, pointers of unknown allocation (the pass keeps the havoc or treats the read as reading the object), sea.mem.const roots (kept) and the null modes (noop: a maybe-null drop is counted with the null guards, an open semantics decision; error: kept), memset, memmove and mem.fill (as updates, and a memmove source as a read); accesses wider than one byte (Stmt has one-byte load and store); reset-modified, is-modified and print ops; a pointer through a select over several allocations (Ptr has one provenance). Loops: a havoc whose block can reach itself is kept (:497), so a dropped havoc runs at most once per execution, the one-site premise of drop\_havoc\_iff. At sea-mlir 5d4c546 the pass was refuted (SeaMTest.Passes.DropFreshMemHavoc: doubleHavoc\_\*, a read between two havocs of one object; xprov\_\*, A-SEP broken and not reported); at 19a433a it keeps doubleHavoc's second havoc and reports xprov (doubleHavoc\_ab, xprov\_ab).
   * (none)
   * [`Passes.drop_havoc_iff`](source/SeaM/Passes/DropFreshMemHavoc.lean.html#L42), [`Passes.fixDrop_sound`](source/SeaM/Passes/DropFreshMemHavoc.lean.html#L272), [`Passes.abDrop_sound`](source/SeaM/Passes/DropFreshMemHavoc.lean.html#L335) and 1 more
@@ -1294,7 +1299,7 @@ covers. Their correctness rests on the C++ and on whatever tests exercise it.
   * seaimp variables to SSA values (first in the VC lowering; a no-op without seaimp ops): each region access becomes get / sea op inplace / set of the memory, then MLIR's Mem2Reg promotes every variable (joins get block arguments; a get no set reaches reads the variable's initial value, a nondet op made at the entry: sea.nondet, sea.struct.nondet, sea.mem.nondet, sea.ptr.null for pointers, sea.mem.const for a memory with init). Not modelled: the seaimp dialect; the Lean model starts from sea programs.
 *
   * `lib/Transforms/LowerShadow.cpp::LowerShadowPass`
-  * sea-lower-shadow (abstract programs, in the VC lowering before sea-lower-tracking and sea-lower-fat-pointers): a pointer-indexed shadow class whose accesses are not all single-cell loads or stores at a sea.ptr.base (pairFormAccesses) becomes !sea.mem<!sea.key<w>, C, L>; each access's pointer p (load, store, memset, memmove both sides, memhavoc, mem.fill, box.set, strong print.mem) becomes the pair key sea.shadow.key(ptr.base p, zext(ptr.diff p, ptr.base p)) of 2w + 1 bits, and each range length is zero-extended to 2w + 1 bits; the other classes keep their pointer keys (kShadowPerObjectAttr, placed per object). Refusals: shadow.key-from-int, shadow.tracked. Not modelled: seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes; the SeaM rules that read pair keys are excluded labels (shadow.key-apart, shadow.key-eq, shadow.key-in, shadow.key-in-low, shadow.key-in-residue, shadow.key-copy, shadow.key-index; exclusions.json).
+  * sea-lower-shadow (abstract programs, in the VC lowering before sea-lower-tracking and sea-lower-fat-pointers): a pointer-indexed shadow class whose accesses are not all single-cell loads or stores at a sea.ptr.base (pairFormAccesses) becomes !sea.mem<!sea.key<w>, C, L>; each access's pointer p (load, store, memset, memmove both sides, memhavoc, mem.fill, box.set, strong print.mem) becomes the pair key sea.shadow.key(ptr.base p, zext(ptr.diff p, ptr.base p)) of 2w + 1 bits, and each range length is zero-extended to 2w + 1 bits; the other classes keep their pointer keys (kShadowPerObjectAttr, placed per object). Refusals: shadow.key-from-int, shadow.tracked. Not modelled: seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes; the SeaM rules that read pair keys are known-gap labels (shadow.key-apart, shadow.key-eq, shadow.key-in, shadow.key-in-low, shadow.key-in-residue, shadow.key-copy, shadow.key-index; exclusions.json).
 *
   * `lib/Transforms/LowerTracking.cpp::LowerTrackingPass`
   * modified-object sets as a shadow memory keyed by sea.ptr.base (store and mem.fill: 1; range op: n != 0 ? 1 : old; reset: 0)
@@ -1303,7 +1308,7 @@ covers. Their correctness rests on the C++ and on whatever tests exercise it.
   * BMC form: every assert P becomes cond\_br P to a continuation with assume P, else to the exit with false; halts to exit(true)
 *
   * `lib/Transforms/PlaceStatic.cpp::PlaceStaticPass`
-  * places every object at a constant address (segments; null at 0, size-0 objects one unit; a redzone of --place-redzone units, at least 1, after every object, so that an address in an object or one past its end is in no other object; by default each object but null owns a power-of-two slot aligned to its size, --place-slots=aligned, else every object at its own align, warning place.slots-fallback); an allocation of non-constant size gets max-symbolic-size units and, by --symbolic-size, an assume that the size fits (counted on the program where it is made: assume.symbolic-size-bound), a premise assert (sea.premise; its failure is premise.failed, main\[premise-failed\]) or an error; objects are named by their site and context (<kind>.<siteKey>, so unrolled copies of an allocation are distinct objects) and an allocation inside a loop is refused (place.alloc-in-loop) Since sea-mlir ad732ed a pointer-indexed shadow memory that sea-lower-shadow did not mark of the per-object form is refused (place.shadow-unlowered), and the seahorn layout refuses a stack object past its stack window (place.out-of-space).
+  * places every object at a constant address (segments; null at 0, size-0 objects one unit; a redzone of --place-redzone units, at least 1, after every object, so that an address in an object or one past its end is in no other object; by default each object but null owns a power-of-two slot aligned to its size, --place-slots=aligned, else every object at its own align, warning place.slots-fallback); an allocation of non-constant size gets max-symbolic-size units and, by --symbolic-size, an assume that the size fits (counted on the program where it is made: assume.symbolic-size-bound), a premise assert (sea.premise; its failure is premise.failed, main\[premise-failed\]) or an error; objects are named by their site and context (<kind>.<siteKey>, so unrolled copies of an allocation are distinct objects) and an allocation inside a loop is refused (place.alloc-in-loop). Since sea-mlir ad732ed a pointer-indexed shadow memory that sea-lower-shadow did not mark of the per-object form is refused (place.shadow-unlowered), and the seahorn layout refuses a stack object past its stack window (place.out-of-space).
 *
   * `lib/Transforms/PruneEdges.cpp::PruneEdgesPass`
   * CFG edges on which no execution reaches an assert or a halt (constant block arguments that make the target's leading assume false, targets whose paths all block) are removed: a cond\_br with one such edge becomes an assume of the other side and a br, a branch with none live sea.unreachable; rounds with assume-fold's rewrite, canonicalize (sea-canonicalize since sea-mlir 82b3982, the same rewrites) and cse; on by default in the VC lowering, off under --reach
@@ -1392,18 +1397,59 @@ trusted here.
   * Theorems
 *
   * `lib/Transforms/CheckPtrIndex.cpp::CheckPtrIndexPass`
-  * the GEP-promise discharge job: before every load / store / memset / memmove (destination and source) / mem.fill asserts, for each flagged ptr.index on the address's def chain (the GEP, its base, a ptr.add / addr.add base, both operands of a sea.select), guard -> P1-P3 of that GEP (signed for inbounds/nusw, unsigned for nuw, both if both), the guard the conjunction of the enclosing select conditions (CheckPtrIndex.cpp:107-152, 154-231); the walk stops at a block argument (warning check-ptr-index.phi), at any other op it does not follow (a load, addr.from\_bits, ...: warning check-ptr-index.not-followed; silent at sea-mlir 5d4c546), and silently at a fresh object, null or a nondeterministic pointer; drops the program's own asserts (not the premise asserts, sea.premise, which nothing assumes) Since sea-mlir ad732ed also before a sea.box.set (its address).
+  * the GEP-promise discharge job: before every load / store / memset / memmove (destination and source) / mem.fill asserts, for each flagged ptr.index on the address's def chain (the GEP, its base, a ptr.add / addr.add base, both operands of a sea.select), guard -> P1-P3 of that GEP (signed for inbounds/nusw, unsigned for nuw, both if both), the guard the conjunction of the enclosing select conditions (CheckPtrIndex.cpp:107-152, 154-231); the walk stops at a block argument (warning check-ptr-index.phi), at any other op it does not follow (a load, addr.from\_bits, ...: warning check-ptr-index.not-followed; silent at sea-mlir 5d4c546), and silently at a fresh object, null or a nondeterministic pointer; drops the program's own asserts (not the premise asserts, sea.premise, which nothing assumes). Since sea-mlir ad732ed also before a sea.box.set (its address).
   * SeaM.Pointer.CheckPtrIndexExamples.blockArg\_then\_stride\_wrong and viaMemory\_then\_stride\_wrong: the consumer (accessPtrIndexPremise, SeaMRules.hh:1052-1084, R-STRIDE :996-1041) uses the promise of every flagged leaf of the read's address term under its ite guards; a GEP reaching the access through a block argument or through memory (store + load, addr.to\_bits / addr.from\_bits) is such a leaf but gets no assertion (at 19a433a a warning names the def where the walk stops), so the job answers unsat while sea-vc --seam --seam-stride gives a wrong unsat. On the chains the walk follows the assertion equals the consumed premise guard for guard (discharged\_iff\_consumed); the per-node formula (CheckPtrIndex.cpp:154-215) matches op::ptr::promise and IndexPromise (both flags: the VC keeps nusw, the job asserts both: stronger).
   * `Pointer.CheckPtrIndexExamples.discharged_iff_consumed`, [`Pointer.Term.smap_stride_skip_promised`](source/SeaM/Pointer/Index/Stride.lean.html#L71)
+:::
+
+# Known gaps: rewrites with no Lean model
+
+A known-gap label names a C++ rewrite or decision that seam-lean does not
+model: no theorem states it, and a mapped row whose firing takes the step
+takes its result as a hypothesis. Each entry says what the step does, what
+the C++ offers for it, and which model is missing
+(`validation/closure/exclusions.json`, class `known-gap`).
+
+:::table +header
+*
+  * Label
+  * Reason
+  * Gap
+*
+  * `shadow.key-apart`
+  * Decision of a pair-keyed shadow memory (SeaMRules.hh at sea-mlir ad732ed): two pair keys (concat(B, lo) + c of 2w + 1 bits, B one registered base plus summands that cancel; pairKey, :3842-3923) of objects with different placed numerals, each offset bound plus its span at most 2^(w+1), are different cells (pairKeysApart, :3934-3944), in decidePair (:3959-3962) and, against a range, in decideInPair (:6446-6450); uses LAYOUT. It decides ROW skips, R-ABORT entries and the memory-operation skips of a shadow memory (ShadowMemories.md §3.3); WOW-COMMUTE in a shadow memory (shadowCommutes, :5939-5950) compares registered bases, never pair keys. The decision consumers take the decision as a hypothesis; this reason has no Lean theorem. The C++ argues the decision by hand (docs/design/ShadowMemories.md §3.3 at sea-mlir ad732ed), with no z3 derivation; --seam-check checks its firings.
+  * seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes.
+*
+  * `shadow.key-copy`
+  * Rewrite of a pair-keyed shadow memory (SeaMRules.hh at sea-mlir ad732ed, shadowCopySource :6891-6914, from rowMemOp :6941-6946): the source key of a read at idx through a copy between pair-keyed shadow memories, s + (idx - d) at 2w + 1 bits, becomes concat(B\_s, S + (X - Y)) when idx and d are keys of one object, s is a key, none has a numeral outside the concat and ub(S) + n <= 2^(w+1); exact in the copy's hit, where X - Y is an integer in \[0, n) (ShadowMemories.md §3.6: derived at w = 1..8). The C++ derives the step with z3 (docs/design/ShadowMemories.md §3.6, :296 at sea-mlir ad732ed; no derivation script is committed: utils/derive-\* holds only derive-box-set.py); --seam-check checks its firings.
+  * seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes.
+*
+  * `shadow.key-eq`
+  * Rewrite of a pair-keyed shadow memory (SeaMRules.hh at sea-mlir ad732ed, shadowKeyEq :6852-6876, from rowCompare :6080-6085): the compare of two pair keys of one object without a numeral outside the concat, concat(B, x) = concat(B, y), becomes x = y, on the unextended w-bit offsets when both are zero extensions of w bits or numerals below 2^w. The C++ states the step in prose (docs/design/ShadowMemories.md §3.6, :255-258 at sea-mlir ad732ed), with no z3 derivation; --seam-check checks its firings.
+  * seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes.
+*
+  * `shadow.key-in`
+  * Rewrite of a pair-keyed shadow memory (SeaMRules.hh at sea-mlir ad732ed, shadowKeyIn :6772-6845, from rowMemOp :6963-6964): the in-test of a read of a range at a key of the range's own object, (concat(B, X) - concat(B, Y)) <u n with n <= 2^(w+1), becomes the w-bit form (shadow.key-in-low) or (zext\_\{w+2\}(X) - zext\_\{w+2\}(Y)) <u n\[w+1:0\] (equivalent for n <= 2^(w+1) + 1, derived at w = 1..16). The C++ derives the step with z3 (docs/design/ShadowMemories.md §3.6, :251 at sea-mlir ad732ed; no derivation script is committed: utils/derive-\* holds only derive-box-set.py); --seam-check checks its firings.
+  * seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes.
+*
+  * `shadow.key-in-low`
+  * Sub-case of shadow.key-in (SeaMRules.hh at sea-mlir ad732ed, :6787-6832): when n <= 2^k with k < w, the in-test is D <u n and hx = hy xor borrow and not (hy and borrow), D = x - y of the low w bits of the offsets, hx, hy their bit w, borrow = (x\[w-1:k\] = 0 and x\[k-1:0\] <u y\[k-1:0\]), the borrow left out when the range ends by 2^w (by Y's bound or by y's shape) or y's low k bits are 0 by shape (ShadowMemories.md §3.6: derived at w = 1..10, every k < w). The C++ derives the step with z3 (docs/design/ShadowMemories.md §3.6, :270-271 at sea-mlir ad732ed; no derivation script is committed: utils/derive-\* holds only derive-box-set.py); --seam-check checks its firings.
+  * seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes.
+*
+  * `shadow.key-in-residue`
+  * Sub-case of shadow.key-in (SeaMRules.hh at sea-mlir ad732ed, :6790-6803): when the low m bits of both w-bit offsets are known by shape (x = R + c, R's low m bits 0; knownLowBits) and the residue (c\_x - c\_y) mod 2^m is at least n's upper bound, the in-test is false (ShadowMemories.md §3.6, §9.4). The C++ argues the step arithmetically (docs/design/ShadowMemories.md §3.6 "Residues", :280-283, and §9.4 at sea-mlir ad732ed), with no z3 derivation; --seam-check checks its firings.
+  * seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes.
+*
+  * `shadow.key-index`
+  * Rewrite of a pair-keyed shadow memory (SeaMRules.hh at sea-mlir ad732ed, shadowIndexJump :7334-7355, from row :7363-7364; the chain index :7286-7330): a read of object k at a write chain continues at k's latest write (or the nearest barrier: a write without an indexable pair key, an unknown length, the chain's start, an ite), skipping writes of other objects in one step; uses LAYOUT. The same decisions as shadow.key-apart one write at a time (ShadowMemories.md §3.4). The C++ argues it as the same decisions as shadow.key-apart (docs/design/ShadowMemories.md §3.4 at sea-mlir ad732ed), with no derivation of its own; --seam-check checks its firings.
+  * seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes.
 :::
 
 # Excluded and out of scope
 
 An excluded label names a counter, census line or diagnostic that rewrites
-nothing, or a rewrite with no Lean model whose reason says so and names the
-gap (the pair-keyed shadow rules `shadow.key-*`); an excluded site makes
-a decision outside the safety query; an out-of-scope file holds no
-meaning-relevant decision. Each entry gives its
+nothing; an excluded site makes a decision outside the safety query; an
+out-of-scope file holds no meaning-relevant decision. Each entry gives its
 reason, and the trust rests on that reason being right.
 
 ## Excluded labels
@@ -1478,27 +1524,6 @@ reason, and the trust rests on that reason being right.
 *
   * `seam-check.cell`
   * name of the fresh index constant in the --seam-check firing query (OpSem.cpp firingObligation), not a rule
-*
-  * `shadow.key-apart`
-  * Decision of a pair-keyed shadow memory (SeaMRules.hh at sea-mlir ad732ed): two pair keys (concat(B, lo) + c of 2w + 1 bits, B one registered base plus summands that cancel; pairKey, :3842-3923) of objects with different placed numerals, each offset bound plus its span at most 2^(w+1), are different cells (pairKeysApart, :3934-3944), in decidePair (:3959-3962) and, against a range, in decideInPair (:6446-6450); uses LAYOUT. It decides ROW skips, R-ABORT entries, WOW-COMMUTE and the memory-operation skips of a shadow memory (ShadowMemories.md §3.3). The decision consumers take the decision as a hypothesis; this reason has no Lean theorem. Not modelled, a known gap: seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes. The C++ calls the step exact by a z3 derivation (docs/design/ShadowMemories.md §3.6 and §9.4 at sea-mlir ad732ed; no derivation script is committed: utils/derive-\* holds only derive-box-set.py), and --seam-check checks its firings.
-*
-  * `shadow.key-copy`
-  * Rewrite of a pair-keyed shadow memory (SeaMRules.hh at sea-mlir ad732ed, shadowCopySource :6891-6914, from rowMemOp :6941-6946): the source key of a read at idx through a copy between pair-keyed shadow memories, s + (idx - d) at 2w + 1 bits, becomes concat(B\_s, S + (X - Y)) when idx and d are keys of one object, s is a key, none has a numeral outside the concat and ub(S) + n <= 2^(w+1); exact in the copy's hit, where X - Y is an integer in \[0, n) (ShadowMemories.md §3.6: derived at w = 1..8). Not modelled, a known gap: seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes. The C++ calls the step exact by a z3 derivation (docs/design/ShadowMemories.md §3.6 and §9.4 at sea-mlir ad732ed; no derivation script is committed: utils/derive-\* holds only derive-box-set.py), and --seam-check checks its firings.
-*
-  * `shadow.key-eq`
-  * Rewrite of a pair-keyed shadow memory (SeaMRules.hh at sea-mlir ad732ed, shadowKeyEq :6852-6876, from rowCompare :6080-6085): the compare of two pair keys of one object without a numeral outside the concat, concat(B, x) = concat(B, y), becomes x = y, on the unextended w-bit offsets when both are zero extensions of w bits or numerals below 2^w. Not modelled, a known gap: seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes. The C++ calls the step exact by a z3 derivation (docs/design/ShadowMemories.md §3.6 and §9.4 at sea-mlir ad732ed; no derivation script is committed: utils/derive-\* holds only derive-box-set.py), and --seam-check checks its firings.
-*
-  * `shadow.key-in`
-  * Rewrite of a pair-keyed shadow memory (SeaMRules.hh at sea-mlir ad732ed, shadowKeyIn :6772-6845, from rowMemOp :6963-6964): the in-test of a read of a range at a key of the range's own object, (concat(B, X) - concat(B, Y)) <u n with n <= 2^(w+1), becomes the w-bit form (shadow.key-in-low) or (zext\_\{w+2\}(X) - zext\_\{w+2\}(Y)) <u n\[w+1:0\] (ShadowMemories.md §3.6: equivalent for n <= 2^(w+1) + 1, derived at w = 1..16). Not modelled, a known gap: seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes. The C++ calls the step exact by a z3 derivation (docs/design/ShadowMemories.md §3.6 and §9.4 at sea-mlir ad732ed; no derivation script is committed: utils/derive-\* holds only derive-box-set.py), and --seam-check checks its firings.
-*
-  * `shadow.key-in-low`
-  * Sub-case of shadow.key-in (SeaMRules.hh at sea-mlir ad732ed, :6787-6832): when n <= 2^k with k < w, the in-test is D <u n and hx = hy xor borrow and not (hy and borrow), D = x - y of the low w bits of the offsets, hx, hy their bit w, borrow = (x\[w-1:k\] = 0 and x\[k-1:0\] <u y\[k-1:0\]), the borrow left out when the range ends by 2^w (by Y's bound or by y's shape) or y's low k bits are 0 by shape (ShadowMemories.md §3.6: derived at w = 1..10, every k < w). Not modelled, a known gap: seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes. The C++ calls the step exact by a z3 derivation (docs/design/ShadowMemories.md §3.6 and §9.4 at sea-mlir ad732ed; no derivation script is committed: utils/derive-\* holds only derive-box-set.py), and --seam-check checks its firings.
-*
-  * `shadow.key-in-residue`
-  * Sub-case of shadow.key-in (SeaMRules.hh at sea-mlir ad732ed, :6790-6803): when the low m bits of both w-bit offsets are known by shape (x = R + c, R's low m bits 0; knownLowBits) and the residue (c\_x - c\_y) mod 2^m is at least n's upper bound, the in-test is false (ShadowMemories.md §3.6, §9.4). Not modelled, a known gap: seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes. The C++ calls the step exact by a z3 derivation (docs/design/ShadowMemories.md §3.6 and §9.4 at sea-mlir ad732ed; no derivation script is committed: utils/derive-\* holds only derive-box-set.py), and --seam-check checks its firings.
-*
-  * `shadow.key-index`
-  * Rewrite of a pair-keyed shadow memory (SeaMRules.hh at sea-mlir ad732ed, shadowIndexJump :7334-7355, from row :7363-7364; the chain index :7286-7330): a read of object k at a write chain continues at k's latest write (or the nearest barrier: a write without an indexable pair key, an unknown length, the chain's start, an ite), skipping writes of other objects in one step; uses LAYOUT. The same decisions as shadow.key-apart one write at a time (ShadowMemories.md §3.4). Not modelled, a known gap: seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes. The C++ calls the step exact by a z3 derivation (docs/design/ShadowMemories.md §3.6 and §9.4 at sea-mlir ad732ed; no derivation script is committed: utils/derive-\* holds only derive-box-set.py), and --seam-check checks its firings.
 *
   * `vc.ackermann-arm-reads`
   * census: reads with an ARM map (sea-vc --ack-arm, off by default); the drops are the vc.ackermann-arm-\*-pairs labels
@@ -1637,7 +1662,7 @@ reason, and the trust rests on that reason being right.
 
 ## Out-of-scope files
 
-104 entries; a glob covers several files.
+105 entries; a glob covers several files.
 
 :::table +header
 *
@@ -1766,6 +1791,9 @@ reason, and the trust rests on that reason being right.
 *
   * `include/sea/Support/*`
   * logging, stats, diagnostics, timers
+*
+  * `include/sea/Support/UnionFind.h`
+  * a union-find structure; the classes it computes are decided by its users: ShadowMemory.cpp::MemoryRoles::MemoryRoles (site), LowerTracking, LowerFatPointers and WidenMemory
 *
   * `include/sea/Transforms/AssumeFold.h`
   * declarations of sea-assume-fold and its fact collection (matchConnective, collectAssumedValues); the code is in AssumeFold.cpp (site)
