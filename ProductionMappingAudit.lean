@@ -141,9 +141,12 @@ import SeaM.StoreMap.RecursivePasses
 #print axioms SeaM.Pointer.GroupedRead.sound
 #print axioms SeaM.Pointer.IndexAccess.bounds
 #print axioms SeaM.Pointer.IndexAccess.decomposed
+#print axioms SeaM.Pointer.IndexChainExamples.cancelNeg_stride_needed
 #print axioms SeaM.Pointer.IndexNormalization.indexPromise_fold
 #print axioms SeaM.Pointer.IndexNormalization.index_base_num
 #print axioms SeaM.Pointer.IndexNormalization.index_base_num_node
+#print axioms SeaM.Pointer.IndexNormalization.index_cancel_neg
+#print axioms SeaM.Pointer.IndexNormalization.index_cancel_neg_rev
 #print axioms SeaM.Pointer.IndexNormalization.index_constant_mod
 #print axioms SeaM.Pointer.IndexNormalization.index_fold
 #print axioms SeaM.Pointer.IndexNormalization.index_merge
@@ -213,6 +216,8 @@ import SeaM.StoreMap.RecursivePasses
 #print axioms SeaM.Pointer.Readings.addressPlus_prov
 #print axioms SeaM.Pointer.Readings.baseNum_reading
 #print axioms SeaM.Pointer.Readings.byte_accessAt_within
+#print axioms SeaM.Pointer.Readings.cancelNeg_reading
+#print axioms SeaM.Pointer.Readings.cancelNeg_rev_reading
 #print axioms SeaM.Pointer.Readings.constMod_prov
 #print axioms SeaM.Pointer.Readings.const_read_reading
 #print axioms SeaM.Pointer.Readings.entryAt_accessAt
@@ -269,6 +274,7 @@ import SeaM.StoreMap.RecursivePasses
 #print axioms SeaM.Pointer.ReadingsExamples.absorbK_not_intReading
 #print axioms SeaM.Pointer.ReadingsExamples.addressPlus_ite_creates
 #print axioms SeaM.Pointer.ReadingsExamples.base_cancel_creates
+#print axioms SeaM.Pointer.ReadingsExamples.cancelNeg_creates
 #print axioms SeaM.Pointer.ReadingsExamples.ite_same_creates
 #print axioms SeaM.Pointer.ReadingsExamples.ite_same_creates_access
 #print axioms SeaM.Pointer.ReadingsExamples.ite_same_creates_int
@@ -531,6 +537,8 @@ import SeaM.StoreMap.RecursivePasses
 #print axioms SeaM.Premises.ANull.not_covered
 #print axioms SeaM.Premises.ANull.of_cellsIn
 #print axioms SeaM.Premises.ANull_of_AInb
+#print axioms SeaM.Premises.AOwn.addr_ne
+#print axioms SeaM.Premises.AOwn_of_AInb
 #print axioms SeaM.Premises.ASep.addr_ne
 #print axioms SeaM.Premises.ASep.disjoint_spans
 #print axioms SeaM.Premises.ASep.ne_of_covered
@@ -606,6 +614,7 @@ import SeaM.StoreMap.RecursivePasses
 #print axioms SeaM.Target.ConcatList.fold_singleton
 #print axioms SeaM.Target.ConcatList.prod_concat_merge
 #print axioms SeaM.Target.addList_append
+#print axioms SeaM.Target.addList_cancel_neg
 #print axioms SeaM.Target.addList_drop_zero
 #print axioms SeaM.Target.addList_fold_literals
 #print axioms SeaM.Target.addList_perm

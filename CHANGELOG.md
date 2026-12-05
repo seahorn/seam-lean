@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+<!-- TODO(v0.8.0-tag): the pin is provisional (sea-mlir main ad732ed); re-pin
+to the v0.8.0 tag and record the conformance evidence there. -->
+
+- The model is pinned, provisionally, to sea-mlir ad732ed (main after
+  v0.7.1, before v0.8.0). The committed conformance evidence was recorded
+  at v0.7.1 (ed05bc4) and does not stand for this pin.
+- `add.cancel-neg` (a summand and its negation `0 - x` drop from a flat
+  sum; `Target.addList_cancel_neg`) and `ptrindex.cancel-neg` (an index
+  pair of the same stride whose scales are `x` and `0 - x` drops;
+  `IndexNormalization.index_cancel_neg` and `index_cancel_neg_rev`) are
+  proved. The scalar step creates a provenance reading, a known gap with
+  its control; the stride condition has its control
+  `cancelNeg_stride_needed`.
+- The pair-keyed shadow rules (`shadow.key-apart`, `shadow.key-eq`,
+  `shadow.key-in`, `shadow.key-in-low`, `shadow.key-in-residue`,
+  `shadow.key-copy`, `shadow.key-index`) and `vc.box-set` are excluded as
+  unmodelled, a known gap: seam-lean has no pair-keyed shadow model; it is
+  planned together with the exporter's shadow nodes.
+- The four `vc.ackermann-*-pairs` labels are mapped, awaiting replay.
+- The theorem map covers 216 C++ rewrite labels: 137 judged equal to the
+  C++ firing condition, 51 awaiting replay of the real rule, 28 with a
+  known gap; 63 labels are excluded.
+
 ## 0.7.1
 
 The first public release of seam-lean: a Lean model of SeaM, the memory

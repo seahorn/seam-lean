@@ -593,8 +593,9 @@ classifies and lists rewrite labels that no entry maps.
          'a Lean control shows the C++ changes the verdict',
          'not trusted: the C++ is known wrong here'],
         ['excluded', f'{counts["excluded_labels"]} labels, {counts["site_excluded"]} sites',
-         'a reason why the name or decision does not touch the query',
-         'an excluded name that does rewrite'],
+         'a reason why the name or decision does not touch the query, or why a rewrite '
+         'with no Lean model is a known gap',
+         'an excluded name that rewrites while its reason says it does not'],
         ['out of scope', f'{counts["out_files"]} file entries',
          'a reason why the file holds no meaning-relevant decision',
          'a file that does decide something'],
@@ -823,8 +824,10 @@ trusted here.
 # Excluded and out of scope
 
 An excluded label names a counter, census line or diagnostic that rewrites
-nothing; an excluded site makes a decision outside the safety query; an
-out-of-scope file holds no meaning-relevant decision. Each entry gives its
+nothing, or a rewrite with no Lean model whose reason says so and names the
+gap (the pair-keyed shadow rules `shadow.key-*`); an excluded site makes
+a decision outside the safety query; an out-of-scope file holds no
+meaning-relevant decision. Each entry gives its
 reason, and the trust rests on that reason being right.
 
 ## Excluded labels

@@ -48,12 +48,15 @@ and the committed conformance evidence names the same commit in its
 manifests. Pass the same commit to `just coverage --rev` to check the
 theorem map against it.
 
-The current pin is sea-mlir ed05bc4 (v0.7.1), the commit that
-`just coverage` checks the theorem map against. A code citation that names
-an older pin (82b3982, 7d234d2, 2563aae, 59f16cb, a8ea692, cfe9cc3,
-15538fc, 19a433a, 56a6d75, 5d4c546 or 0997b89) marks code that changed
-since then and has not been rechecked against ed05bc4, or a record of the
-old behaviour.
+<!-- TODO(v0.8.0-tag): the pin below is provisional (sea-mlir main ad732ed);
+re-pin to the v0.8.0 tag, recheck the rows whose cited C++ changed since
+ad732ed and record the evidence at the tag. -->
+The current pin is sea-mlir ad732ed (provisional, before v0.8.0), the
+commit that `just coverage` checks the theorem map against. A code
+citation that names an older pin (ed05bc4, 82b3982, 7d234d2, 2563aae,
+59f16cb, a8ea692, cfe9cc3, 15538fc, 19a433a, 56a6d75, 5d4c546 or 0997b89)
+marks code that changed since then and has not been rechecked against
+ad732ed, or a record of the old behaviour.
 
 The C++ sources that changed between pins:
 
@@ -132,11 +135,65 @@ The C++ sources that changed between pins:
   `--input` is an error) and `include/sea/Support/Version.h`. The
   theorem-map rows and sites that cite `sea-vc.cpp` or `Reach.cpp` cite
   other code of them, so no row was re-judged.
+- From ed05bc4 to ad732ed (loop lifting and summaries, sea-mlir #206 and
+  #212; shadow memories, #216 and #219; `sea.box.set`, #224) the C++
+  sources that changed are `include/sea/Expr/SeaMRules.hh` (the
+  `add.cancel-neg` and `ptrindex.cancel-neg` steps, the pair-keyed shadow
+  rules `shadow.key-*`, the shadow steps of `rowMemOp`, the box.set
+  refusal of `writesOutside`), `include/sea/Expr/AckCellsPlan.hh` (an
+  iterative find), the solver layer (`include/sea/Expr/Smt/Solver.hh`,
+  `Z3.hh`, `Z3SolverImpl.hh`, the new `Z3Error.h` and
+  `lib/Expr/Z3Error.cpp`: memory-out and statistics), the dialect
+  (`include/sea/Dialect/Sea/SeaOps.h`, `SeaOps.td`, `SeaTypes.td`,
+  `Semantics.h`, `lib/Dialect/Sea/SeaDialect.cpp`, `SeaOps.cpp`,
+  `Semantics.cpp`, the new `ShadowMemory.h` and `ShadowMemory.cpp`; the
+  fold functions of `SeaOps.cpp` are unchanged), the interpreter and
+  fuzzer (`include/sea/Interp/Fuzz.h`, `Interpreter.h`, `ReachTargets.h`,
+  `lib/Interp/Fuzz.cpp`, `FuzzIntrospect.cpp`, `Interpreter.cpp`,
+  `ReachTargets.cpp`), `include/sea/Support/Diag.h`, `lib/Support/Diag.cpp`,
+  the new `include/sea/Support/UnionFind.h`, the passes
+  (`include/sea/Transforms/Passes.h`, `Unroll.h`, `UnrollLoops.h`,
+  `lib/Transforms/ApplyTracking.cpp`, `CheckInb.cpp`, `CheckPtrIndex.cpp`,
+  `DropFreshMemHavoc.cpp`, `EraseMemSsa.cpp`, `ExpandMemFill.cpp`,
+  `ExpandMemSet.cpp`, `ExpandSmallMemMove.cpp`, `GuardNullMemHavoc.cpp`,
+  `Lcssa.cpp`, `LowerFatPointers.cpp`, `LowerTracking.cpp`,
+  `MergeAsserts.cpp`, `PassUtils.h`, `Passes.cpp`, `PlaceStatic.cpp`,
+  `PrintRefs.cpp`, `PruneEdges.cpp`, `SplitCriticalEdges.cpp`,
+  `SplitWideAccess.cpp`, `Unroll.cpp`, `UnrollLoops.cpp`,
+  `WidenMemory.cpp`, the new `include/sea/Transforms/InlineLoops.h`,
+  `LiftLoops.h`, `SummarizeLoops.h`, `lib/Transforms/DumpLoopsWto.cpp`,
+  `ExpandBoxSet.cpp`, `InlineLoops.cpp`, `LiftLoops.cpp`,
+  `LowerShadow.cpp`, `SummarizeLoops.cpp` and `VerifyShadow.cpp`; the
+  removed `PrintWto.cpp`), `lib/Reduce/ReductionPatterns.cpp`, the VC
+  layer (`include/sea/VC/OpSem.h`, `Reach.h`, `VCGen.h`, `lib/VC/OpSem.cpp`,
+  `Reach.cpp`, `Replay.cpp`, `VCGen.cpp`) and the tools
+  (`tools/sea-opt/sea-opt.cpp`, `tools/sea-run/sea-run.cpp`,
+  `tools/sea-vc/CheckInbJob.h`, `CutCheck.h`, `sea-vc.cpp`).
+  `add.cancel-neg` and `ptrindex.cancel-neg` are new and proved; the
+  seven `shadow.key-*` labels and `vc.box-set` are excluded as unmodelled
+  (seam-lean has no pair-keyed shadow model; it is planned together with
+  the exporter's shadow nodes); the four `vc.ackermann-*-pairs` labels,
+  unmapped before, are mapped awaiting replay. Re-judged at ad732ed, with
+  their citations re-lined: `add.normalize` and `add.pull-ite` (the
+  cancel step is inserted before the sort; the firing is otherwise
+  unchanged), `shadow.access` (its obligation names the pair-keyed shadow
+  memories of `MemoryRoles`), `row.mcopy-hit`, `row.mcopy`, `row.mset` and
+  `row.mhavoc` (on a pair-keyed shadow memory `rowMemOp` now takes the
+  `shadow.key-in` and `shadow.key-copy` steps, which these rows do not
+  state; the data-memory firing is unchanged). The other rows are
+  unaffected: the other `ptrIndex` steps keep their conditions, the bases
+  of `wow.commute` are never pair keys, `writesOutside` only refuses more,
+  `companion.access` and `companion.unmirrored` cite `settleKeyed`, whose
+  change is the warning text, and the union-find refactors of
+  `LowerTracking.cpp`, `LowerFatPointers.cpp` and `WidenMemory.cpp` do not
+  change what they compute. The assumption `view-provenance`, stated at
+  82b3982, is not re-lined: the new shadow code reads pair keys
+  arithmetically, not through views.
 
-A cfe9cc3, a8ea692, 15538fc, 59f16cb, 2563aae, 7d234d2 or 82b3982
-citation of another C++ file holds at ed05bc4 with the same lines; one of
-these files gives the line at the pin it names. A theorem-map row cites
-the C++ at its `judged_at`.
+A citation of a C++ file that this list does not name as changed since
+the pin the citation names holds at ad732ed with the same lines. A
+theorem-map row cites the C++ at its `judged_at`; `just coverage --rev
+ad732ed` lists the rows whose cited files changed since.
 
 The "Guard review at sea-mlir 0997b89" parity records, the "Review at
 sea-mlir 56a6d75" and "Review at sea-mlir a8ea692" parity records, the
@@ -149,13 +206,14 @@ stride gap reasons) are records of a review, not change markers.
 `validation/closure/theorem-map.json` maps each C++ rewrite label to the
 Lean theorems that cover it, with a parity mark;
 `validation/closure/exclusions.json` lists the labels that do not touch
-the query, with a reason, and `validation/closure/sites.json` classifies
+the query, and the rewrites with no Lean model (a known gap), each with a
+reason, and `validation/closure/sites.json` classifies
 every sea-mlir source file and each unlabelled decision site.
 [Validation.md](Validation.md), "Known gaps", explains the marks. The
 manual's trust ledger (generated by `just ledger` into
 `docs/verso/Audit/TrustLedger.lean`) counts the rows of each class and
-lists them. At the pin ed05bc4 the map covers 210 labels: 136
-parity-equal, 47 awaiting replay and 27 with a gap; 55 labels are
+lists them. At the pin ad732ed the map covers 216 labels: 137
+parity-equal, 51 awaiting replay and 28 with a gap; 63 labels are
 excluded.
 
 ## Checks

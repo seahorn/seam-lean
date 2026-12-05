@@ -1,4 +1,25 @@
 {
+  "add.cancel-neg": {
+    "theorems": [
+      "SeaM.Target.addList_cancel_neg",
+      "SeaM.Target.addList_perm",
+      "SeaM.Pointer.ReadingsExamples.cancelNeg_creates"
+    ],
+    "obligation": "add (SeaMRules.hh:4957-4979 at sea-mlir ad732ed, sea-vc --seam-cancel-neg, on by default): in the flattened summand list of a sum, a summand x and a summand 0 - x (BSUB of the numeral 0 and the same node x) are dropped, one pair at a time; the rest is then sorted and summed as add.normalize. addList_cancel_neg is the drop at any two positions (the permutation), exact for every x. Remaining: the rewrite does not change a pointer's view to another object than its run-time one (view-provenance).",
+    "parity": {
+      "gap": "Value: the Lean hypotheses equal the C++ firing condition (a summand and its 0 - x at any positions; no premise). The rewrite gives a provenance the Lean program reading (View.view/View.sel) cannot derive: dropping x and 0 - x can remove a base mention from the enclosing sum, as sub.self does (control cancelNeg_creates). Not known to be unsound; the Lean reading is narrower, and the created view is subject to view-provenance."
+    },
+    "judged_at": "ad732ed",
+    "reading": {
+      "creates": {
+        "prov": {
+          "reaches": true,
+          "why": "x + (0 - x) = 0 removes a base mention from the enclosing sum: b + (a + (0 - a)) has no view, b has one",
+          "control": "SeaM.Pointer.ReadingsExamples.cancelNeg_creates"
+        }
+      }
+    }
+  },
   "add.normalize": {
     "theorems": [
       "SeaM.Target.addList_perm",
@@ -10,9 +31,9 @@
       "SeaM.Pointer.Readings.add_assoc_prov"
     ],
     "parity": {
-      "equal": "Guard review at sea-mlir 0997b89: the Lean hypotheses equal the C++ firing condition."
+      "equal": "Guard review at sea-mlir 0997b89: the Lean hypotheses equal the C++ firing condition. Rechecked at sea-mlir ad732ed: add (SeaMRules.hh:4924-5029) now drops each pair x, 0 - x of the flattened summands first (:4957-4979, counted as add.cancel-neg, its own row: addList_cancel_neg); a firing that cancelled is that equation followed by this row's (the sort :4981-4991, the numeral fold, add.normalize counted when the result differs, :5026-5027), which is unchanged."
     },
-    "judged_at": "0997b89",
+    "judged_at": "ad732ed",
     "reading": {
       "keeps": {
         "prov": [
@@ -40,9 +61,9 @@
     ],
     "obligation": "Remaining: the rewrite does not change a pointer's view to another object than its run-time one (view-provenance).",
     "parity": {
-      "gap": "SHAPE: n-ary sum in the C++, binary in Lean. The rewrite gives a provenance the Lean program reading (View.view/View.sel) cannot derive: it does not push offsets into ites. Not known to be unsound; the Lean reading is narrower, and the created view is subject to view-provenance."
+      "gap": "SHAPE: n-ary sum in the C++, binary in Lean. The rewrite gives a provenance the Lean program reading (View.view/View.sel) cannot derive: it does not push offsets into ites. Not known to be unsound; the Lean reading is narrower, and the created view is subject to view-provenance. Rechecked at sea-mlir ad732ed: the pull (SeaMRules.hh:4993-5025) is unchanged; it reads the summands that remain after add.cancel-neg (:4957-4979, its own row)."
     },
-    "judged_at": "0997b89",
+    "judged_at": "ad732ed",
     "reading": {
       "creates": {
         "prov": {
@@ -1695,6 +1716,39 @@
       }
     }
   },
+  "ptrindex.cancel-neg": {
+    "theorems": [
+      "SeaM.Pointer.IndexNormalization.index_cancel_neg",
+      "SeaM.Pointer.IndexNormalization.index_cancel_neg_rev",
+      "SeaM.Pointer.PromisePreserving.to_plain",
+      "SeaM.Pointer.Readings.cancelNeg_reading",
+      "SeaM.Pointer.Readings.cancelNeg_rev_reading",
+      "SeaM.Pointer.IndexChainExamples.cancelNeg_stride_needed"
+    ],
+    "obligation": "ptrIndex (SeaMRules.hh:1066-1094 at sea-mlir ad732ed, sea-vc --seam-cancel-neg, on by default): on an unflagged node with more than one pair, a pair (x, s) and a pair (0 - x, s) with the same stride (BSUB of the numeral 0 and the same node x) are dropped, one pair at a time, either order; the node is rebuilt unflagged with the same base, c and K, and the later rules of ptrIndex (pullIteNode, ptrindex.trivial) see the result. index_cancel_neg / _rev are the address equation for any flags; the C++ restriction to unflagged nodes is about promises: neither side reads one (PromisePreserving.to_plain). Control: cancelNeg_stride_needed (the strides must agree).",
+    "parity": {
+      "equal": "Review at sea-mlir ad732ed: the Lean hypotheses equal the C++ firing condition (two pairs x, 0 - x of one stride at any positions; the C++ also asks an unflagged node, which the address equation does not need)."
+    },
+    "judged_at": "ad732ed",
+    "reading": {
+      "keeps": {
+        "prov": [
+          "SeaM.Pointer.Readings.cancelNeg_reading",
+          "SeaM.Pointer.Readings.cancelNeg_rev_reading"
+        ],
+        "access": [
+          "SeaM.Pointer.Readings.cancelNeg_reading",
+          "SeaM.Pointer.Readings.cancelNeg_rev_reading"
+        ]
+      },
+      "loses": {
+        "int": {
+          "reaches": false,
+          "why": "x * s + (0 - x) * s read as integers is a multiple of 2^n, dropped from an unflagged node; no integer consumer reads an unflagged node"
+        }
+      }
+    }
+  },
   "ptrindex.expanded": {
     "theorems": [
       "SeaM.Pointer.Term.erase_correct",
@@ -2089,11 +2143,11 @@
       "SeaM.Pointer.Arm.alpha_claim",
       "SeaM.Pointer.Arm.arm_range_diff"
     ],
-    "obligation": "rowMemOp, undecided (SeaMRules.hh:6005-6038): ite(in, hit_k, select(M, idx)) is byte_unknown_at_sound when k evaluates to idx - d and in to the membership. k is PTR_DIFF(idx, d), or the numeral every leaf pair agrees on (decideIn, :5879-5895): mem.in-exact (diff_exact), mem.in-layout (diff_layout; the placement equations hold in every model of the query, View.placed_of_models) or arm.range with lo = hi (diff_arm_range_exact, its bounds from the ARM claim, Arm.alpha_claim); on a path the ites select one pair, so idx - d is that pair's difference. in is k <u len (guard_at_eval) or, with mem.in-push, buildIn's tree (InTree.eval_eq), each resolved leaf decided on its path. The C++ records no premise for a numeral k: LAYOUT is a fact of the VC, not a program premise (SeaMRules.hh:303-313), so only the premise.layout counter misses it. Control: guard_reversed_wrong (k = d - idx gives a wrong in-test). Remaining C++ obligation: every query part keeps the layout facts. At sea-mlir a8ea692 the solver boundary conjoins them to each query, a split part included (SeaOpSem::withLayoutFacts, OpSem.cpp:420-435; sea-vc.cpp:7717, after the part condition at :7106); --vc-fold-top-eqs then substitutes the definitions obj.k = a away after the Ackermann lowering (FoldTopEqs.cpp::TopConstEliminator::eliminate: SeaM.Boundary.ElimInv.sat_iff, and a model extended by the trail satisfies them, ElimInv.extend_models).",
+    "obligation": "rowMemOp, undecided (SeaMRules.hh:6956-6991 at sea-mlir ad732ed): ite(in, hit_k, select(M, idx)) is byte_unknown_at_sound when k evaluates to idx - d and in to the membership. k is PTR_DIFF(idx, d), or the numeral every leaf pair agrees on (decideIn, :6548-6564): mem.in-exact (diff_exact), mem.in-layout (diff_layout; the placement equations hold in every model of the query, View.placed_of_models) or arm.range with lo = hi (diff_arm_range_exact, its bounds from the ARM claim, Arm.alpha_claim); on a path the ites select one pair, so idx - d is that pair's difference. in is k <u len (guard_at_eval) or, with mem.in-push, buildIn's tree (InTree.eval_eq), each resolved leaf decided on its path. The C++ records no premise for a numeral k: LAYOUT is a fact of the VC, not a program premise (SeaMRules.hh:348-358), so only the premise.layout counter misses it. Control: guard_reversed_wrong (k = d - idx gives a wrong in-test). Remaining C++ obligation: every query part keeps the layout facts. At sea-mlir a8ea692 the solver boundary conjoins them to each query, a split part included (SeaOpSem::withLayoutFacts, OpSem.cpp:420-435; sea-vc.cpp:7717, after the part condition at :7106); --vc-fold-top-eqs then substitutes the definitions obj.k = a away after the Ackermann lowering (FoldTopEqs.cpp::TopConstEliminator::eliminate: SeaM.Boundary.ElimInv.sat_iff, and a model extended by the trail satisfies them, ElimInv.extend_models). On a pair-keyed shadow memory the in-test is shadow.key-in's (shadowKeyIn, :6772-6845, used at :6963-6964) and the hit reads the source at shadow.key-copy's key (:6891-6914, :6941-6946): steps of those labels, excluded (seam-lean has no pair-keyed shadow model), which these theorems do not state.",
     "parity": {
-      "awaiting-replay": "k and the in-test come from per-leaf-pair decisions (decideIn, buildIn); the theorems take the selected pair's difference and decision as hypotheses"
+      "awaiting-replay": "k and the in-test come from per-leaf-pair decisions (decideIn, buildIn); the theorems take the selected pair's difference and decision as hypotheses. Rechecked at sea-mlir ad732ed: the data-memory firing is unchanged; the pair-keyed shadow steps are those of excluded labels (see the obligation)."
     },
-    "judged_at": "19a433a",
+    "judged_at": "ad732ed",
     "reading": {
       "keeps": {
         "prov": [
@@ -2116,9 +2170,9 @@
       "SeaM.Pointer.Readings.mcopy_hit_reading"
     ],
     "parity": {
-      "equal": "Guard review at sea-mlir 0997b89: the Lean hypotheses equal the C++ firing condition. Decided through labelled reasons: decideIn (SeaMRules.hh:5859, per leaf pair decideInPair :5779; rowMemOp :5998) settles the decision and records mem.in-exact, mem.in-layout, arm.range, cmp.diff-base or cmp.size0-vacuous; the theorems take the decision as a hypothesis, so this row keeps its parity and the reason rows carry any gap (at sea-mlir cfe9cc3 cmp.same-base, cmp.layout and shadow.distinct-base are gaps for node-ite views)."
+      "equal": "Guard review at sea-mlir 0997b89: the Lean hypotheses equal the C++ firing condition. Decided through labelled reasons: decideIn (SeaMRules.hh:5859, per leaf pair decideInPair :5779; rowMemOp :5998) settles the decision and records mem.in-exact, mem.in-layout, arm.range, cmp.diff-base or cmp.size0-vacuous; the theorems take the decision as a hypothesis, so this row keeps its parity and the reason rows carry any gap (at sea-mlir cfe9cc3 cmp.same-base, cmp.layout and shadow.distinct-base are gaps for node-ite views). Rechecked at sea-mlir ad732ed: rowMemOp (SeaMRules.hh:6916-6992), decideIn (:6528-6571) and decideInPair (:6440) take the same decision for a data memory, and the hit reads the source at copySource's s + (idx - d); on a pair-keyed shadow memory the hit reads it at shadow.key-copy's key concat(B_s, S + (X - Y)) instead (shadowCopySource :6891-6914, used at :6941-6946), a step of that label, which is excluded (seam-lean has no pair-keyed shadow model) and which these theorems do not state."
     },
-    "judged_at": "0997b89",
+    "judged_at": "ad732ed",
     "reading": {
       "keeps": {
         "prov": [
@@ -2320,11 +2374,11 @@
       "SeaM.Pointer.Arm.alpha_claim",
       "SeaM.Pointer.Arm.arm_range_diff"
     ],
-    "obligation": "rowMemOp, undecided (SeaMRules.hh:6005-6038): ite(in, hit_k, select(M, idx)) is byte_unknown_at_sound when k evaluates to idx - d and in to the membership. k is PTR_DIFF(idx, d), or the numeral every leaf pair agrees on (decideIn, :5879-5895): mem.in-exact (diff_exact), mem.in-layout (diff_layout; the placement equations hold in every model of the query, View.placed_of_models) or arm.range with lo = hi (diff_arm_range_exact, its bounds from the ARM claim, Arm.alpha_claim); on a path the ites select one pair, so idx - d is that pair's difference. in is k <u len (guard_at_eval) or, with mem.in-push, buildIn's tree (InTree.eval_eq), each resolved leaf decided on its path. The C++ records no premise for a numeral k: LAYOUT is a fact of the VC, not a program premise (SeaMRules.hh:303-313), so only the premise.layout counter misses it. Control: guard_reversed_wrong (k = d - idx gives a wrong in-test). Remaining C++ obligation: every query part keeps the layout facts. At sea-mlir a8ea692 the solver boundary conjoins them to each query, a split part included (SeaOpSem::withLayoutFacts, OpSem.cpp:420-435; sea-vc.cpp:7717, after the part condition at :7106); --vc-fold-top-eqs then substitutes the definitions obj.k = a away after the Ackermann lowering (FoldTopEqs.cpp::TopConstEliminator::eliminate: SeaM.Boundary.ElimInv.sat_iff, and a model extended by the trail satisfies them, ElimInv.extend_models).",
+    "obligation": "rowMemOp, undecided (SeaMRules.hh:6956-6991 at sea-mlir ad732ed): ite(in, hit_k, select(M, idx)) is byte_unknown_at_sound when k evaluates to idx - d and in to the membership. k is PTR_DIFF(idx, d), or the numeral every leaf pair agrees on (decideIn, :6548-6564): mem.in-exact (diff_exact), mem.in-layout (diff_layout; the placement equations hold in every model of the query, View.placed_of_models) or arm.range with lo = hi (diff_arm_range_exact, its bounds from the ARM claim, Arm.alpha_claim); on a path the ites select one pair, so idx - d is that pair's difference. in is k <u len (guard_at_eval) or, with mem.in-push, buildIn's tree (InTree.eval_eq), each resolved leaf decided on its path. The C++ records no premise for a numeral k: LAYOUT is a fact of the VC, not a program premise (SeaMRules.hh:348-358), so only the premise.layout counter misses it. Control: guard_reversed_wrong (k = d - idx gives a wrong in-test). Remaining C++ obligation: every query part keeps the layout facts. At sea-mlir a8ea692 the solver boundary conjoins them to each query, a split part included (SeaOpSem::withLayoutFacts, OpSem.cpp:420-435; sea-vc.cpp:7717, after the part condition at :7106); --vc-fold-top-eqs then substitutes the definitions obj.k = a away after the Ackermann lowering (FoldTopEqs.cpp::TopConstEliminator::eliminate: SeaM.Boundary.ElimInv.sat_iff, and a model extended by the trail satisfies them, ElimInv.extend_models). On a pair-keyed shadow memory the in-test is shadow.key-in's (shadowKeyIn, :6772-6845, used at :6963-6964): a step of that label, excluded (seam-lean has no pair-keyed shadow model), which these theorems do not state.",
     "parity": {
-      "awaiting-replay": "k and the in-test come from per-leaf-pair decisions (decideIn, buildIn); the theorems take the selected pair's difference and decision as hypotheses"
+      "awaiting-replay": "k and the in-test come from per-leaf-pair decisions (decideIn, buildIn); the theorems take the selected pair's difference and decision as hypotheses. Rechecked at sea-mlir ad732ed: the data-memory firing is unchanged; the pair-keyed shadow steps are those of excluded labels (see the obligation)."
     },
-    "judged_at": "19a433a",
+    "judged_at": "ad732ed",
     "reading": {
       "keeps": {
         "access": [
@@ -2401,11 +2455,11 @@
       "SeaM.Pointer.Arm.alpha_claim",
       "SeaM.Pointer.Arm.arm_range_diff"
     ],
-    "obligation": "rowMemOp, undecided (SeaMRules.hh:6005-6038): ite(in, hit_k, select(M, idx)) is byte_unknown_at_sound when k evaluates to idx - d and in to the membership. k is PTR_DIFF(idx, d), or the numeral every leaf pair agrees on (decideIn, :5879-5895): mem.in-exact (diff_exact), mem.in-layout (diff_layout; the placement equations hold in every model of the query, View.placed_of_models) or arm.range with lo = hi (diff_arm_range_exact, its bounds from the ARM claim, Arm.alpha_claim); on a path the ites select one pair, so idx - d is that pair's difference. in is k <u len (guard_at_eval) or, with mem.in-push, buildIn's tree (InTree.eval_eq), each resolved leaf decided on its path. The C++ records no premise for a numeral k: LAYOUT is a fact of the VC, not a program premise (SeaMRules.hh:303-313), so only the premise.layout counter misses it. Control: guard_reversed_wrong (k = d - idx gives a wrong in-test). Remaining C++ obligation: every query part keeps the layout facts. At sea-mlir a8ea692 the solver boundary conjoins them to each query, a split part included (SeaOpSem::withLayoutFacts, OpSem.cpp:420-435; sea-vc.cpp:7717, after the part condition at :7106); --vc-fold-top-eqs then substitutes the definitions obj.k = a away after the Ackermann lowering (FoldTopEqs.cpp::TopConstEliminator::eliminate: SeaM.Boundary.ElimInv.sat_iff, and a model extended by the trail satisfies them, ElimInv.extend_models).",
+    "obligation": "rowMemOp, undecided (SeaMRules.hh:6956-6991 at sea-mlir ad732ed): ite(in, hit_k, select(M, idx)) is byte_unknown_at_sound when k evaluates to idx - d and in to the membership. k is PTR_DIFF(idx, d), or the numeral every leaf pair agrees on (decideIn, :6548-6564): mem.in-exact (diff_exact), mem.in-layout (diff_layout; the placement equations hold in every model of the query, View.placed_of_models) or arm.range with lo = hi (diff_arm_range_exact, its bounds from the ARM claim, Arm.alpha_claim); on a path the ites select one pair, so idx - d is that pair's difference. in is k <u len (guard_at_eval) or, with mem.in-push, buildIn's tree (InTree.eval_eq), each resolved leaf decided on its path. The C++ records no premise for a numeral k: LAYOUT is a fact of the VC, not a program premise (SeaMRules.hh:348-358), so only the premise.layout counter misses it. Control: guard_reversed_wrong (k = d - idx gives a wrong in-test). Remaining C++ obligation: every query part keeps the layout facts. At sea-mlir a8ea692 the solver boundary conjoins them to each query, a split part included (SeaOpSem::withLayoutFacts, OpSem.cpp:420-435; sea-vc.cpp:7717, after the part condition at :7106); --vc-fold-top-eqs then substitutes the definitions obj.k = a away after the Ackermann lowering (FoldTopEqs.cpp::TopConstEliminator::eliminate: SeaM.Boundary.ElimInv.sat_iff, and a model extended by the trail satisfies them, ElimInv.extend_models). On a pair-keyed shadow memory the in-test is shadow.key-in's (shadowKeyIn, :6772-6845, used at :6963-6964): a step of that label, excluded (seam-lean has no pair-keyed shadow model), which these theorems do not state.",
     "parity": {
-      "awaiting-replay": "k and the in-test come from per-leaf-pair decisions (decideIn, buildIn); the theorems take the selected pair's difference and decision as hypotheses"
+      "awaiting-replay": "k and the in-test come from per-leaf-pair decisions (decideIn, buildIn); the theorems take the selected pair's difference and decision as hypotheses. Rechecked at sea-mlir ad732ed: the data-memory firing is unchanged; the pair-keyed shadow steps are those of excluded labels (see the obligation)."
     },
-    "judged_at": "19a433a",
+    "judged_at": "ad732ed",
     "reading": {
       "keeps": {
         "access": [
@@ -2796,11 +2850,11 @@
     "theorems": [
       "SeaM.Pointer.Term.shadow_distinct_base"
     ],
-    "obligation": "A shadow access states no A-INB condition (OpSem.cpp:525-528); its ROW compares run with diffBase = false, so only premise-free rules and shadow.distinct-base decide them.",
+    "obligation": "A shadow access states no A-INB condition (OpSem.cpp:516-519, 529-535, 1388-1398 at sea-mlir ad732ed): a load, store or range of a memory term the rules read as shadow (Rules::shadowMemory) whose memory value MemoryRoles classifies as shadow (sea-mlir ad732ed; before, the term test alone, and a shadow range stated A-INB); its ROW compares run with diffBase = false, so only premise-free rules, shadow.distinct-base and, on a pair-keyed shadow memory, the pair-key rules (shadow.key-apart, shadow.key-eq, shadow.key-in, shadow.key-copy, shadow.key-index: excluded, seam-lean has no pair-keyed shadow model) decide them.",
     "parity": {
-      "equal": "Guard review at sea-mlir 0997b89: the Lean hypotheses equal the C++ firing condition."
+      "equal": "Guard review at sea-mlir 0997b89: the Lean hypotheses equal the C++ firing condition. Rechecked at sea-mlir ad732ed: an access is shadow only when its memory value is in a shadow class too (shadowAccess, the site ShadowMemory.cpp::MemoryRoles::MemoryRoles), which only gives more accesses an A-INB condition; a shadow range no longer states one (accessRange), as a shadow load or store; the decisions over pair keys are excluded labels."
     },
-    "judged_at": "0997b89"
+    "judged_at": "ad732ed"
   },
   "shadow.distinct-base": {
     "theorems": [
@@ -3096,6 +3150,63 @@
     "reading": {
       "none": "Ackermann.Covered is a cover of read pairs, not program accesses; no premise is read"
     }
+  },
+  "vc.ackermann-arm-interval-pairs": {
+    "theorems": [
+      "SeaM.Pointer.Arm.alpha_claim",
+      "SeaM.Pointer.Arm.disjoint_ne",
+      "SeaM.Boundary.Ackermann.unsat_sound",
+      "SeaM.Boundary.Ackermann.sat_of_consistent",
+      "SeaM.Boundary.Ackermann.consistent_of_cover"
+    ],
+    "obligation": "sea-vc --ack-arm, off by default (Ackermann.hh:838-849 at sea-mlir ad732ed; armApart :428-445): after the difference decider, two reads whose ARM maps have one base on each side, the same, with intervals that do not meet, or two absolute intervals, get no constraint (ArmApart::Interval: AddrRangeMap::disjoint with no cross-base and no size-0 step), with no premise; disjoint_ne is that test on ATerm maps (Arm.alpha, its claim alpha_claim). Dropping a pair only weakens the lowered query: unsat is sound with no premise (unsat_sound); a sat model is consistent when every dropped pair is never equal in it (consistent_of_cover, sat_of_consistent). The C++ solver query is read as a list of Target conjuncts (boundary-target-reading).",
+    "parity": {
+      "awaiting-replay": "The ARM maps are those of the reads' lowered index terms (setArm, and armNarrowed, Ackermann.hh:1124-1144, which replaces a narrowed read's map by [0, 2^k - 1] at its base) from a global analysis; the reading of a lowered index as an ATerm with alpha's map is not modelled, so parity is not judged by reading."
+    },
+    "judged_at": "ad732ed"
+  },
+  "vc.ackermann-arm-size0-pairs": {
+    "theorems": [
+      "SeaM.Pointer.Arm.alpha_claim",
+      "SeaM.Pointer.Arm.disjoint_sound",
+      "SeaM.Boundary.Ackermann.unsat_sound",
+      "SeaM.Boundary.Ackermann.sat_of_consistent",
+      "SeaM.Boundary.Ackermann.consistent_of_cover"
+    ],
+    "obligation": "sea-vc --ack-arm with premises, off by default (Ackermann.hh:867-875 at sea-mlir ad732ed; armApart :428-445): a pair the ownership drop left whose ARM maps are disjoint once the entries of size-0 objects are dropped, with no cross-base step (ArmApart::Size0), gets no constraint; it rests on A-INB (no access of positive width lies in an object of size 0). disjoint_sound gives the values differ or a provenance with nz false (the size-0 case). A sat model that puts two such reads at one index with different cells is counted (AckermannModel::ownBroken, Ackermann.hh:1620-1645 at sea-mlir ad732ed, the dropped pairs in ownDropped) and answered vc.ackermann-inconsistent unless the replayed run fails the assertion and validates (vc.ack-own-collision-excused, sea-vc.cpp:11242-11254). Dropping a pair only weakens the lowered query: unsat is sound with no premise (unsat_sound); a sat model is consistent when every dropped pair is never equal in it (consistent_of_cover, sat_of_consistent). The C++ solver query is read as a list of Target conjuncts (boundary-target-reading).",
+    "parity": {
+      "awaiting-replay": "The ARM maps come from a global analysis over the lowered index terms (setArm, armNarrowed), and the size-0 case rests on A-INB of the reads' accesses, which no cited theorem discharges for the Ackermann reads; parity is not judged by reading."
+    },
+    "judged_at": "ad732ed"
+  },
+  "vc.ackermann-arm-cross-base-pairs": {
+    "theorems": [
+      "SeaM.Pointer.Arm.alpha_claim",
+      "SeaM.Pointer.Arm.disjoint_sound",
+      "SeaM.Premises.AOwn.addr_ne",
+      "SeaM.Boundary.Ackermann.unsat_sound",
+      "SeaM.Boundary.Ackermann.sat_of_consistent",
+      "SeaM.Boundary.Ackermann.consistent_of_cover"
+    ],
+    "obligation": "sea-vc --ack-arm with premises, off by default (Ackermann.hh:867-875 at sea-mlir ad732ed; armApart :428-445): a pair the ownership drop left whose ARM maps are disjoint only across different bases (ArmApart::CrossBase) gets no constraint; it rests on A-INB of each read's access and A-OWN. disjoint_sound gives the values differ or two different provenances; AOwn.addr_ne separates two accesses of different provenances, one in bounds. A sat model that puts two such reads at one index with different cells is counted (AckermannModel::ownBroken, Ackermann.hh:1620-1645 at sea-mlir ad732ed, the dropped pairs in ownDropped) and answered vc.ackermann-inconsistent unless the replayed run fails the assertion and validates (vc.ack-own-collision-excused, sea-vc.cpp:11242-11254). Dropping a pair only weakens the lowered query: unsat is sound with no premise (unsat_sound); a sat model is consistent when every dropped pair is never equal in it (consistent_of_cover, sat_of_consistent). The C++ solver query is read as a list of Target conjuncts (boundary-target-reading).",
+    "parity": {
+      "awaiting-replay": "The ARM maps come from a global analysis over the lowered index terms (setArm, armNarrowed), and the reads' accesses and provenances are the boundary's, not modelled as an access set of the Ackermann reads; parity is not judged by reading."
+    },
+    "judged_at": "ad732ed"
+  },
+  "vc.ackermann-own-pairs": {
+    "theorems": [
+      "SeaM.Premises.AOwn.addr_ne",
+      "SeaM.Premises.AOwn_of_AInb",
+      "SeaM.Boundary.Ackermann.unsat_sound",
+      "SeaM.Boundary.Ackermann.sat_of_consistent",
+      "SeaM.Boundary.Ackermann.consistent_of_cover"
+    ],
+    "obligation": "sea-vc --ack-own, off by default (Ackermann.hh:859-866 at sea-mlir ad732ed; header :49-55): after every other rule, two reads of two different owned objects (Read::obase, from the narrow-own table: every address of each index a pointer into its object) get no constraint; it rests on A-INB of the access behind one read and A-OWN (SeaM.Premises.AOwn; AOwn.addr_ne separates the two accesses, AOwn_of_AInb derives A-OWN from A-INB for every access). A sat model that puts two such reads at one index with different cells is counted (AckermannModel::ownBroken, Ackermann.hh:1620-1645 at sea-mlir ad732ed, the dropped pairs in ownDropped) and answered vc.ackermann-inconsistent unless the replayed run fails the assertion and validates (vc.ack-own-collision-excused, sea-vc.cpp:11242-11254). Dropping a pair only weakens the lowered query: unsat is sound with no premise (unsat_sound); a sat model is consistent when every dropped pair is never equal in it (consistent_of_cover, sat_of_consistent). The C++ solver query is read as a list of Target conjuncts (boundary-target-reading).",
+    "parity": {
+      "awaiting-replay": "The owned objects come from the read selection of the site sea-vc.cpp::main[narrow-own-table] (not modelled), and the reads' accesses are the boundary's, not modelled as an access set of the Ackermann reads; parity is not judged by reading."
+    },
+    "judged_at": "ad732ed"
   },
   "vc.ackermann-decider-pairs": {
     "theorems": [
