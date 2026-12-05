@@ -270,7 +270,7 @@ def exclusion_classes(excl, mapping):
     """Split exclusions.json into (plain, known_gap). A plain entry is a reason string: the name
     rewrites nothing. A known-gap entry is {"class": "known-gap", "reason", "gap"}: a rewrite with
     no Lean model, whose `gap` names the missing model. Fails closed on any other shape, an empty
-    reason or gap, or a label that is also mapped."""
+    reason or gap, a known-gap prefix pattern (`*`), or a label that is also mapped."""
     plain, known_gap = {}, {}
     for label, why in excl.items():
         if isinstance(why, dict):
@@ -279,6 +279,8 @@ def exclusion_classes(excl, mapping):
                                   '{"class": "known-gap", "reason", "gap"}')
             if not (isinstance(why['gap'], str) and why['gap'].strip()):
                 raise LedgerError(f'exclusions.json {label}: a known-gap entry must name its gap')
+            if label.endswith('*'):
+                raise LedgerError(f'exclusions.json {label}: a known-gap entry is not a prefix pattern')
             text = why['reason']
         else:
             text = why

@@ -29,6 +29,9 @@ class ExclusionClasses(unittest.TestCase):
                 ledger.exclusion_classes({'b.rw': why}, {})
         with self.assertRaises(ledger.LedgerError):
             ledger.exclusion_classes({'b.rw': GAP}, {'b.rw': {}})
+        with self.assertRaises(ledger.LedgerError):
+            ledger.exclusion_classes({'b.*': GAP}, {})
+        ledger.exclusion_classes({'b.*': 'counters of b'}, {})
 
     def test_shadow_pair_keys_are_known_gaps(self):
         excl = json.loads((HERE / 'closure/exclusions.json').read_text())

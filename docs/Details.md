@@ -194,12 +194,22 @@ The C++ sources that changed between pins:
   through `decideInPair`), `row.store`, `row.store-group`,
   `row.smap-abort` and `row.smap-group` (`shadow.key-eq` through
   `rowCompare`); the undecided `row.mcopy`, `row.mset` and `row.mhavoc`
-  name `shadow.key-apart` beside `shadow.key-in`. The other rows are
+  name `shadow.key-apart` beside `shadow.key-in`; `row.leaf-split`,
+  `row.leaf-split-leaves`, `row.leaf-split-node`, `row.leaf-split-partial`
+  and `row.leaf-split-residual-leaves` (a leaf decided by
+  `shadow.key-apart` through `leafStep`). A pair-keyed memory reaches the
+  `wide.*` rows by default never (sea-widen-memory refuses it,
+  `isByteMemory`); with `--seam-wide`, sea-split-wide-access keeps a
+  byte-wide access of it whole (`inWideByteDomain` does not test the key
+  type) and OpSem emits a `wselect`, so `wide.skip`, `wide.row-congruent`,
+  `wide.row-aligned`, `wide.ite-leaf-skip` (`shadow.key-apart` through
+  `decideEq`), `wide.memop-skip`, `wide.memop-leaf-skip`,
+  `wide.mfill-skip` and `wide.mfill-skip-disjoint` (through
+  `decideInPair`) are re-judged too. The other rows are
   unaffected: `row.store-hit`, `row.smap-abort-hit` and the other hit rows
   take only decisions of equality, which no pair-key rule makes;
-  `row.smap-skip` does not fire on a shadow memory; the `wide.*` rows never
-  see a pair-keyed memory (sea-widen-memory widens byte memories only,
-  `isByteMemory`); the other `ptrIndex` steps keep their conditions, the
+  `row.smap-skip`, `wide.smap-skip` and `wide.smap-leaf-skip` do not fire
+  on a shadow memory; the other `ptrIndex` steps keep their conditions, the
   bases of `wow.commute` are never pair keys (`shadowCommutes` compares
   registered bases), `writesOutside` only refuses more,
   `companion.access` and `companion.unmirrored` cite `settleKeyed`, whose

@@ -282,6 +282,7 @@ for label, why in excl.items():
     if isinstance(why, dict):
         if set(why) != {'class', 'reason', 'gap'} or why['class'] not in EXCL_CLASSES:
             fail(f'Exclusion object must be {{"class": "known-gap", "reason", "gap"}}: {label}')
+            continue
         if label.endswith('*'): fail('Known-gap exclusion as a prefix pattern: ' + label)
         if not (isinstance(why['gap'], str) and why['gap'].strip()):
             fail('Known-gap exclusion without the gap it names: ' + label)
@@ -292,7 +293,7 @@ for label, why in excl.items():
 def excluded(n):
     if n in excl:
         why = excl[n]
-        return ({'reason': why['reason'], 'gap': why['gap'], 'class': why['class']}
+        return ({k: why.get(k, '') for k in ('reason', 'gap', 'class')}
                 if isinstance(why, dict) else {'reason': why})
     for k, why in excl.items():  # entries ending in '*' are prefix patterns
         if k.endswith('*') and n.startswith(k[:-1]): return {'reason': why}
@@ -361,9 +362,10 @@ a.output.write_text(json.dumps(dict(
 
 print(f'sea-mlir {rev[:12]}: {len(sources)} sources: '
       + '  '.join(f'{k} {v}' for k, v in sorted(Counter(classified.values()).items())))
-print(f'labels {len(out)}: ' + 'mapped %d  unmapped %d  excluded %d  stale %d'
-      % tuple(counts[k] for k in ('mapped', 'unmapped', 'excluded', 'stale'))
-      + '  (excluded, known gap %d)' % sum(1 for r in out if r.get('class') == 'known-gap'))
+known_gap_n = sum(1 for r in out if r.get('class') == 'known-gap')
+print(f'labels {len(out)}: ' + 'mapped %d  unmapped %d  excluded %d  known gap %d  stale %d'
+      % (counts['mapped'], counts['unmapped'], counts['excluded'] - known_gap_n, known_gap_n,
+         counts['stale']))
 print(f'sites {len(site_out)}: ' + 'mapped %d  refuted %d  unmapped %d  excluded %d'
       % tuple(site_counts[k] for k in ('mapped', 'refuted', 'unmapped', 'excluded'))
       + '  (mapped, with gap %d)' % sum(1 for r in site_out if r['status'] == 'mapped' and 'gap' in r))

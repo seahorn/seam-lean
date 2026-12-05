@@ -61,7 +61,7 @@ classifies and lists rewrite labels that no entry maps.
 *
   * parity-equal
   * 137 labels
-  * a guard-parity review judged the Lean hypotheses equal to the C++ firing condition at the sea-mlir revision in the row's `judged_at` (9 at the pin ad732ed); `just coverage --rev <pin>` lists the rows whose cited C++ changed since; nothing re-checks the judgment
+  * a guard-parity review judged the Lean hypotheses equal to the C++ firing condition at the sea-mlir revision in the row's `judged_at` (13 at the pin ad732ed); `just coverage --rev <pin>` lists the rows whose cited C++ changed since; nothing re-checks the judgment
   * a misread firing condition, or a C++ change after the row's `judged_at`
 *
   * awaiting replay
@@ -245,7 +245,7 @@ them.
 
 A label whose parity mark in `theorem-map.json` is `equal` was judged
 parity-equal by a guard-parity review at the sea-mlir revision its `judged_at`
-names (9 of them at the pin ad732ed): a reviewer read the C++ firing
+names (13 of them at the pin ad732ed): a reviewer read the C++ firing
 condition and found it equal to the hypotheses of the Lean theorems. `just
 coverage --rev <pin>` lists the rows judged at another revision whose cited C++
 changed since, to recheck. A row decided through labelled reasons (a hit or skip
@@ -461,7 +461,7 @@ carry a gap; the Gaps section lists them.
   * —
 *
   * `row.leaf-split-node`
-  * the node pushed into the leaves is decided per leaf by the callers
+  * the node pushed into the leaves is decided per leaf by the callers. Rechecked at sea-mlir ad732ed (leafSplit :3438, leafWalk at :3500, leafStep :3273-3345): on a pair-keyed shadow memory a leaf may be decided by shadow.key-apart (decidePairUncached :3959-3962 through decideEq at :3281 and :3290; decideInPair :6446-6450 at :3332), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged.
   * keeps access, int, prov
   * [`Pointer.ATree.split_sound`](source/SeaM/Pointer/LeafSplit.lean.html#L251), [`Pointer.ReadContext.select`](source/SeaM/Pointer/LeafSplit.lean.html#L260), [`Pointer.ReadContext.wselect`](source/SeaM/Pointer/LeafSplit.lean.html#L264) and 8 more
   * —
@@ -599,7 +599,7 @@ carry a gap; the Gaps section lists them.
   * —
 *
   * `wide.ite-leaf-skip` (assumes `view-provenance`)
-  * leaf decided Out by wideRelation or by decideEq (several routes)
+  * leaf decided Out by wideRelation or by decideEq (several routes). Rechecked at sea-mlir ad732ed (wideLeafRelation :2769, decideEq at :2787): under --seam-wide only: sea-split-wide-access (Passes.cpp:609, after sea-lower-shadow at :530) keeps a byte-wide access of a pair-keyed shadow memory whole, since inWideByteDomain (WidthDomain.h:23-29) does not test the key type, and OpSem.cpp:996 emits a wselect, so a wide read of such a memory may be decided by shadow.key-apart (decidePairUncached :3959-3962 through decideEq), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged.
   * consumes prov, access; keeps access
   * [`Pointer.Term.wite_leaf_skip`](source/SeaM/Pointer/LeafSplit.lean.html#L418), [`Pointer.PTree.leaves_sound`](source/SeaM/Pointer/LeafSplit.lean.html#L384), [`Pointer.wideRelNum_separate`](source/SeaM/Pointer/Decide/WideRelation.lean.html#L105) and 17 more
   * —
@@ -623,13 +623,13 @@ carry a gap; the Gaps section lists them.
   * —
 *
   * `wide.memop-leaf-skip` (assumes `view-provenance`)
-  * leaf Out by decideInPair (several routes)
+  * leaf Out by decideInPair (several routes). Rechecked at sea-mlir ad732ed (rowWideMemOp :3081-3171, decideInPair at :3105 with inb = !shadowMemory at :3096): under --seam-wide only: sea-split-wide-access (Passes.cpp:609, after sea-lower-shadow at :530) keeps a byte-wide access of a pair-keyed shadow memory whole, since inWideByteDomain (WidthDomain.h:23-29) does not test the key type, and OpSem.cpp:996 emits a wselect, so a wide read of such a memory may be decided by shadow.key-apart (decideInPair :6446-6450), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged.
   * consumes prov, access; keeps access
   * [`Pointer.Term.memop_leaf_set_skip`](source/SeaM/Pointer/LeafSplit.lean.html#L532), [`Pointer.Term.memop_leaf_copy_skip`](source/SeaM/Pointer/LeafSplit.lean.html#L541), [`Pointer.Term.memop_leaf_havoc_skip`](source/SeaM/Pointer/LeafSplit.lean.html#L550) and 6 more
   * —
 *
   * `wide.memop-skip` (assumes `view-provenance`)
-  * Out of the whole read by decideInPair (several routes)
+  * Out of the whole read by decideInPair (several routes). Rechecked at sea-mlir ad732ed (rowWideMemOp :3081-3171, decideInPair at :3105 with inb = !shadowMemory at :3096): under --seam-wide only: sea-split-wide-access (Passes.cpp:609, after sea-lower-shadow at :530) keeps a byte-wide access of a pair-keyed shadow memory whole, since inWideByteDomain (WidthDomain.h:23-29) does not test the key type, and OpSem.cpp:996 emits a wselect, so a wide read of such a memory may be decided by shadow.key-apart (decideInPair :6446-6450), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged.
   * consumes prov, access; keeps access
   * [`RangeAction.skip_sound`](source/SeaM/MemOps/Wide.lean.html#L255), [`Premises.ASep.of_cellsIn`](source/SeaM/Pointer/Readings.lean.html#L131), [`Premises.ANull.of_cellsIn`](source/SeaM/Pointer/Readings.lean.html#L141) and 4 more
   * —
@@ -647,31 +647,31 @@ carry a gap; the Gaps section lists them.
   * —
 *
   * `wide.mfill-skip`
-  * decided by decideIn / decideInPair (several routes); no replayed program has a fill at sea-mlir v0.6.1
+  * decided by decideIn / decideInPair (several routes); no replayed program has a fill at sea-mlir v0.6.1. Rechecked at sea-mlir ad732ed (rowWideMemOp :3081-3171, decideInPair at :3105 with inb = !shadowMemory at :3096): under --seam-wide only: sea-split-wide-access (Passes.cpp:609, after sea-lower-shadow at :530) keeps a byte-wide access of a pair-keyed shadow memory whole, since inWideByteDomain (WidthDomain.h:23-29) does not test the key type, and OpSem.cpp:996 emits a wselect, so a wide read of such a memory may be decided by shadow.key-apart (decideInPair :6446-6450), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged.
   * keeps access
   * [`Pointer.Term.wselect_mfill_skip`](source/SeaM/Pointer/MemFill.lean.html#L153), [`RangeFill.skip_sound`](source/SeaM/MemOps/Wide.lean.html#L679), [`Pointer.Readings.wselect_mfill_skip_reading`](source/SeaM/Pointer/Readings.lean.html#L1180)
   * —
 *
   * `wide.mfill-skip-disjoint` (assumes `covered-accesses`, `view-provenance`)
-  * decided by decideIn / decideInPair (several routes); no replayed program has a fill at sea-mlir v0.6.1
+  * decided by decideIn / decideInPair (several routes); no replayed program has a fill at sea-mlir v0.6.1. Rechecked at sea-mlir ad732ed (rowWideMemOp :3081-3171, decideInPair at :3105 with inb = !shadowMemory at :3096): under --seam-wide only: sea-split-wide-access (Passes.cpp:609, after sea-lower-shadow at :530) keeps a byte-wide access of a pair-keyed shadow memory whole, since inWideByteDomain (WidthDomain.h:23-29) does not test the key type, and OpSem.cpp:996 emits a wselect, so a wide read of such a memory may be decided by shadow.key-apart (decideInPair :6446-6450), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged.
   * consumes prov, access; keeps access
   * [`Pointer.Term.wselect_mfill_skip_disjoint`](source/SeaM/Pointer/MemFill.lean.html#L163), [`Pointer.Term.wselect_mfill_skip_ASep`](source/SeaM/Pointer/MemFill.lean.html#L178), [`Pointer.Term.wselect_mfill_skip_ANull_range`](source/SeaM/Pointer/MemFill.lean.html#L189) and 6 more
   * —
 *
   * `wide.row-aligned` (assumes `view-provenance`)
-  * the compare i = j is decided by decideEq or left to rowCompare
+  * the compare i = j is decided by decideEq or left to rowCompare. Rechecked at sea-mlir ad732ed (rowWide :3019, rowEqWidth :2963-2978, decideEq at :2970): under --seam-wide only: sea-split-wide-access (Passes.cpp:609, after sea-lower-shadow at :530) keeps a byte-wide access of a pair-keyed shadow memory whole, since inWideByteDomain (WidthDomain.h:23-29) does not test the key type, and OpSem.cpp:996 emits a wselect, so a wide read of such a memory may be decided by shadow.key-apart (decidePairUncached :3959-3962 through decideEq), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged.
   * consumes prov, access; keeps access
   * [`Pointer.Term.wide_row_aligned`](source/SeaM/Pointer/Rules.lean.html#L173), [`Pointer.Term.wide_skip_ASep`](source/SeaM/Pointer/Decide/Overlap.lean.html#L350), [`Pointer.Term.unitOverlap_diff_base`](source/SeaM/Pointer/Decide/Overlap.lean.html#L213) and 3 more
   * —
 *
   * `wide.row-congruent` (assumes `hash-consing`, `normalizer-steps`, `view-provenance`)
-  * the compare i = j is decided by decideEq or left to rowCompare
+  * the compare i = j is decided by decideEq or left to rowCompare. Rechecked at sea-mlir ad732ed (rowWide :3016, rowEqWidth :2963-2978, decideEq at :2970): under --seam-wide only: sea-split-wide-access (Passes.cpp:609, after sea-lower-shadow at :530) keeps a byte-wide access of a pair-keyed shadow memory whole, since inWideByteDomain (WidthDomain.h:23-29) does not test the key type, and OpSem.cpp:996 emits a wselect, so a wide read of such a memory may be decided by shadow.key-apart (decidePairUncached :3959-3962 through decideEq), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged.
   * consumes prov, access; keeps access
   * [`Pointer.Term.wide_row_congruent`](source/SeaM/Pointer/Rules.lean.html#L146), [`Pointer.Term.wide_row_diff_dvd`](source/SeaM/Pointer/Rules.lean.html#L160), [`Pointer.Term.wide_skip_ASep`](source/SeaM/Pointer/Decide/Overlap.lean.html#L350) and 9 more
   * —
 *
   * `wide.skip` (assumes `covered-accesses`, `view-provenance`)
-  * Out by wideRelation or by rowEqWidth decideEq (several routes)
+  * Out by wideRelation or by rowEqWidth decideEq (several routes). Rechecked at sea-mlir ad732ed (rowEqWidth :2963-2978, decideEq at :2970): under --seam-wide only: sea-split-wide-access (Passes.cpp:609, after sea-lower-shadow at :530) keeps a byte-wide access of a pair-keyed shadow memory whole, since inWideByteDomain (WidthDomain.h:23-29) does not test the key type, and OpSem.cpp:996 emits a wselect, so a wide read of such a memory may be decided by shadow.key-apart (decidePairUncached :3959-3962 through decideEq), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged.
   * consumes prov, access; keeps access
   * [`Derivation.annotatedSkip`](source/SeaM/Core/AnnotatedRules.lean.html#L46), [`Pointer.Term.wide_skip_objects`](source/SeaM/Pointer/Rules.lean.html#L106), [`Pointer.Term.wide_skip_sep`](source/SeaM/Pointer/PremiseRules.lean.html#L43) and 23 more
   * —
