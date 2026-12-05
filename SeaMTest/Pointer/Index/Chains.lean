@@ -2,6 +2,7 @@
 -- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 
 import SeaM.Pointer.Index.Chains
+import SeaM.Pointer.Index.Normalization
 
 namespace SeaM.Pointer.IndexChainExamples
 
@@ -32,5 +33,24 @@ theorem folded_promise_invalid (ρ : Environment 8) :
   intro h
   have ht := h.total
   simp [indexFits, Indices.integerSum] at ht
+
+/-- An environment with every pointer at address 0. -/
+def env0 : Environment 8
+  | .bool, _ => false
+  | .bv _, _ => 0
+  | .ptr, _ => fromRaw 0
+  | .memory, _ => fun _ => 0
+
+/-- `ptrindex.cancel-neg` needs one stride for `x` and `0 - x`
+(`IndexNormalization.index_cancel_neg`): with `x = 1`, the pairs `(x, 1)` and
+`(0 - x, 2)` add `1 - 2 = 255` at n = 8, so dropping them moves the address. -/
+theorem cancelNeg_stride_needed :
+    ¬ Term.ObsEquiv (fun _ => True)
+      (.index root (.cons (.bv 1) 1 (.cons (.sub (.bv 0) (.bv 1)) 2 .nil)) 0 0 .plain)
+      (.index root .nil 0 0 .plain) := by
+  intro h
+  have := h env0 trivial
+  revert this
+  decide
 
 end SeaM.Pointer.IndexChainExamples

@@ -648,6 +648,50 @@ theorem merge_reading (b : Term n .ptr) (xs ys : Indices n) (c1 k1 c2 k2 c k : I
     simp only [accesses, accessesIdx_append] at hx ⊢
     exact or_assoc.mpr hx
 
+/-- `ptrindex.cancel-neg`: dropping the pairs `(x, s)` and `(0 - x, s)`
+(`IndexNormalization.index_cancel_neg`) keeps the provenance (`node_prov`) and
+removes accesses only. The integer offset changes by `x * s - x * s` read as
+integers, a multiple of `2^n` (the C++ fires on unflagged nodes only, which no
+integer consumer reads). -/
+theorem cancelNeg_reading (b : Term n .ptr) (pre mid post : Indices n) (x : Term n (.bv n))
+    (s c k : Int) (f g : IndexFlag) {P : Environment n → Prop} :
+    ProvReading B P
+        (.index b (IndexNormalization.Indices.append pre
+          (.cons x s (IndexNormalization.Indices.append mid (.cons (.sub (.bv 0) x) s post)))) c k f)
+        (.index b (IndexNormalization.Indices.append pre
+          (IndexNormalization.Indices.append mid post)) c k g) ∧
+      ReadingPreserving B P
+        (.index b (IndexNormalization.Indices.append pre
+          (.cons x s (IndexNormalization.Indices.append mid (.cons (.sub (.bv 0) x) s post)))) c k f)
+        (.index b (IndexNormalization.Indices.append pre
+          (IndexNormalization.Indices.append mid post)) c k g) := by
+  refine ⟨node_prov b _ _ c c k k f g fun ρ _ => ?_, ?_⟩
+  · have := IndexNormalization.index_cancel_neg b pre mid post x s c k f g ρ trivial
+    simpa [observe] using this.symm
+  · refine ReadingPreserving.of_subset fun ρ _ a ha => ?_
+    simp only [accesses, accessesIdx_append, accessesIdx] at ha ⊢
+    rcases ha with h | h | h | h <;> simp [h]
+
+/-- `ptrindex.cancel-neg` with `(0 - x, s)` before `(x, s)`, as `cancelNeg_reading`. -/
+theorem cancelNeg_rev_reading (b : Term n .ptr) (pre mid post : Indices n) (x : Term n (.bv n))
+    (s c k : Int) (f g : IndexFlag) {P : Environment n → Prop} :
+    ProvReading B P
+        (.index b (IndexNormalization.Indices.append pre
+          (.cons (.sub (.bv 0) x) s (IndexNormalization.Indices.append mid (.cons x s post)))) c k f)
+        (.index b (IndexNormalization.Indices.append pre
+          (IndexNormalization.Indices.append mid post)) c k g) ∧
+      ReadingPreserving B P
+        (.index b (IndexNormalization.Indices.append pre
+          (.cons (.sub (.bv 0) x) s (IndexNormalization.Indices.append mid (.cons x s post)))) c k f)
+        (.index b (IndexNormalization.Indices.append pre
+          (IndexNormalization.Indices.append mid post)) c k g) := by
+  refine ⟨node_prov b _ _ c c k k f g fun ρ _ => ?_, ?_⟩
+  · have := IndexNormalization.index_cancel_neg_rev b pre mid post x s c k f g ρ trivial
+    simpa [observe] using this.symm
+  · refine ReadingPreserving.of_subset fun ρ _ a ha => ?_
+    simp only [accesses, accessesIdx_append, accessesIdx] at ha ⊢
+    rcases ha with h | h | h | h <;> simp [h]
+
 /-- `ptrindex.absorb-k` (C++ fires it on a promised inner node): provenance
 and accesses kept; the integer offset only when `signed((c + K₀) mod 2^n) = c + K₀` (`absorbK_int_iff`,
 `absorbK_not_intReading`). -/
