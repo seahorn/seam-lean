@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- The model is pinned to sea-mlir v0.8.0 (067e18ac). The committed
+- The model is pinned to sea-mlir v0.8.0 (282d7a07). The committed
   conformance evidence (pointer suite, solver lanes, Replay A) is recorded
   again at this pin. The firing, label, premise and control counts are
   the same as at v0.7.1. One firing no longer lists `bv.ac.mul` among its

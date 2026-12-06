@@ -12,7 +12,7 @@ open Verso.Genre Manual
 The soundness claim is the commuting diagram of the Soundness chapter: rewrite
 a term, lower both sides, and the compiled terms mean the same under
 `Target.eval` whenever the rule premises hold. A reader who wants to trust that
-claim, and its use by the C++ implementation at sea-mlir 067e18a, need not read
+claim, and its use by the C++ implementation at sea-mlir 282d7a0, need not read
 every proof or rule. This ledger says, for each part of the claim, why it
 should be believed and which mechanism stands behind it.
 
@@ -61,7 +61,7 @@ classifies and lists rewrite labels that no entry maps.
 *
   * parity-equal
   * 137 labels
-  * a guard-parity review judged the Lean hypotheses equal to the C++ firing condition at the sea-mlir revision in the row's `judged_at` (3 at the pin 067e18a); `just coverage --rev <pin>` lists the rows whose cited C++ changed since; nothing re-checks the judgment
+  * a guard-parity review judged the Lean hypotheses equal to the C++ firing condition at the sea-mlir revision in the row's `judged_at` (0 at the pin 282d7a0); `just coverage --rev <pin>` lists the rows whose cited C++ changed since; nothing re-checks the judgment
   * a misread firing condition, or a C++ change after the row's `judged_at`
 *
   * awaiting replay
@@ -245,7 +245,7 @@ them.
 
 A label whose parity mark in `theorem-map.json` is `equal` was judged
 parity-equal by a guard-parity review at the sea-mlir revision its `judged_at`
-names (3 of them at the pin 067e18a): a reviewer read the C++ firing
+names (0 of them at the pin 282d7a0): a reviewer read the C++ firing
 condition and found it equal to the hypotheses of the Lean theorems. `just
 coverage --rev <pin>` lists the rows judged at another revision whose cited C++
 changed since, to recheck. A row decided through labelled reasons (a hit or skip
