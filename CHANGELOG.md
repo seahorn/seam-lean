@@ -3,8 +3,11 @@
 ## Unreleased
 
 - The model is pinned to sea-mlir v0.8.0 (067e18ac). The committed
-  conformance evidence was recorded at v0.7.1 (ed05bc4) and does not stand
-  for this pin.
+  conformance evidence (pointer suite, solver lanes, Replay A) is recorded
+  again at this pin. The firing, label, premise and control counts are
+  the same as at v0.7.1. One firing no longer lists `bv.ac.mul` among its
+  rules, so that label's count drops from 96 to 92 in the default lanes
+  and from 64 to 61 in the stride lanes; the firing's terms are unchanged.
 - `add.cancel-neg` (a summand and its negation `0 - x` drop from a flat
   sum; `Target.addList_cancel_neg`) and `ptrindex.cancel-neg` (an index
   pair of the same stride whose scales are `x` and `0 - x` drops;

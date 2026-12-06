@@ -1,12 +1,12 @@
 {
-  "sea_mlir_commit": "ed05bc4c82260b5095d5e9693294f3a5d14e60d3",
+  "sea_mlir_commit": "067e18ac06f8156a6b4833b2cd3edc6e71ec85ce",
   "sea_expr_eval_source_sha256": "2bcacfc310907c7562ade2c1075dc076fa888f3ebc737a45e21a08da58e4c3d4",
   "local_binary_sha256": {
-    "sea-expr-eval": "51b4bb4a9eba7ba1f0adf32888e5431944aa54acb50da16bfee986328d1412e4",
+    "sea-expr-eval": "410cfd561a28670d57ae4f6581142df1c3cd98d8220027d62c8542295b6261b3",
     "z3": "6004b7ea5683088d1ec2098823e68de8341b8f15b802674c8168f923f1756930"
   },
   "tool_version": [
-    "sea-expr-eval (sea-mlir 0.7.1 (v0.7.1))",
+    "sea-expr-eval (sea-mlir 0.7.1 (v0.7.1-116-g067e18ac06f8))",
     "LLVM/MLIR 24.0.0git at 302c842d6601",
     "build: Release, assertions on"
   ],
@@ -26,7 +26,7 @@
   "z3_binary": "sea-mlir-solvers/bin/z3",
   "solver_version": "Z3 version 5.3.3 - 64 bit - build hashcode 430d19e697e2ec9bad79ff210d41b4a7a5fcfa3e",
   "compiler": "Ubuntu clang version 23.0.0 (++20260517031631+2f79d41e3e2e-1~exp1~20260517151758.3141)",
-  "lean_sources_sha256": "17b16b84ba3cb88e85ce5c00a8f455d05d1969631bc94b4b5be5b667fcf5c9db",
+  "lean_sources_sha256": "056fd1d7ad342631d809c150c0118a781974d023a7328e5efbbabb4f3c1c7c37",
   "seam_lean_version": "0.7.1",
   "lean_input_status": "",
   "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
@@ -37,8 +37,8 @@
     "conformance/lean_identity.py": "13ebe465e800491594f17b0492e8174f48d7718a70362f227a040c7d63ee2750"
   },
   "wall_seconds": {
-    "lean": 36.24,
-    "sea-expr-eval": 0.44,
-    "z3": 0.59
+    "lean": 41.53,
+    "sea-expr-eval": 0.54,
+    "z3": 0.92
   }
 }

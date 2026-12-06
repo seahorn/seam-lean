@@ -1,9 +1,9 @@
 {
-  "exporter_commit": "ed05bc4c82260b5095d5e9693294f3a5d14e60d3",
-  "lean_sources_sha256": "17b16b84ba3cb88e85ce5c00a8f455d05d1969631bc94b4b5be5b667fcf5c9db",
+  "exporter_commit": "067e18ac06f8156a6b4833b2cd3edc6e71ec85ce",
+  "lean_sources_sha256": "056fd1d7ad342631d809c150c0118a781974d023a7328e5efbbabb4f3c1c7c37",
   "seam_lean_version": "0.7.1",
   "run_context": {
-    "lean_sources_sha256": "17b16b84ba3cb88e85ce5c00a8f455d05d1969631bc94b4b5be5b667fcf5c9db",
+    "lean_sources_sha256": "056fd1d7ad342631d809c150c0118a781974d023a7328e5efbbabb4f3c1c7c37",
     "seam_lean_version": "0.7.1",
     "lean_input_status": "",
     "build_action": "ninja",
@@ -61,6 +61,7 @@
     "validation/import_companion.py": "7fa4eeaac4969b497034002158640a9823e828875a987b7a28361c5c906647c7",
     "validation/import_erased.py": "c6ce09b23d9f55010cd8eb4412194a30e1ac94b6ff762854762737b0c124bd48",
     "validation/import_export.py": "9e20127f91ec61c15adb4c5d7cd4708dcff8ec6f5193461dda33282b647eb259",
+    "validation/test_exclusion_classes.py": "8f1e8034713ef35c15a34f0dd1c6f99eb5d6b53421ac57c9cf1d0e1391c9fa32",
     "validation/test_import_companion_ops.py": "53bd5f13b6ef4612a66afc513b2c2c38914839195f6ad513301321782471dd7f",
     "validation/test_import_erased_bool.py": "04f3f364e57e7826282d4783f6a9a41ac8046d90a58a4b72ddb798027451363f",
     "validation/test_import_mfill.py": "25e51c8f26449b33614760c40c1c524367e07724b210fa2c7f8c7b7187625492",
@@ -72,10 +73,10 @@
     "validation/test_site_gap.py": "5692d1f6bc3c4c0d189f7c244d8152f48dd9fd36732e9c25c37469bef7753b5f",
     "validation/test_view_provenance.py": "c35f37bd9bf958a06f3851b90b9643a76ca6df571a28f400239533c4d62c0db3"
   },
-  "exporter_source_sha256": "aafdc463ed22a4766ff0c4908d7eb62e03458bbd570a905f294d959e773a89fa",
+  "exporter_source_sha256": "e63dbfaa703a62ba143d2775efea7de48e423b1e6e3202b676e9fde8ab70f88d",
   "local_binary_sha256": {
-    "sea-run": "858830f4bce49da25ae02f37c8c9170262f6776da8674542b6c70a1b2bd8dac5",
-    "sea-seam-export": "fb6a05388893f396e36ac7cff19bf7e0793f2314fefd8df1dda6325c1a4368ca"
+    "sea-run": "b115587fff4d1c869b8addcb9692ffd8f4ef7ce0cfd4cf57824f651dd884f047",
+    "sea-seam-export": "ad2b247d92f4cf62f463b1502aebb14a1e3c0d807b5712f6abaacbcadf305f4c"
   },
   "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
   "compiler": "Ubuntu clang version 23.0.0 (++20260517031631+2f79d41e3e2e-1~exp1~20260517151758.3141)",
