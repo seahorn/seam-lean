@@ -112,7 +112,7 @@ The manual build needs a Verso checkout next to this one; see
 ## Status
 
 A research prototype; names and statements may change between 0.x
-releases. seam-lean 0.8.0 follows sea-mlir v0.8.0.
+releases. seam-lean 0.9.0 follows sea-mlir v0.9.0.
 `conformance/pin.json` records the exact commit; on main it is sea-mlir
 v0.9.0 (23fcb30b).
 

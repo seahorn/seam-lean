@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.0
+
+- The model is pinned to sea-mlir v0.9.0 (23fcb30b), which moves LLVM to
+  3ef8b8cd3ba3 and z3 to 5.5.0 and changes no rule code. The committed
+  evidence (pointer suite, solver lanes, Replay A) is recorded again at
+  this pin, with the same counts as at 0.8.0. The theorem-map counts are
+  unchanged: 216 labels (137 parity-equal, 51 awaiting replay, 28 with a
+  gap), 57 excluded and 15 known gaps.
+
 ## 0.8.0
 
 - The model is pinned to sea-mlir v0.8.0 (282d7a07). The committed

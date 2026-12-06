@@ -11,7 +11,7 @@ from pathlib import Path
 from lean_identity import lean_identity, lean_inputs, lean_sources_sha256, seam_lean_version
 
 
-FIXTURE_VERSION = '0.8.0'
+FIXTURE_VERSION = '0.9.0'
 
 
 class LeanIdentityTest(unittest.TestCase):
