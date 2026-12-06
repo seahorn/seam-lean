@@ -34,6 +34,8 @@
   C++ firing condition, 51 awaiting replay of the real rule, 28 with a
   known gap; 57 labels are excluded (they rewrite nothing) and 15 are
   known gaps with no Lean model.
+- `just` recipes that take arguments pass each one through quoted, so an
+  argument with spaces or parentheses (a Replay A `--note`, say) survives.
 
 ## 0.7.1
 

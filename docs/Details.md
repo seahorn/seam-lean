@@ -218,7 +218,7 @@ The C++ sources that changed between pins:
   change what they compute. The assumption `view-provenance`, stated at
   82b3982, is not re-lined: the new shadow code reads pair keys
   arithmetically, not through views.
-- From ad732ed to 067e18ac (v0.8.0; the SeaM term `mgen` for a
+- From ad732ed to 067e18ac (the v0.8.0 code; the SeaM term `mgen` for a
   `sea.box.set`, sea-mlir #225; the pointer companion through box.set (#225)
   and mem.fill (#226); interpreter refusals, the mem.fill expansion bound and
   no wide terms on key-indexed memories, #227-#231) the C++ sources that
@@ -274,9 +274,9 @@ The C++ sources that changed between pins:
   changes no query.
 
 A citation of a C++ file that this list does not name as changed since
-the pin the citation names holds at 067e18ac with the same lines. A
-theorem-map row cites the C++ at its `judged_at`; `just coverage --rev
-067e18ac` lists the rows whose cited files changed since.
+the pin the citation names holds at 067e18ac, and so at 282d7a07, with
+the same lines. A theorem-map row cites the C++ at its `judged_at`;
+`just coverage --rev 282d7a07` lists the rows whose cited files changed since.
 
 The "Guard review at sea-mlir 0997b89" parity records, the "Review at
 sea-mlir 56a6d75" and "Review at sea-mlir a8ea692" parity records, the
