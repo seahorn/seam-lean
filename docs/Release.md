@@ -7,9 +7,10 @@ below on the exact commit that is tagged. The release notes are in
 
 ## Versions
 
-seam-lean 0.7.1, the first public release, takes its version from the
-sea-mlir release it is pinned to (v0.7.1). The version is in
-`lakefile.toml`; the sea-mlir commit is in `conformance/pin.json`
+Each seam-lean release takes the version of the sea-mlir release it is
+pinned to; 0.7.1, pinned to sea-mlir v0.7.1, was the first public one.
+The version is in `lakefile.toml`; the sea-mlir commit is in
+`conformance/pin.json`
 (`exporter_commit`), the one machine-readable record of the pin.
 On main it records sea-mlir v0.8.0 (282d7a07).
 

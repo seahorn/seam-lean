@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0
 
 - The model is pinned to sea-mlir v0.8.0 (282d7a07). The committed
   conformance evidence (pointer suite, solver lanes, Replay A) is recorded

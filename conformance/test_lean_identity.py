@@ -11,6 +11,9 @@ from pathlib import Path
 from lean_identity import lean_identity, lean_inputs, lean_sources_sha256, seam_lean_version
 
 
+FIXTURE_VERSION = '0.8.0'
+
+
 class LeanIdentityTest(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory()
@@ -22,7 +25,7 @@ class LeanIdentityTest(unittest.TestCase):
             'SeaMTest/T.lean': 'example : 1 = 1 := rfl\n',
             'SeaM.lean': 'import SeaM.Core.Syntax\n',
             'Audit.lean': '#print axioms x\n',
-            'lakefile.toml': 'name = "seam"\nversion = "0.7.1"\n\n[[lean_lib]]\nversion = "9"\n',
+            'lakefile.toml': f'name = "seam"\nversion = "{FIXTURE_VERSION}"\n\n[[lean_lib]]\nversion = "9"\n',
             'lean-toolchain': 'leanprover/lean4:v4.35.0\n',
             'lake-manifest.json': '{}\n',
             'README.md': 'not an input\n',
@@ -46,7 +49,7 @@ class LeanIdentityTest(unittest.TestCase):
         copy = self.top / 'elsewhere' / 'b'
         shutil.copytree(self.root, copy)
         self.assertEqual(lean_identity(copy), lean_identity(self.root))
-        self.assertEqual(lean_identity(self.root)['seam_lean_version'], '0.7.1')
+        self.assertEqual(lean_identity(self.root)['seam_lean_version'], FIXTURE_VERSION)
 
     def test_changes_with_content_and_names(self):
         before = lean_sources_sha256(self.root)
