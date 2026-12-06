@@ -1,33 +1,33 @@
 {
-  "sea_mlir_commit": "282d7a07067a72a13aef20c5190d62072644577f",
+  "sea_mlir_commit": "23fcb30b444a2a8571ec58b8de7904ca25029899",
   "sea_expr_eval_source_sha256": "2bcacfc310907c7562ade2c1075dc076fa888f3ebc737a45e21a08da58e4c3d4",
   "local_binary_sha256": {
-    "sea-expr-eval": "1733c3dfe16f35f2348c1057e396ffe694f3b14e0b180fc915593021a4a60fa3",
-    "z3": "6004b7ea5683088d1ec2098823e68de8341b8f15b802674c8168f923f1756930"
+    "sea-expr-eval": "1fc7f32ae6d325979e7113dbebfcc585caac6c07b13981b94e356dcbe405946a",
+    "z3": "384de557720ff31bdf7cfecbd90e703bb9ca42fc75c4d9d6097261b92a114d85"
   },
   "tool_version": [
-    "sea-expr-eval (sea-mlir 0.8.0 (v0.8.0))",
-    "LLVM/MLIR 24.0.0git at 302c842d6601",
+    "sea-expr-eval (sea-mlir 0.9.0 (v0.9.0))",
+    "LLVM/MLIR 24.0.0git at 3ef8b8cd3ba3",
     "build: Release, assertions on"
   ],
   "build_directory": "sea-mlir/build-release",
   "configure_cache": [
     "CMAKE_BUILD_TYPE=Release",
     "CMAKE_CXX_COMPILER=external/clang++-23",
-    "SEA_Z3=sea-mlir-solvers/bin/z3",
-    "Z3_ROOT=sea-mlir-solvers"
+    "SEA_Z3=sea-mlir-solvers-v0.9/bin/z3",
+    "Z3_ROOT=sea-mlir-solvers-v0.9"
   ],
   "solver": "z3",
   "solver_library": {
-    "soname": "libz3.so.5.3",
-    "path": "sea-mlir-solvers/lib/libz3.so.5.3.3.0",
-    "sha256": "7896a8a62115ced2ed84bfb51d48453ca0212e82ddc826410a1923359ade3114"
+    "soname": "libz3.so.5.5",
+    "path": "sea-mlir-solvers-v0.9/lib/libz3.so.5.5.0.0",
+    "sha256": "8b56c1ff5c142f754654dda3b548910ee1f448e04f9ea7b79a8e768faae1ad89"
   },
-  "z3_binary": "sea-mlir-solvers/bin/z3",
-  "solver_version": "Z3 version 5.3.3 - 64 bit - build hashcode 430d19e697e2ec9bad79ff210d41b4a7a5fcfa3e",
+  "z3_binary": "sea-mlir-solvers-v0.9/bin/z3",
+  "solver_version": "Z3 version 5.5.0 - 64 bit - build hashcode a73b5d76aeb833b3e5a7cc4be0d5d4a300994b6c",
   "compiler": "Ubuntu clang version 23.0.0 (++20260517031631+2f79d41e3e2e-1~exp1~20260517151758.3141)",
-  "lean_sources_sha256": "26dd4d8273d2a6295082dc52e74a73a906a569bba38416e86fdcdcd5217ae17c",
-  "seam_lean_version": "0.8.0",
+  "lean_sources_sha256": "9fb94b64064c8ed7b139e5d5fc20d829d69151eb38e914223fa1875e58556995",
+  "seam_lean_version": "0.9.0",
   "lean_input_status": "",
   "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
   "source_sha256": {
@@ -37,8 +37,8 @@
     "conformance/lean_identity.py": "13ebe465e800491594f17b0492e8174f48d7718a70362f227a040c7d63ee2750"
   },
   "wall_seconds": {
-    "lean": 39.62,
+    "lean": 40.4,
     "sea-expr-eval": 0.54,
-    "z3": 0.62
+    "z3": 0.61
   }
 }

@@ -133,7 +133,7 @@ at 32 or 64 bits is outside the claim.
 all proved; 18 program-lane pairs were refused (the lanes' contract, as
 below). 88 proved firings rest on a premise (59 A-SEP, 27 LAYOUT, 2 ALIGN);
 each premise is satisfiable. All 309 negative controls were refuted.
-Median 0.18 s per proof, maximum 6.4 s; 18 minutes in all
+Median 0.19 s per proof, maximum 6.6 s; 19 minutes in all
 (`evidence/replay-a.json`; a second run of the same lanes,
 `evidence/replay-a-native-ops.json`, gave the same counts). The three
 stride lanes gave 1475 firings with 115 labels, all proved, and 218

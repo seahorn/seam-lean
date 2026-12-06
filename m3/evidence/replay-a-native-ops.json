@@ -557,7 +557,7 @@
  ],
  "meta": {
   "address_bits": 8,
-  "exporter_sha256": "aef3ebd3c34ab68d457f58b7fc79548777c612adf832262d5a988d5f1eba290b",
+  "exporter_sha256": "f0cc00fe05366598810944883f1ab4f913ae301b8bf8d2b4c1d788ab2de12706",
   "lanes": [
    "seam-wide-inb0",
    "seam-inb0",
@@ -565,8 +565,8 @@
    "seam"
   ],
   "lean": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
-  "lean_sources_sha256": "26dd4d8273d2a6295082dc52e74a73a906a569bba38416e86fdcdcd5217ae17c",
-  "note": "sea-mlir v0.8.0 (282d7a07), Release, clang-23; the default lanes with the native export nodes",
+  "lean_sources_sha256": "9fb94b64064c8ed7b139e5d5fc20d829d69151eb38e914223fa1875e58556995",
+  "note": "sea-mlir v0.9.0 (23fcb30b), Release, clang-23; the default lanes with the native export nodes",
   "prelude_sha256": "8d563f31f254a6397a14be4b52ad7e6a799fad16cddc03feff477dad31b43f47",
   "programs": {
    "bool-ops": "a704d62a8433b6ffa8ec04486603dd9eabf0e1ecc273404c3418f0123dec6824",
@@ -604,10 +604,10 @@
    "symbolic-offset": "fdbe59bcfb149d5db7adfe1dcfe8562486e694cd9ccd23335ebb5c82bd37bb91",
    "wide-wrap": "58b27de4c6169334c02b99a643b15060f0d558bd72f3ea6d51c239ba3fa18f81"
   },
-  "sea_mlir": "282d7a07067a72a13aef20c5190d62072644577f",
+  "sea_mlir": "23fcb30b444a2a8571ec58b8de7904ca25029899",
   "sea_mlir_branch": "HEAD",
-  "seam_lean_version": "0.8.0",
-  "wall_seconds": 1100.6
+  "seam_lean_version": "0.9.0",
+  "wall_seconds": 1138.4
  },
  "not_proved": [],
  "premise_firings": {
@@ -617,9 +617,9 @@
   "none:proved": 2251
  },
  "proved_ms": {
-  "max": 6418,
-  "median": 185,
-  "total": 658899
+  "max": 6469,
+  "median": 191,
+  "total": 689402
  },
  "status": {
   "proved": 2339
