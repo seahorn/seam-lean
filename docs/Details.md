@@ -45,7 +45,7 @@ The C++ correspondence is pinned to one sea-mlir commit, recorded in
 That file is the one machine-readable record of the pin:
 `conformance/check.py` refuses a sea-mlir checkout at any other commit,
 and the committed conformance evidence names the commit it was recorded
-at in its manifests (067e18ac, the current pin; see
+at in its manifests (282d7a07, the current pin; see
 [conformance/README.md](../conformance/README.md)). Pass the pin to
 `just coverage --rev` to check the theorem map against it.
 

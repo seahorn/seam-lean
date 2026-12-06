@@ -127,13 +127,13 @@ The replay also trusts:
 Each theorem is an instance at 8-bit addresses. A rewrite that is wrong only
 at 32 or 64 bits is outside the claim.
 
-## Results at sea-mlir v0.8.0 (067e18ac)
+## Results at sea-mlir v0.8.0 (282d7a07)
 
 34 programs in the four default lanes gave 2339 firings with 113 labels,
 all proved; 18 program-lane pairs were refused (the lanes' contract, as
 below). 88 proved firings rest on a premise (59 A-SEP, 27 LAYOUT, 2 ALIGN);
 each premise is satisfiable. All 309 negative controls were refuted.
-Median 0.19 s per proof, maximum 6.7 s; 19 minutes in all
+Median 0.18 s per proof, maximum 6.4 s; 18 minutes in all
 (`evidence/replay-a.json`; a second run of the same lanes,
 `evidence/replay-a-native-ops.json`, gave the same counts). The three
 stride lanes gave 1475 firings with 115 labels, all proved, and 218
@@ -234,7 +234,7 @@ only, `stride-wrap-pos` in `seam-wide-stride` only).
 ## Evidence
 
 `evidence/replay-a.json` is the summary of one run of the default lanes at
-sea-mlir v0.8.0 (067e18ac), `evidence/replay-a-stride-lanes.json` of the
+sea-mlir v0.8.0 (282d7a07), `evidence/replay-a-stride-lanes.json` of the
 three stride lanes and `evidence/replay-a-native-ops.json` of a second
 run of the default lanes, both at v0.8.0. The bd59228 and v0.6.1 figures
 above are records of earlier runs; their summaries are not kept. Each

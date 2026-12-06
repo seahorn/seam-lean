@@ -34,7 +34,7 @@ cmake -S ../sea-mlir-conf -B ../sea-mlir-conf/build-release -GNinja -DCMAKE_BUIL
 ```
 
 The committed pointer-suite and solver-lane evidence was recorded at
-sea-mlir v0.8.0 (067e18ac, the pin in `pin.json`; its manifests name that
+sea-mlir v0.8.0 (282d7a07, the pin in `pin.json`; its manifests name that
 commit). Between v0.7.1 (ed05bc4) and v0.8.0 `include/sea/Expr` (which
 sea-expr-eval compiles), the interpreter, `lib/VC` and sea-run changed, and
 `check.py` refuses a checkout at another commit than the pin, so the
