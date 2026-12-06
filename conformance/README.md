@@ -34,11 +34,13 @@ cmake -S ../sea-mlir-conf -B ../sea-mlir-conf/build-release -GNinja -DCMAKE_BUIL
 ```
 
 The committed pointer-suite and solver-lane evidence was recorded at
-sea-mlir v0.8.0 (282d7a07, the pin in `pin.json`; its manifests name that
-commit). Between v0.7.1 (ed05bc4) and v0.8.0 `include/sea/Expr` (which
-sea-expr-eval compiles), the interpreter, `lib/VC` and sea-run changed, and
-`check.py` refuses a checkout at another commit than the pin, so the
-evidence is recorded again at each pin. The counts did not change.
+sea-mlir v0.9.0 (23fcb30b, the pin in `pin.json`; its manifests name that
+commit), built with LLVM 3ef8b8cd3ba3 and z3 5.5.0. Between v0.7.1 (ed05bc4)
+and v0.8.0 `include/sea/Expr` (which sea-expr-eval compiles), the
+interpreter, `lib/VC` and sea-run changed; v0.9.0 changes the toolchain
+(LLVM, z3) and no code of sea-mlir since v0.8.0. `check.py` refuses a
+checkout at another commit than the pin, so the evidence is recorded again
+at each pin. The counts did not change.
 
 Other hosts may use other compilers and dependency paths.
 The evidence manifest records the compiler, the LLVM revision and
