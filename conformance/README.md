@@ -33,14 +33,12 @@ cmake -S ../sea-mlir-conf -B ../sea-mlir-conf/build-release -GNinja -DCMAKE_BUIL
   -DSEA_ENABLE_YICES=OFF
 ```
 
-<!-- TODO(v0.8.0-tag): rerun the pointer suite and the solver lane at the
-v0.8.0 tag and record the evidence there. -->
 The committed pointer-suite and solver-lane evidence was recorded at
 sea-mlir ed05bc4 (v0.7.1; its manifests name that commit). It does not
-stand for the provisional pin ad732ed in `pin.json`: between the two
+stand for the pin v0.8.0 (067e18ac) in `pin.json`: between the two
 `include/sea/Expr` (which sea-expr-eval compiles), the interpreter,
 `lib/VC` and sea-run changed, and `check.py` refuses a checkout at another
-commit than the pin. The evidence is recorded again at the v0.8.0 tag.
+commit than the pin. The evidence is recorded again at v0.8.0.
 
 Other hosts may use other compilers and dependency paths.
 The evidence manifest records the compiler, the LLVM revision and

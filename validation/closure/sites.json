@@ -185,7 +185,7 @@
     },
     "lib/VC/OpSem.cpp::SeaOpSem::exec": {
       "anchor": "LogicalResult SeaOpSem::exec(Block &b, OpSemContext &ctx) {",
-      "decides": "the VC meaning of every sea op (loads/stores to select/store or wselect/wstore, icmp, i1 as bv1 via toBool/fromBool, segments to the layout facts, intrinsics, pointer ops); every input symbol (sea.nondet, sea.mem.nondet, the fresh array of sea.memhavoc) is named by its site and context (nondetName, nd.<site>[.<ctx>...]), distinct for distinct (site, context) pairs (sea-mlir 82b3982); since sea-mlir ad732ed sea.shadow.key is concat(ADDR(base), offset) (the base observed, no escape) and sea.box.set reaches the VC only under --mem=lambda (execBoxSet: a lambda over the body; else the error vc.box-set)"
+      "decides": "the VC meaning of every sea op (loads/stores to select/store or wselect/wstore, icmp, i1 as bv1 via toBool/fromBool, segments to the layout facts, intrinsics, pointer ops); every input symbol (sea.nondet, sea.mem.nondet, the fresh array of sea.memhavoc) is named by its site and context (nondetName, nd.<site>[.<ctx>...]), distinct for distinct (site, context) pairs (sea-mlir 82b3982); since sea-mlir ad732ed sea.shadow.key is concat(ADDR(base), offset) (the base observed, no escape) and sea.box.set reaches the VC only under --mem=lambda (execBoxSet: a lambda over the body; else the error vc.box-set); since sea-mlir 067e18ac also under --seam, as one mgen term (execGenTerm: a data memory's run is an A-INB range of n units, a shadow memory's no access; a data memory mgen does not take is the error vc.box-set), whose rules (row.mgen*, mem.gen-const) are known gaps"
     },
     "lib/VC/OpSem.cpp::SeaOpSem::execRangeOp": {
       "anchor": "LogicalResult SeaOpSem::execRangeOp(Operation &op, OpSemContext &ctx) {",
@@ -308,7 +308,7 @@
     },
     "include/sea/Transforms/WidthDomain.h::inWideByteDomain": {
       "anchor": "inline bool inWideByteDomain(MemType memTy, unsigned bits) {",
-      "decides": "a wide byte-memory access stays one width term iff 0 < bytes <= 2^n (shared by sea-split-wide-access{keep-byte-wide} and the VC entry)",
+      "decides": "a wide byte-memory access stays one width term iff 0 < bytes <= 2^n (shared by sea-split-wide-access{keep-byte-wide} and the VC entry); since sea-mlir 067e18ac never on a memory with a `!sea.key` index (WidthDomain.h:31), whose access is split",
       "theorems": ["SeaM.Expr.eval_byteInFixed", "SeaM.read_write_hit"],
       "obligation": "The Lean width domain admits bytes <= 2^n including the full circle (byteInFixed)."
     },
@@ -429,7 +429,7 @@
     },
     "lib/Transforms/ExpandMemFill.cpp::ExpandMemFillPass": {
       "anchor": "class ExpandMemFillPass",
-      "decides": "sea.mem.fill to one store per cell, in order, at addr + k * c (k = 0 .. N-1, the first at addr itself), after sea-widen-memory (the memory's cell type); with keep-bytes (sea-vc --seam) the fills of byte memories stay (the mfill term), the others (word layouts, keyed) are expanded; counters vc.expand-mem-fill",
+      "decides": "sea.mem.fill to one store per cell, in order, at addr + k * c (k = 0 .. N-1, the first at addr itself), after sea-widen-memory (the memory's cell type); with keep-bytes (sea-vc --seam) the fills of byte memories stay (the mfill term), the others (word layouts, keyed) are expanded; counters vc.expand-mem-fill; since sea-mlir 067e18ac an expansion of more than 2^16 cells is refused (error vc.mem-fill-large, the run stops) and one of more than 1024 cells warns (vc.mem-fill-expanded-large), a kept fill has no bound",
       "theorems": ["SeaM.rangeFill_eq_fillStores", "SeaM.fillStores_eq_rangeFill"],
       "obligation": "Byte memories: the in-order byte stores from addr are fillStores m d 0 data (byte i at d + i) and equal rangeFill (rangeFill_eq_fillStores, data.length <= 2^n; the op verifier gives N * c < 2^w). Not modelled: word layouts (the data packed into k-byte words by sea-widen-memory, one k-byte store per word), keyed memories and memories whose cells are not i8 (expanded-other); under --seam (keep-bytes) the pass expands only these."
     },
@@ -576,7 +576,7 @@
       "anchor": "kRetryExactCompanion",
       "decides": "--ptr-companion=assume: a sat answer under A-PTRINT reruns with exact companions",
       "theorems": ["SeaM.Pointer.CompanionExpr.modes_agree_iff_guard"],
-      "obligation": "The rerun is what makes sat exact; unsat under assume mode rests on A-PTRINT."
+      "obligation": "The rerun is what makes sat exact; unsat under assume mode rests on A-PTRINT. Rechecked at sea-mlir 067e18ac: the companion steps through a sea.box.set and a sea.mem.fill as through a memset and keeps the cells (companionOf, OpSem.cpp:1821-1878; both write integers only, so a cell they overwrote fails the guard); modes_agree_iff_guard holds for every keyed memory, so the rerun argument is unchanged."
     },
     "tools/sea-vc/sea-vc.cpp::main[out-of-object-fallback]": {
       "anchor": "kRetryWithoutPremises",
@@ -614,7 +614,7 @@
     },
     "lib/Transforms/ExpandBoxSet.cpp::ExpandBoxSetPass": {
       "anchor": "class ExpandBoxSetPass",
-      "decides": "sea-expand-box-set (in the VC lowering after sccp; docs/design/BoxSet.md): a sea.box.set of constant count n becomes one store per written cell in order, the body cloned at t = 0 .. min(n, 2^(w-a)) - 1 (the clamp: cells with stride * t < 2^w; utils/derive-box-set.py, \"expand\"), its yield stored at addr + stride * t (offsetIndex; a shadow key steps its offset), tracked as the op; n = 0 gives the memory operand. A count that is not a constant is an error (vc.box-set-symbolic), as is one above max-cells (vc.box-set-large); with keep (sea-vc --mem=lambda) every box.set stays for the lambda encoding (OpSem.cpp execBoxSet; vc.box-set outside lambda mode). Not modelled: sea.box.set; the Lean model starts from programs without it, and box.set is not in the conformance scope of v0.8.0."
+      "decides": "sea-expand-box-set (in the VC lowering after sccp; docs/design/BoxSet.md): a sea.box.set of constant count n becomes one store per written cell in order, the body cloned at t = 0 .. min(n, 2^(w-a)) - 1 (the clamp: cells with stride * t < 2^w; utils/derive-box-set.py, \"expand\"), its yield stored at addr + stride * t (offsetIndex; a shadow key steps its offset), tracked as the op; n = 0 gives the memory operand. A count that is not a constant is an error (vc.box-set-symbolic), as is one above max-cells (vc.box-set-large); with keep (sea-vc --mem=lambda) every box.set stays for the lambda encoding (OpSem.cpp execBoxSet; vc.box-set outside lambda mode). Since sea-mlir 067e18ac, with keep-seam (sea-vc --seam; symbolic: a symbolic count only, all: every count, the default of --seam-box-set) the sets the SeaM term mgen takes stay (a shadow memory with an address index; a data memory of the exact layout with an index of at least 64 bits), the others are expanded or refused as before, vc.box-set-symbolic naming why mgen does not take them. Not modelled: sea.box.set; the Lean model starts from programs without it, and box.set is not in the conformance scope of v0.8.0."
     },
     "lib/Transforms/InlineLoops.cpp::InlineLoopsPass": {
       "anchor": "class InlineLoopsPass",

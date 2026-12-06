@@ -2,12 +2,9 @@
 
 ## Unreleased
 
-<!-- TODO(v0.8.0-tag): the pin is provisional (sea-mlir main ad732ed); re-pin
-to the v0.8.0 tag and record the conformance evidence there. -->
-
-- The model is pinned, provisionally, to sea-mlir ad732ed (main after
-  v0.7.1, before v0.8.0). The committed conformance evidence was recorded
-  at v0.7.1 (ed05bc4) and does not stand for this pin.
+- The model is pinned to sea-mlir v0.8.0 (067e18ac). The committed
+  conformance evidence was recorded at v0.7.1 (ed05bc4) and does not stand
+  for this pin.
 - `add.cancel-neg` (a summand and its negation `0 - x` drop from a flat
   sum; `Target.addList_cancel_neg`) and `ptrindex.cancel-neg` (an index
   pair of the same stride whose scales are `x` and `0 - x` drops;
@@ -22,10 +19,17 @@ to the v0.8.0 tag and record the conformance evidence there. -->
   no Lean model. seam-lean has no pair-keyed shadow model; it is planned
   together with the exporter's shadow nodes. `vc.box-set`, an error that
   stops the run, is excluded.
+- The rules of the SeaM term `mgen`, which sea-vc `--seam` builds for a
+  `sea.box.set` since sea-mlir #225 (`row.mgen-hit`, `row.mgen-skip`,
+  `row.mgen-skip-unaligned`, `row.mgen`, `row.mgen-split`,
+  `mem.gen-const`, and the decisions `mem.gen-aligned-shape` and
+  `mem.gen-unaligned`), are known gaps: seam-lean has no model of `mgen`,
+  and sea-seam-export refuses it. `mgen.t.`, the name of the term's index
+  constant, is excluded.
 - The four `vc.ackermann-*-pairs` labels are mapped, awaiting replay.
 - The theorem map covers 216 C++ rewrite labels: 137 judged equal to the
   C++ firing condition, 51 awaiting replay of the real rule, 28 with a
-  known gap; 56 labels are excluded (they rewrite nothing) and 7 are
+  known gap; 57 labels are excluded (they rewrite nothing) and 15 are
   known gaps with no Lean model.
 
 ## 0.7.1

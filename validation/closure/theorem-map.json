@@ -1137,9 +1137,9 @@
       "SeaM.rangeHavoc_zero"
     ],
     "parity": {
-      "equal": "Guard review at sea-mlir 0997b89: the Lean hypotheses equal the C++ firing condition."
+      "equal": "Guard review at sea-mlir 0997b89: the Lean hypotheses equal the C++ firing condition. Rechecked at sea-mlir 067e18ac: rowGen (SeaMRules.hh:7320-7326) also records this reason for a read of an mgen whose count range is {0}, a step of row.mgen-skip (known gap: seam-lean has no mgen model), which these theorems do not state. The memory-operation firing is unchanged."
     },
-    "judged_at": "0997b89"
+    "judged_at": "067e18ac"
   },
   "mem.fill-replicate": {
     "theorems": [
@@ -1263,9 +1263,9 @@
     ],
     "obligation": "MemOpTranslator (MemOps.hh:376-676 at sea-mlir cfe9cc3): each read pushed through store/ite/mcopy/mset/mhavoc/const-array by its defining equation; exact. Since v0.6.1 a read of an mfill is its read equation ite((j - d) <u n, lookup(j - d), select(M, j)) (MemOps.hh:602-618), which Term.select_mfill_readEq states (rangeFill_readEq, fillLookup_eq for the lookup chain). The C++ keeps select(M, j) over a term-free memory where the Lean lowers stores to ites too (both exact); a memory-valued root is refused in both.",
     "parity": {
-      "awaiting-replay": "composite firing: the translated memop decision runs through several deciders"
+      "awaiting-replay": "composite firing: the translated memop decision runs through several deciders. Rechecked at sea-mlir 067e18ac (MemOps.hh:766-786): the translator also pushes a read through an mgen by its read equation ite(in, body[tv := k >>u a], select(M, j)), counted under this label; that step has no Lean theorem (seam-lean has no mgen model, the known gap of row.mgen*). The other translations are unchanged."
     },
-    "judged_at": "cfe9cc3"
+    "judged_at": "067e18ac"
   },
   "offset.flat": {
     "theorems": [
@@ -2850,11 +2850,11 @@
     "theorems": [
       "SeaM.Pointer.Term.shadow_distinct_base"
     ],
-    "obligation": "A shadow access states no A-INB condition (OpSem.cpp:516-519, 529-535, 1388-1398 at sea-mlir ad732ed): a load, store or range of a memory term the rules read as shadow (Rules::shadowMemory) whose memory value MemoryRoles classifies as shadow (sea-mlir ad732ed; before, the term test alone, and a shadow range stated A-INB); its ROW compares run with diffBase = false, so only premise-free rules, shadow.distinct-base and, on a pair-keyed shadow memory, the pair-key rules (shadow.key-apart, shadow.key-eq, shadow.key-in, shadow.key-copy, shadow.key-index: known gaps, seam-lean has no pair-keyed shadow model) decide them.",
+    "obligation": "A shadow access states no A-INB condition (OpSem.cpp:516-519, 529-535, 1388-1398 at sea-mlir 067e18ac; a box.set: :1614-1616): a load, store or range of a memory term the rules read as shadow (Rules::shadowMemory) whose memory value MemoryRoles classifies as shadow (sea-mlir ad732ed; before, the term test alone, and a shadow range stated A-INB); its ROW compares run with diffBase = false, so only premise-free rules, shadow.distinct-base and, on a pair-keyed shadow memory, the pair-key rules (shadow.key-apart, shadow.key-eq, shadow.key-in, shadow.key-copy, shadow.key-index: known gaps, seam-lean has no pair-keyed shadow model) decide them.",
     "parity": {
-      "equal": "Guard review at sea-mlir 0997b89: the Lean hypotheses equal the C++ firing condition. Rechecked at sea-mlir ad732ed: an access is shadow only when its memory value is in a shadow class too (shadowAccess, the site ShadowMemory.cpp::MemoryRoles::MemoryRoles), which only gives more accesses an A-INB condition; a shadow range no longer states one (accessRange), as a shadow load or store; the decisions over pair keys are known-gap labels."
+      "equal": "Guard review at sea-mlir 0997b89: the Lean hypotheses equal the C++ firing condition. Rechecked at sea-mlir ad732ed: an access is shadow only when its memory value is in a shadow class too (shadowAccess, the site ShadowMemory.cpp::MemoryRoles::MemoryRoles), which only gives more accesses an A-INB condition; a shadow range no longer states one (accessRange), as a shadow load or store; the decisions over pair keys are known-gap labels. Rechecked at sea-mlir 067e18ac: the label also counts a sea.box.set of a shadow memory kept as an mgen under --seam (execGenTerm, OpSem.cpp:1587-1624), whose run states no A-INB condition, and shadowMemory (SeaMRules.hh:2125-2164) walks through an mgen; the reads of an mgen are row.mgen* steps, known gaps (seam-lean has no mgen model). The firing on loads, stores and ranges is unchanged."
     },
-    "judged_at": "ad732ed"
+    "judged_at": "067e18ac"
   },
   "shadow.distinct-base": {
     "theorems": [
@@ -3777,9 +3777,9 @@
     ],
     "obligation": "Separate of the leaf pair: from wideRelation numerals (wideRelNum_separate) or A-SEP of the whole access on the path. decideEq No in wideLeafRelation (SeaMRules.hh:2489-2502 at sea-mlir cfe9cc3): one width, leaf starts congruent modulo it (congruentStarts_sound, congruent_of_diff_dvd) with w | 2^n from congruentStarts_guard (align route: w a power of two, Width.bounded) or both align promises (aligned_of_dvd, ALIGN), and different leaf starts: the leaf skips (Term.wite_leaf_skip_congruent). The starts differ by cmp.congruence (incongruent_sound, no premise), shadow.distinct-base (Term.shadow_distinct_base, LAYOUT), cmp.layout (Term.cmp_layout, LAYOUT), cmp.diff-base (A-SEP) or cmp.size0-vacuous (A-NULL: no execution reaches the pair, AliasCtx.false_of_ANull_left / _right; A-SEP across two provenances, as cmp.diff-base); also arm.skip (Arm.disjoint_ne, no premise; AliasCtx.ne_of_ASep across bases) and the numeral routes cmp.bvnum, cmp.same-base, cmp.cancel (a nonzero exact difference; see their entries). Remaining: every object the decision reads off a pointer term (a view base, an ARM provenance, the size-0 test of a leaf) is none or the pointer's run-time object (view-provenance).",
     "parity": {
-      "awaiting-replay": "leaf decided Out by wideRelation or by decideEq (several routes). Rechecked at sea-mlir ad732ed (wideLeafRelation :2769, decideEq at :2787): under --seam-wide only: sea-split-wide-access (Passes.cpp:609, after sea-lower-shadow at :530) keeps a byte-wide access of a pair-keyed shadow memory whole, since inWideByteDomain (WidthDomain.h:23-29) does not test the key type, and OpSem.cpp:996 emits a wselect, so a wide read of such a memory may be decided by shadow.key-apart (decidePairUncached :3959-3962 through decideEq), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged."
+      "awaiting-replay": "leaf decided Out by wideRelation or by decideEq (several routes). Rechecked at sea-mlir 067e18ac (wideLeafRelation :2769, decideEq at :2787): the row never sees a pair-keyed shadow memory: inWideByteDomain refuses a `!sea.key` index (WidthDomain.h:31, sea-mlir cc1f402f), so sea-split-wide-access splits such an access and OpSem.cpp:996 builds no wselect or wstore on it; the rules build wide terms only from wide terms. The data-memory firing is unchanged."
     },
-    "judged_at": "ad732ed",
+    "judged_at": "067e18ac",
     "reading": {
       "consumes": [
         "prov",
@@ -3990,9 +3990,9 @@
     ],
     "obligation": "RangeDisjoint of the leaf pair is decideInPair Out. Remaining: every object the decision reads off a pointer term (a view base, an ARM provenance, the size-0 test of a leaf) is none or the pointer's run-time object (view-provenance).",
     "parity": {
-      "awaiting-replay": "leaf Out by decideInPair (several routes). Rechecked at sea-mlir ad732ed (rowWideMemOp :3081-3171, decideInPair at :3105 with inb = !shadowMemory at :3096): under --seam-wide only: sea-split-wide-access (Passes.cpp:609, after sea-lower-shadow at :530) keeps a byte-wide access of a pair-keyed shadow memory whole, since inWideByteDomain (WidthDomain.h:23-29) does not test the key type, and OpSem.cpp:996 emits a wselect, so a wide read of such a memory may be decided by shadow.key-apart (decideInPair :6446-6450), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged."
+      "awaiting-replay": "leaf Out by decideInPair (several routes). Rechecked at sea-mlir 067e18ac (rowWideMemOp :3081-3171, decideInPair at :3105 with inb = !shadowMemory at :3096): the row never sees a pair-keyed shadow memory: inWideByteDomain refuses a `!sea.key` index (WidthDomain.h:31, sea-mlir cc1f402f), so sea-split-wide-access splits such an access and OpSem.cpp:996 builds no wselect or wstore on it; the rules build wide terms only from wide terms. shadowMemory (:2125-2164) also walks through an mgen, which only makes more memories shadow (no premise decision). The data-memory firing is unchanged."
     },
-    "judged_at": "ad732ed",
+    "judged_at": "067e18ac",
     "reading": {
       "consumes": [
         "prov",
@@ -4023,9 +4023,9 @@
     ],
     "obligation": "Remaining: every object the decision reads off a pointer term (a view base, an ARM provenance, the size-0 test of a leaf) is none or the pointer's run-time object (view-provenance).",
     "parity": {
-      "awaiting-replay": "Out of the whole read by decideInPair (several routes). Rechecked at sea-mlir ad732ed (rowWideMemOp :3081-3171, decideInPair at :3105 with inb = !shadowMemory at :3096): under --seam-wide only: sea-split-wide-access (Passes.cpp:609, after sea-lower-shadow at :530) keeps a byte-wide access of a pair-keyed shadow memory whole, since inWideByteDomain (WidthDomain.h:23-29) does not test the key type, and OpSem.cpp:996 emits a wselect, so a wide read of such a memory may be decided by shadow.key-apart (decideInPair :6446-6450), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged."
+      "awaiting-replay": "Out of the whole read by decideInPair (several routes). Rechecked at sea-mlir 067e18ac (rowWideMemOp :3081-3171, decideInPair at :3105 with inb = !shadowMemory at :3096): the row never sees a pair-keyed shadow memory: inWideByteDomain refuses a `!sea.key` index (WidthDomain.h:31, sea-mlir cc1f402f), so sea-split-wide-access splits such an access and OpSem.cpp:996 builds no wselect or wstore on it; the rules build wide terms only from wide terms. shadowMemory (:2125-2164) also walks through an mgen, which only makes more memories shadow (no premise decision). The data-memory firing is unchanged."
     },
-    "judged_at": "ad732ed",
+    "judged_at": "067e18ac",
     "reading": {
       "consumes": [
         "prov",
@@ -4091,9 +4091,9 @@
     ],
     "obligation": "rowWideMemOp (SeaMRules.hh rowFill and rowFillLeaves :6039-6155, rowWideMemOp :2789-2886 at sea-mlir cfe9cc3): Out at a numeral k (k >= n; a wrapping span would meet offset 0 < n, so k + r <= 2^n): the wide read below the fill.",
     "parity": {
-      "awaiting-replay": "decided by decideIn / decideInPair (several routes); no replayed program has a fill at sea-mlir v0.6.1. Rechecked at sea-mlir ad732ed (rowWideMemOp :3081-3171, decideInPair at :3105 with inb = !shadowMemory at :3096): under --seam-wide only: sea-split-wide-access (Passes.cpp:609, after sea-lower-shadow at :530) keeps a byte-wide access of a pair-keyed shadow memory whole, since inWideByteDomain (WidthDomain.h:23-29) does not test the key type, and OpSem.cpp:996 emits a wselect, so a wide read of such a memory may be decided by shadow.key-apart (decideInPair :6446-6450), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged."
+      "awaiting-replay": "decided by decideIn / decideInPair (several routes); no replayed program has a fill at sea-mlir v0.6.1. Rechecked at sea-mlir 067e18ac (rowWideMemOp :3081-3171, decideInPair at :3105 with inb = !shadowMemory at :3096): the row never sees a pair-keyed shadow memory: inWideByteDomain refuses a `!sea.key` index (WidthDomain.h:31, sea-mlir cc1f402f), so sea-split-wide-access splits such an access and OpSem.cpp:996 builds no wselect or wstore on it; the rules build wide terms only from wide terms. shadowMemory (:2125-2164) also walks through an mgen, which only makes more memories shadow (no premise decision). The data-memory firing is unchanged."
     },
-    "judged_at": "ad732ed",
+    "judged_at": "067e18ac",
     "reading": {
       "keeps": {
         "access": [
@@ -4116,9 +4116,9 @@
     ],
     "obligation": "rowWideMemOp (SeaMRules.hh rowFill and rowFillLeaves :6039-6155, rowWideMemOp :2789-2886 at sea-mlir cfe9cc3): Out not at a numeral (A-SEP, A-NULL or ARM, as wide.memop-skip): the wide read below the fill. Remaining external obligation (Covered): as row.mfill-skip-disjoint. Remaining: every object the decision reads off a pointer term (a view base, an ARM provenance, the size-0 test of a leaf) is none or the pointer's run-time object (view-provenance).",
     "parity": {
-      "awaiting-replay": "decided by decideIn / decideInPair (several routes); no replayed program has a fill at sea-mlir v0.6.1. Rechecked at sea-mlir ad732ed (rowWideMemOp :3081-3171, decideInPair at :3105 with inb = !shadowMemory at :3096): under --seam-wide only: sea-split-wide-access (Passes.cpp:609, after sea-lower-shadow at :530) keeps a byte-wide access of a pair-keyed shadow memory whole, since inWideByteDomain (WidthDomain.h:23-29) does not test the key type, and OpSem.cpp:996 emits a wselect, so a wide read of such a memory may be decided by shadow.key-apart (decideInPair :6446-6450), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged."
+      "awaiting-replay": "decided by decideIn / decideInPair (several routes); no replayed program has a fill at sea-mlir v0.6.1. Rechecked at sea-mlir 067e18ac (rowWideMemOp :3081-3171, decideInPair at :3105 with inb = !shadowMemory at :3096): the row never sees a pair-keyed shadow memory: inWideByteDomain refuses a `!sea.key` index (WidthDomain.h:31, sea-mlir cc1f402f), so sea-split-wide-access splits such an access and OpSem.cpp:996 builds no wselect or wstore on it; the rules build wide terms only from wide terms. shadowMemory (:2125-2164) also walks through an mgen, which only makes more memories shadow (no premise decision). The data-memory firing is unchanged."
     },
-    "judged_at": "ad732ed",
+    "judged_at": "067e18ac",
     "reading": {
       "consumes": [
         "prov",
@@ -4147,9 +4147,9 @@
     ],
     "obligation": "Remaining: every object the decision reads off a pointer term (a view base, an ARM provenance, the size-0 test of a leaf) is none or the pointer's run-time object (view-provenance).",
     "parity": {
-      "awaiting-replay": "the compare i = j is decided by decideEq or left to rowCompare. Rechecked at sea-mlir ad732ed (rowWide :3019, rowEqWidth :2963-2978, decideEq at :2970): under --seam-wide only: sea-split-wide-access (Passes.cpp:609, after sea-lower-shadow at :530) keeps a byte-wide access of a pair-keyed shadow memory whole, since inWideByteDomain (WidthDomain.h:23-29) does not test the key type, and OpSem.cpp:996 emits a wselect, so a wide read of such a memory may be decided by shadow.key-apart (decidePairUncached :3959-3962 through decideEq), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged."
+      "awaiting-replay": "the compare i = j is decided by decideEq or left to rowCompare. Rechecked at sea-mlir 067e18ac (rowWide :3019, rowEqWidth :2963-2978, decideEq at :2970): the row never sees a pair-keyed shadow memory: inWideByteDomain refuses a `!sea.key` index (WidthDomain.h:31, sea-mlir cc1f402f), so sea-split-wide-access splits such an access and OpSem.cpp:996 builds no wselect or wstore on it; the rules build wide terms only from wide terms. The data-memory firing is unchanged."
     },
-    "judged_at": "ad732ed",
+    "judged_at": "067e18ac",
     "reading": {
       "consumes": [
         "prov",
@@ -4182,9 +4182,9 @@
       "SeaM.Pointer.Readings.wide_skip_reading"
     ],
     "parity": {
-      "awaiting-replay": "the compare i = j is decided by decideEq or left to rowCompare. Rechecked at sea-mlir ad732ed (rowWide :3016, rowEqWidth :2963-2978, decideEq at :2970): under --seam-wide only: sea-split-wide-access (Passes.cpp:609, after sea-lower-shadow at :530) keeps a byte-wide access of a pair-keyed shadow memory whole, since inWideByteDomain (WidthDomain.h:23-29) does not test the key type, and OpSem.cpp:996 emits a wselect, so a wide read of such a memory may be decided by shadow.key-apart (decidePairUncached :3959-3962 through decideEq), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged."
+      "awaiting-replay": "the compare i = j is decided by decideEq or left to rowCompare. Rechecked at sea-mlir 067e18ac (rowWide :3016, rowEqWidth :2963-2978, decideEq at :2970): the row never sees a pair-keyed shadow memory: inWideByteDomain refuses a `!sea.key` index (WidthDomain.h:31, sea-mlir cc1f402f), so sea-split-wide-access splits such an access and OpSem.cpp:996 builds no wselect or wstore on it; the rules build wide terms only from wide terms. The data-memory firing is unchanged."
     },
-    "judged_at": "ad732ed",
+    "judged_at": "067e18ac",
     "obligation": "congruentStarts (SeaMRules.hh:2431-2471 at sea-mlir cfe9cc3) modelled and proved: w divides i - j (congruentStarts_sound); wide_row_congruentStarts needs no premise. bv.ac is modelled (Term.acMul) and value-preserving; the _acMul corollaries need no ValuePreserving hypothesis. External: Names.Sound; the C++ ac applies only the modelled steps. Remaining: every object the decision reads off a pointer term (a view base, an ARM provenance, the size-0 test of a leaf) is none or the pointer's run-time object (view-provenance).",
     "reading": {
       "consumes": [
@@ -4233,9 +4233,9 @@
     ],
     "obligation": "A-SEP (cmp.diff-base, whole spans): writer span covered by a write through pw, reader span through pr != pw. Remaining external obligation (Covered): the accesses are executed with these provenances, the store/range by a write; provenance = registry index of the syntactic view base (SeaM.Pointer.View.accesses); on a rewritten term the accesses must lie within the program's (SeaM.Pointer.Readings, the reading field). The A-INB wide_skip_objects follows (wide_skip_objects_via_sep). decideEq No in rowEqWidth (SeaMRules.hh:2678-2687 at sea-mlir cfe9cc3): one width, starts congruent modulo it (congruentStarts_sound, congruent_of_diff_dvd) with w | 2^n from congruentStarts_guard (align route: w a power of two, Width.bounded) or both align promises (aligned_of_dvd, ALIGN), and different starts: the read skips (Term.wite_leaf_skip_congruent with li = i, lj = j); on an ite address every leaf pair differs. The starts differ by cmp.congruence (incongruent_sound, no premise), shadow.distinct-base (Term.shadow_distinct_base, LAYOUT), cmp.layout (Term.cmp_layout, LAYOUT), cmp.diff-base (A-SEP) or cmp.size0-vacuous (A-NULL: no execution reaches the pair, AliasCtx.false_of_ANull_left / _right; A-SEP across two provenances, as cmp.diff-base); also arm.skip (Arm.disjoint_ne, no premise; AliasCtx.ne_of_ASep across bases) and the numeral routes cmp.bvnum, cmp.same-base, cmp.cancel (a nonzero exact difference; see their entries). Remaining: every object the decision reads off a pointer term (a view base, an ARM provenance, the size-0 test of a leaf) is none or the pointer's run-time object (view-provenance).",
     "parity": {
-      "awaiting-replay": "Out by wideRelation or by rowEqWidth decideEq (several routes). Rechecked at sea-mlir ad732ed (rowEqWidth :2963-2978, decideEq at :2970): under --seam-wide only: sea-split-wide-access (Passes.cpp:609, after sea-lower-shadow at :530) keeps a byte-wide access of a pair-keyed shadow memory whole, since inWideByteDomain (WidthDomain.h:23-29) does not test the key type, and OpSem.cpp:996 emits a wselect, so a wide read of such a memory may be decided by shadow.key-apart (decidePairUncached :3959-3962 through decideEq), a step of that label (known gap: seam-lean has no pair-keyed shadow model), which this row takes as the decision it is given. The data-memory firing is unchanged."
+      "awaiting-replay": "Out by wideRelation or by rowEqWidth decideEq (several routes). Rechecked at sea-mlir 067e18ac (rowEqWidth :2963-2978, decideEq at :2970): the row never sees a pair-keyed shadow memory: inWideByteDomain refuses a `!sea.key` index (WidthDomain.h:31, sea-mlir cc1f402f), so sea-split-wide-access splits such an access and OpSem.cpp:996 builds no wselect or wstore on it; the rules build wide terms only from wide terms. The data-memory firing is unchanged."
     },
-    "judged_at": "ad732ed",
+    "judged_at": "067e18ac",
     "reading": {
       "consumes": [
         "prov",
@@ -4459,9 +4459,9 @@
       "SeaM.Pointer.Readings.addressPlus_flagged_reading"
     ],
     "parity": {
-      "equal": "Guard review at sea-mlir 0997b89: the Lean hypotheses equal the C++ firing condition."
+      "equal": "Guard review at sea-mlir 0997b89: the Lean hypotheses equal the C++ firing condition. Rechecked at sea-mlir 067e18ac (rowW :3603-3632): the split fires also on a wselect over an mgen (:3615-3616), which no wide rule reads; the step is the same for any memory term (annotatedSplitRead is stated for every m), and the byte reads that follow are row.mgen* steps, known gaps (seam-lean has no mgen model). The firing over the other memories is unchanged."
     },
-    "judged_at": "0997b89",
+    "judged_at": "067e18ac",
     "reading": {
       "keeps": {
         "prov": [

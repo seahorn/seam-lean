@@ -45,19 +45,16 @@ The C++ correspondence is pinned to one sea-mlir commit, recorded in
 That file is the one machine-readable record of the pin:
 `conformance/check.py` refuses a sea-mlir checkout at any other commit,
 and the committed conformance evidence names the commit it was recorded
-at in its manifests (ed05bc4 for the provisional pin; see
+at in its manifests (ed05bc4, before the current pin; see
 [conformance/README.md](../conformance/README.md)). Pass the pin to
 `just coverage --rev` to check the theorem map against it.
 
-<!-- TODO(v0.8.0-tag): the pin below is provisional (sea-mlir main ad732ed);
-re-pin to the v0.8.0 tag, recheck the rows whose cited C++ changed since
-ad732ed and record the evidence at the tag. -->
-The current pin is sea-mlir ad732ed (provisional, before v0.8.0), the
-commit that `just coverage` checks the theorem map against. A code
-citation that names an older pin (ed05bc4, 82b3982, 7d234d2, 2563aae,
-59f16cb, a8ea692, cfe9cc3, 15538fc, 19a433a, 56a6d75, 5d4c546 or 0997b89)
-marks code that changed since then and has not been rechecked against
-ad732ed, or a record of the old behaviour.
+The current pin is sea-mlir v0.8.0 (067e18ac), the commit that `just
+coverage` checks the theorem map against. A code citation that names an
+older pin (ad732ed, ed05bc4, 82b3982, 7d234d2, 2563aae, 59f16cb, a8ea692,
+cfe9cc3, 15538fc, 19a433a, 56a6d75, 5d4c546 or 0997b89) marks code that
+changed since then and has not been rechecked against 067e18ac, or a
+record of the old behaviour.
 
 The C++ sources that changed between pins:
 
@@ -218,11 +215,65 @@ The C++ sources that changed between pins:
   change what they compute. The assumption `view-provenance`, stated at
   82b3982, is not re-lined: the new shadow code reads pair keys
   arithmetically, not through views.
+- From ad732ed to 067e18ac (v0.8.0; the SeaM term `mgen` for a
+  `sea.box.set`, sea-mlir #225; the pointer companion through box.set and
+  mem.fill, #226; interpreter refusals, the mem.fill expansion bound and
+  no wide terms on key-indexed memories, #227-#231) the C++ sources that
+  changed are `include/sea/Expr/SeaMRules.hh` (`rowGen` and `genOp`, the
+  `mgen` cases of `rowW`, `accessRanges`, `isAccessTerm` and
+  `shadowMemory`), `BvRules.hh` (`arrayRange` walks through an `mgen`),
+  `ExprOpArray.hh` and `MemOps.hh` (the term and its read equation), the
+  dialect's `SeaOps.td` and `SeaTypes.td` (documentation), the
+  interpreter (`lib/Interp/Interpreter.cpp`, `tools/sea-run/sea-run.cpp`),
+  the passes (`include/sea/Transforms/Passes.h`, `WidthDomain.h`,
+  `lib/Transforms/ExpandBoxSet.cpp`, `ExpandMemFill.cpp`, `Passes.cpp`,
+  `WidenMemory.cpp`), the VC layer (`include/sea/VC/OpSem.h`,
+  `lib/VC/OpSem.cpp`, `VCGen.cpp`) and the tools
+  (`tools/sea-seam-export/sea-seam-export.cpp`, `tools/sea-vc/sea-vc.cpp`).
+  The `mgen` rules (`row.mgen-hit`, `row.mgen-skip`,
+  `row.mgen-skip-unaligned`, `row.mgen`, `row.mgen-split`, `mem.gen-const`
+  and the decisions `mem.gen-aligned-shape` and `mem.gen-unaligned`) are
+  known gaps: seam-lean has no model of `mgen`, and sea-seam-export
+  refuses a program with a `sea.box.set`, so no conformance case holds
+  one. `mgen.t.`, the name of the term's index constant, is excluded;
+  `vc.box-set` now also stops a `--seam` run on a data memory that `mgen`
+  does not take. Re-judged at 067e18ac: `wide.skip`,
+  `wide.row-congruent`, `wide.row-aligned`, `wide.ite-leaf-skip`,
+  `wide.memop-skip`, `wide.memop-leaf-skip`, `wide.mfill-skip` and
+  `wide.mfill-skip-disjoint` (`inWideByteDomain` refuses a `!sea.key`
+  index, `WidthDomain.h:31`, cc1f402f, so no wide term is built on a
+  pair-keyed memory and these rows never see one; the ad732ed note on
+  `--seam-wide` is replaced); `wide.split-read` (it also fires on a
+  `wselect` over an `mgen`, a step that is the same for every memory);
+  `memop.translated` (the boundary also translates a read of an `mgen`
+  by its read equation, a step with no Lean theorem); `mem.empty`
+  (`rowGen` records it for an `mgen` of count 0, a `row.mgen-skip` step);
+  `shadow.access` (it also counts a `sea.box.set` of a shadow memory). The
+  sites restated at 067e18ac are `OpSem.cpp::SeaOpSem::exec` (a
+  `sea.box.set` under `--seam` is one `mgen` term),
+  `ExpandBoxSet.cpp::ExpandBoxSetPass` (`keep-seam`),
+  `ExpandMemFill.cpp::ExpandMemFillPass` (the refusal
+  `vc.mem-fill-large` and the warning `vc.mem-fill-expanded-large`),
+  `WidthDomain.h::inWideByteDomain` (the key-type test) and
+  `sea-vc.cpp::main[companion-retry]` (the companion keeps its cells
+  through a box.set and a mem.fill, as through a memset;
+  `modes_agree_iff_guard` holds for every keyed memory). The other rows
+  are unaffected: the other changes of `SeaMRules.hh`, `BvRules.hh` and
+  `MemOps.hh` touch only terms that hold an `mgen`, which the Lean term
+  language does not have, and the interpreter is out of scope. The reasons
+  `decideInPair` records for `rowGen` (`mem.in-exact`, `mem.in-layout`,
+  `arm.range`, `cmp.diff-base`, `arm.skip`, `cmp.size0-vacuous`) decide
+  the extent `rowGen` passes, which is part of the known-gap step;
+  `ite.same` refuses more (an `mgen` is an access to `sameAccesses`); the
+  rows of the default leaf split keep their ad732ed notes (they rest on
+  `shadow.key-apart`, not on wide terms); the warning
+  `vc.unaligned-layout`, which now also fires for a `sea.mem.const` root,
+  changes no query.
 
 A citation of a C++ file that this list does not name as changed since
-the pin the citation names holds at ad732ed with the same lines. A
+the pin the citation names holds at 067e18ac with the same lines. A
 theorem-map row cites the C++ at its `judged_at`; `just coverage --rev
-ad732ed` lists the rows whose cited files changed since.
+067e18ac` lists the rows whose cited files changed since.
 
 The "Guard review at sea-mlir 0997b89" parity records, the "Review at
 sea-mlir 56a6d75" and "Review at sea-mlir a8ea692" parity records, the
@@ -242,10 +293,10 @@ every sea-mlir source file and each unlabelled decision site.
 [Validation.md](Validation.md), "Known gaps", explains the marks. The
 manual's trust ledger (generated by `just ledger` into
 `docs/verso/Audit/TrustLedger.lean`) counts the rows of each class and
-lists them. At the pin ad732ed the map covers 216 labels: 137
-parity-equal, 51 awaiting replay and 28 with a gap; 56 labels are
-excluded (they rewrite nothing) and 7 are known gaps, rewrites with no
-Lean model (the pair-keyed shadow rules).
+lists them. At the pin 067e18ac the map covers 216 labels: 137
+parity-equal, 51 awaiting replay and 28 with a gap; 57 labels are
+excluded (they rewrite nothing) and 15 are known gaps, rewrites with no
+Lean model (the pair-keyed shadow rules and the `mgen` rules).
 
 ## Checks
 
