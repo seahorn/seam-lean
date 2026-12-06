@@ -216,8 +216,8 @@ The C++ sources that changed between pins:
   82b3982, is not re-lined: the new shadow code reads pair keys
   arithmetically, not through views.
 - From ad732ed to 067e18ac (v0.8.0; the SeaM term `mgen` for a
-  `sea.box.set`, sea-mlir #225; the pointer companion through box.set and
-  mem.fill, #226; interpreter refusals, the mem.fill expansion bound and
+  `sea.box.set`, sea-mlir #225; the pointer companion through box.set (#225)
+  and mem.fill (#226); interpreter refusals, the mem.fill expansion bound and
   no wide terms on key-indexed memories, #227-#231) the C++ sources that
   changed are `include/sea/Expr/SeaMRules.hh` (`rowGen` and `genOp`, the
   `mgen` cases of `rowW`, `accessRanges`, `isAccessTerm` and
@@ -257,9 +257,9 @@ The C++ sources that changed between pins:
   `WidthDomain.h::inWideByteDomain` (the key-type test) and
   `sea-vc.cpp::main[companion-retry]` (the companion keeps its cells
   through a box.set and a mem.fill, as through a memset;
-  `modes_agree_iff_guard` holds for every keyed memory). The other rows
-  are unaffected: the other changes of `SeaMRules.hh`, `BvRules.hh` and
-  `MemOps.hh` touch only terms that hold an `mgen`, which the Lean term
+  `modes_agree_iff_guard` holds for every companion memory
+  (KeyedExpr)). The other rows are unaffected: the other changes of
+  `SeaMRules.hh`, `BvRules.hh` and `MemOps.hh` touch only terms that hold an `mgen`, which the Lean term
   language does not have, and the interpreter is out of scope. The reasons
   `decideInPair` records for `rowGen` (`mem.in-exact`, `mem.in-layout`,
   `arm.range`, `cmp.diff-base`, `arm.skip`, `cmp.size0-vacuous`) decide

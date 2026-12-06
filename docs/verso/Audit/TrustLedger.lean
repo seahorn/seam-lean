@@ -1207,7 +1207,7 @@ mapped with a gap: the `Gap` column says why the theorems cover the decision onl
 *
   * `tools/sea-vc/sea-vc.cpp::main[companion-retry]`
   * \--ptr-companion=assume: a sat answer under A-PTRINT reruns with exact companions
-  * The rerun is what makes sat exact; unsat under assume mode rests on A-PTRINT. Rechecked at sea-mlir 067e18ac: the companion steps through a sea.box.set and a sea.mem.fill as through a memset and keeps the cells (companionOf, OpSem.cpp:1821-1878; both write integers only, so a cell they overwrote fails the guard); modes\_agree\_iff\_guard holds for every keyed memory, so the rerun argument is unchanged.
+  * The rerun is what makes sat exact; unsat under assume mode rests on A-PTRINT. Rechecked at sea-mlir 067e18ac: the companion steps through a sea.box.set and a sea.mem.fill as through a memset and keeps the cells (companionOf, OpSem.cpp:1821-1878; both write integers only, so a cell they overwrote fails the guard); modes\_agree\_iff\_guard holds for every companion memory (KeyedExpr), so the rerun argument is unchanged.
   * (none)
   * [`Pointer.CompanionExpr.modes_agree_iff_guard`](source/SeaM/Pointer/Companion/Load.lean.html#L368)
 *

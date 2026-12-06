@@ -576,7 +576,7 @@
       "anchor": "kRetryExactCompanion",
       "decides": "--ptr-companion=assume: a sat answer under A-PTRINT reruns with exact companions",
       "theorems": ["SeaM.Pointer.CompanionExpr.modes_agree_iff_guard"],
-      "obligation": "The rerun is what makes sat exact; unsat under assume mode rests on A-PTRINT. Rechecked at sea-mlir 067e18ac: the companion steps through a sea.box.set and a sea.mem.fill as through a memset and keeps the cells (companionOf, OpSem.cpp:1821-1878; both write integers only, so a cell they overwrote fails the guard); modes_agree_iff_guard holds for every keyed memory, so the rerun argument is unchanged."
+      "obligation": "The rerun is what makes sat exact; unsat under assume mode rests on A-PTRINT. Rechecked at sea-mlir 067e18ac: the companion steps through a sea.box.set and a sea.mem.fill as through a memset and keeps the cells (companionOf, OpSem.cpp:1821-1878; both write integers only, so a cell they overwrote fails the guard); modes_agree_iff_guard holds for every companion memory (KeyedExpr), so the rerun argument is unchanged."
     },
     "tools/sea-vc/sea-vc.cpp::main[out-of-object-fallback]": {
       "anchor": "kRetryWithoutPremises",
