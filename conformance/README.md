@@ -33,12 +33,14 @@ cmake -S ../sea-mlir-conf -B ../sea-mlir-conf/build-release -GNinja -DCMAKE_BUIL
   -DSEA_ENABLE_YICES=OFF
 ```
 
-The committed pointer-suite and solver-lane evidence was recorded at the pin
-ed05bc4 (v0.7.1; its manifests name that commit). The evidence of the
-previous pin 82b3982 does not stand for it: between the two sea-run (`@[]`
-names the empty context only; a site given twice in `--input` is an error),
-the interpreter and `lib/VC` changed, which sea-run and sea-seam-export link;
-`include/sea/Expr` and `lib/Expr`, which sea-expr-eval compiles, did not.
+The committed pointer-suite and solver-lane evidence was recorded at
+sea-mlir v0.9.0 (23fcb30b, the pin in `pin.json`; its manifests name that
+commit), built with LLVM 3ef8b8cd3ba3 and z3 5.5.0. Between v0.7.1 (ed05bc4)
+and v0.8.0 `include/sea/Expr` (which sea-expr-eval compiles), the
+interpreter, `lib/VC` and sea-run changed; v0.9.0 changes the toolchain
+(LLVM, z3) and no code of sea-mlir since v0.8.0. `check.py` refuses a
+checkout at another commit than the pin, so the evidence is recorded again
+at each pin. The counts did not change.
 
 Other hosts may use other compilers and dependency paths.
 The evidence manifest records the compiler, the LLVM revision and

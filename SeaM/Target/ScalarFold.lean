@@ -119,6 +119,21 @@ theorem addList_append {n w : Nat} (xs ys : List (Target n (.bv w))) :
   simp only [Target.eval, addList_eval, List.map_append]
   exact ScalarFold.append (· + ·) 0 BitVec.add_assoc (by intro a; simp) _ _
 
+/-- add.cancel-neg (sea-mlir ad732ed `include/sea/Expr/SeaMRules.hh`, `add`):
+the summands `x` and `0 - x` of a flat sum, at any two positions (the
+permutation `h`), drop together; the rest is unchanged. Exact for every `x`:
+`x + (0 - x) = 0` modulo `2^w`. The C++ matches the term `x` itself (the same
+hash-consed node) and removes one pair at a time, so a firing that removes
+several pairs is this step repeated. -/
+theorem addList_cancel_neg {n w : Nat} (x : Target n (.bv w)) {xs ys : List (Target n (.bv w))}
+    (h : xs.Perm (x :: .sub (.bv 0) x :: ys)) :
+    Equiv (fun _ => True) (addList xs) (addList ys) := by
+  intro ρ _
+  rw [addList_perm h ρ trivial]
+  simp only [addList, List.foldr, Target.eval]
+  rw [← BitVec.add_assoc]
+  simp [BitVec.add_right_neg]
+
 theorem mulList_append {n w : Nat} (xs ys : List (Target n (.bv w))) :
     Equiv (fun _ => True) (mulList (xs ++ ys)) (.mul (mulList xs) (mulList ys)) := by
   intro ρ _

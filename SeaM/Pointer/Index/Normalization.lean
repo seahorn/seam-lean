@@ -135,5 +135,47 @@ theorem index_trivial_obs {n : Nat} (b : Term n .ptr) (c k : Int) (f : IndexFlag
   intro ρ _
   rw [index_trivial b c k f h ρ]
 
+/-- `y * s + (m + ((0 - y) * s + p)) = m + p`, and the mirrored order. -/
+private theorem cancel_neg_sum {n : Nat} (X S M P : BitVec n) :
+    X * S + (M + ((0 - X) * S + P)) = M + P ∧ (0 - X) * S + (M + (X * S + P)) = M + P := by
+  have h0 : (0 : BitVec n) - X = -X := by simp
+  rw [h0, BitVec.neg_mul]
+  generalize X * S = Y
+  constructor
+  · rw [← BitVec.add_assoc, BitVec.add_comm Y M, BitVec.add_assoc M, ← BitVec.add_assoc Y,
+      BitVec.add_right_neg, BitVec.zero_add]
+  · rw [← BitVec.add_assoc, BitVec.add_comm (-Y) M, BitVec.add_assoc M, ← BitVec.add_assoc (-Y),
+      BitVec.add_left_neg, BitVec.zero_add]
+
+/-- ptrindex.cancel-neg (sea-mlir ad732ed `include/sea/Expr/SeaMRules.hh`,
+`ptrIndex`): the pairs `(x, s)` and `(0 - x, s)` of one node, with the same
+stride, add `x * s - x * s = 0` modulo `2^n`; both are dropped, the other pairs
+keep their order, `c` and `K` are unchanged. Address equation for any flags; the
+C++ fires only on an unflagged node with more than one pair and keeps it
+unflagged (a promise reads the integer sum, which the drop changes by a
+multiple of `2^n`). The C++ matches the term `x` itself and removes one pair at
+a time. Control: `SeaM.Pointer.IndexChainExamples.cancelNeg_stride_needed`
+(the strides must agree). -/
+theorem index_cancel_neg {n : Nat} (b : Term n .ptr) (pre mid post : Indices n)
+    (x : Term n (.bv n)) (s c k : Int) (f g : IndexFlag) :
+    Term.ObsEquiv (fun _ => True)
+      (.index b (Indices.append pre (.cons x s (Indices.append mid (.cons (.sub (.bv 0) x) s post))))
+        c k f)
+      (.index b (Indices.append pre (Indices.append mid post)) c k g) := by
+  intro ρ _
+  simp only [observe, Term.eval, Value.addr_add, Indices.eval_append, Indices.eval]
+  rw [(cancel_neg_sum _ _ _ _).1]
+
+/-- ptrindex.cancel-neg with `(0 - x, s)` before `(x, s)`. -/
+theorem index_cancel_neg_rev {n : Nat} (b : Term n .ptr) (pre mid post : Indices n)
+    (x : Term n (.bv n)) (s c k : Int) (f g : IndexFlag) :
+    Term.ObsEquiv (fun _ => True)
+      (.index b (Indices.append pre (.cons (.sub (.bv 0) x) s (Indices.append mid (.cons x s post))))
+        c k f)
+      (.index b (Indices.append pre (Indices.append mid post)) c k g) := by
+  intro ρ _
+  simp only [observe, Term.eval, Value.addr_add, Indices.eval_append, Indices.eval]
+  rw [(cancel_neg_sum _ _ _ _).2]
+
 
 end SeaM.Pointer.IndexNormalization

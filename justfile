@@ -1,6 +1,9 @@
 # SPDX-FileCopyrightText: 2026 The seam-lean Authors
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 
+# Recipes that take *args pass them to the script as "$@", so quoting survives.
+set positional-arguments
+
 # Run `just --list` by default.
 default:
     @just --list
@@ -71,7 +74,7 @@ surface-docs:
 # (conformance/coverage.json).
 # `--report` lists the coverage per inductive and root.
 conformance-coverage *args:
-    python3 conformance/coverage.py {{args}}
+    python3 conformance/coverage.py "$@"
 
 # Python unit tests of the importers and the conformance harness (no sea-mlir needed).
 unit:
@@ -85,7 +88,7 @@ unit:
 # conformance/solver/evidence. Needs a sea-mlir build with bin/sea-expr-eval (not in check).
 # Args: --sea <checkout> (default ../sea-mlir-conf), --build <dir> (default <sea>/build-release), --no-evidence.
 solver-conformance *args:
-    python3 conformance/solver/run.py {{args}}
+    python3 conformance/solver/run.py "$@"
 
 # Build and check the Verso manual (needs a built Verso checkout at ../verso).
 verso:
@@ -106,16 +109,16 @@ spdx-fix:
 # Private regexes come from $SEA_PRIVACY_TERMS or an untracked .privacy-terms. Args: --exclude PREFIX.
 # Scan tracked files for local paths, dates, private labels and names in prose (CONTRIBUTING.md).
 privacy *args:
-    python3 utils/privacy-check.py {{args}}
+    python3 utils/privacy-check.py "$@"
 
 # Args: --sea-mlir <clone> (default $SEA_MLIR_DIR, else ../sea-mlir), --history <clone>, --exclude PREFIX.
 # Fail on a commit cited in tracked files that is not on public main (sea-mlir or seam-lean).
 cited-shas *args:
-    python3 utils/cited-shas.py {{args}}
+    python3 utils/cited-shas.py "$@"
 
 # Check all unpublished commits, then push the checked branch (CONTRIBUTING.md).
 publish branch *args:
-    python3 utils/publish.py {{quote(branch)}} {{args}}
+    python3 utils/publish.py "$@"
 
 # Install the public-remote pre-push guard; refuses to overwrite a different hook.
 install-hooks:
@@ -132,28 +135,28 @@ utils-tests:
 # checks that the trust ledger chapter is current.
 # Args: --production <sea-mlir checkout> (default ../sea-mlir), --rev <rev> (default HEAD).
 coverage *args:
-    python3 validation/closure/inventory.py {{args}}
+    python3 validation/closure/inventory.py "$@"
     lake env lean ProductionMappingAudit.lean > /dev/null
     python3 validation/closure/ledger.py --check
 
 # Regenerate the trust ledger chapter (docs/verso/Audit/TrustLedger.lean) from the audit and
 # closure data; fails closed on a malformed or unclassified row. `just ledger --check`: fail if stale.
 ledger *args:
-    python3 validation/closure/ledger.py {{args}}
+    python3 validation/closure/ledger.py "$@"
 
 # Regenerate the reading-list chapter (docs/verso/Audit/Tiers.lean) from the audit surfaces and
 # conformance/coverage.json; fails on a manual-surface declaration in no group. `just tiers --check`: fail if stale.
 tiers *args:
-    python3 scripts/tiers_chapter.py {{args}}
+    python3 scripts/tiers_chapter.py "$@"
 
 # Replay A: prove each exported rule firing of the m3 programs in Lean with bv_decide (not in check).
 # Writes m3/results (ignored). Args: --build <sea-mlir build> (default ../sea-mlir-conf/build-release),
 # --program/--lane (repeatable), --evidence <file> (summary to commit, e.g. m3/evidence/replay-a.json).
 replay-a *args:
-    python3 m3/replay_a.py {{args}}
+    python3 m3/replay_a.py "$@"
 
 # Differential fuzzing of sea-vc --seam with the premise oracle (not in check).
 # Args: run [--time S] [--jobs J] [--seed K] [--out DIR] | min FILE VARIANT | check FILE [VARIANT...].
 # Tools from $SEA_MLIR_BIN (default ../sea-mlir/build/bin).
 fuzz *args:
-    python3 validation/fuzz/fuzz.py {{args}}
+    python3 validation/fuzz/fuzz.py "$@"

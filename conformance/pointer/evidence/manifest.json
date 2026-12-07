@@ -1,10 +1,10 @@
 {
-  "exporter_commit": "ed05bc4c82260b5095d5e9693294f3a5d14e60d3",
-  "lean_sources_sha256": "17b16b84ba3cb88e85ce5c00a8f455d05d1969631bc94b4b5be5b667fcf5c9db",
-  "seam_lean_version": "0.7.1",
+  "exporter_commit": "23fcb30b444a2a8571ec58b8de7904ca25029899",
+  "lean_sources_sha256": "9fb94b64064c8ed7b139e5d5fc20d829d69151eb38e914223fa1875e58556995",
+  "seam_lean_version": "0.9.0",
   "run_context": {
-    "lean_sources_sha256": "17b16b84ba3cb88e85ce5c00a8f455d05d1969631bc94b4b5be5b667fcf5c9db",
-    "seam_lean_version": "0.7.1",
+    "lean_sources_sha256": "9fb94b64064c8ed7b139e5d5fc20d829d69151eb38e914223fa1875e58556995",
+    "seam_lean_version": "0.9.0",
     "lean_input_status": "",
     "build_action": "ninja",
     "build_directory": "sea-mlir/build-release"
@@ -18,9 +18,9 @@
     "CMAKE_CXX_COMPILER:STRING=external/clang++-23",
     "CMAKE_C_COMPILER:STRING=external/clang-23",
     "LLVM_ENABLE_LLD:UNINITIALIZED=ON",
-    "MLIR_DIR:UNINITIALIZED=llvm-project/build/lib/cmake/mlir",
-    "SEA_Z3:FILEPATH=sea-mlir-solvers/bin/z3",
-    "Z3_ROOT:UNINITIALIZED=sea-mlir-solvers"
+    "MLIR_DIR:UNINITIALIZED=llvm-project/release/run/lib/cmake/mlir",
+    "SEA_Z3:FILEPATH=sea-mlir-solvers-v0.9/bin/z3",
+    "Z3_ROOT:UNINITIALIZED=sea-mlir-solvers-v0.9"
   ],
   "source_sha256": {
     "conformance/cases/byte-select.mlir": "a9bcfea2d8dacf10f3e0a7fdc5f7dbdc7a1b523183f526cc42065cb1921b8f1c",
@@ -55,12 +55,13 @@
     "conformance/portable.py": "4f7b611a305654710a16d77f82fb0c51784d89b0e594379582811716e7bad094",
     "conformance/record_evidence.py": "420673fd4e81196a3ee9413281a8307e2237fd41a7af580f8555426fed847f43",
     "conformance/test_lean_constructors.py": "affb8aeb8d36c89c1483f3b73bdf360cc65eea9981a377b479fb8d0e8cdaba99",
-    "conformance/test_lean_identity.py": "f8af3b30b547c5e729f19e575f776549423f17a8a6c13b95e62d153a748a021f",
+    "conformance/test_lean_identity.py": "adb844a3f3a3abdb19d6cf73cccd54292af7ec61096399bf5e9cc860b219cf91",
     "conformance/test_portable.py": "7f4d0745e2c23077ae93bd04ed462d8e79b914dd9c63dcccfa3feb7c6aee6fe0",
     "conformance/test_solver_credits.py": "c01d890053ddae4739af19993884a86c9cc839c51b7d2e22008df4c991f72797",
     "validation/import_companion.py": "7fa4eeaac4969b497034002158640a9823e828875a987b7a28361c5c906647c7",
     "validation/import_erased.py": "c6ce09b23d9f55010cd8eb4412194a30e1ac94b6ff762854762737b0c124bd48",
     "validation/import_export.py": "9e20127f91ec61c15adb4c5d7cd4708dcff8ec6f5193461dda33282b647eb259",
+    "validation/test_exclusion_classes.py": "8f1e8034713ef35c15a34f0dd1c6f99eb5d6b53421ac57c9cf1d0e1391c9fa32",
     "validation/test_import_companion_ops.py": "53bd5f13b6ef4612a66afc513b2c2c38914839195f6ad513301321782471dd7f",
     "validation/test_import_erased_bool.py": "04f3f364e57e7826282d4783f6a9a41ac8046d90a58a4b72ddb798027451363f",
     "validation/test_import_mfill.py": "25e51c8f26449b33614760c40c1c524367e07724b210fa2c7f8c7b7187625492",
@@ -72,12 +73,12 @@
     "validation/test_site_gap.py": "5692d1f6bc3c4c0d189f7c244d8152f48dd9fd36732e9c25c37469bef7753b5f",
     "validation/test_view_provenance.py": "c35f37bd9bf958a06f3851b90b9643a76ca6df571a28f400239533c4d62c0db3"
   },
-  "exporter_source_sha256": "aafdc463ed22a4766ff0c4908d7eb62e03458bbd570a905f294d959e773a89fa",
+  "exporter_source_sha256": "e63dbfaa703a62ba143d2775efea7de48e423b1e6e3202b676e9fde8ab70f88d",
   "local_binary_sha256": {
-    "sea-run": "858830f4bce49da25ae02f37c8c9170262f6776da8674542b6c70a1b2bd8dac5",
-    "sea-seam-export": "fb6a05388893f396e36ac7cff19bf7e0793f2314fefd8df1dda6325c1a4368ca"
+    "sea-run": "464e9bc1379fe6319a2125e5d66b0da3e04adf3375395b59899eb4e255786d6a",
+    "sea-seam-export": "f0cc00fe05366598810944883f1ab4f913ae301b8bf8d2b4c1d788ab2de12706"
   },
   "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
   "compiler": "Ubuntu clang version 23.0.0 (++20260517031631+2f79d41e3e2e-1~exp1~20260517151758.3141)",
-  "llvm_commit": "302c842d6601232c0fa75362404c82fb5ed1b433"
+  "llvm_commit": "3ef8b8cd3ba3ccb7c1bf051f2a241bef3910d3e2"
 }

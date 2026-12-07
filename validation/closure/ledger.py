@@ -18,7 +18,10 @@ Each row lands in exactly one class:
   site         -> refuted, excluded, mapped (theorems; a `gap` field marks one
                   mapped with a gap), obligation (an obligation, no theorem) or
                   unmapped;
-  plus excluded labels, out-of-scope files and named trust assumptions.
+  excluded label -> excluded (a reason string: the name rewrites nothing) or
+                  known gap (an object {"class": "known-gap", "reason", "gap"}:
+                  a rewrite with no Lean model; `gap` names the missing model);
+  plus out-of-scope files and named trust assumptions.
 Fail-closed: a mapped entry with no parity mark, an empty one, `equal` beside another key, no
 `judged_at` revision, a malformed entry, an unknown parity or reading key, a created or
 lost reading that reaches a consumer without a gap, an assumption whose Lean
@@ -263,6 +266,32 @@ def conformance_firings(mapping, excl):
     return {l: total[l] for l in mapping}
 
 
+def exclusion_classes(excl, mapping):
+    """Split exclusions.json into (plain, known_gap). A plain entry is a reason string: the name
+    rewrites nothing. A known-gap entry is {"class": "known-gap", "reason", "gap"}: a rewrite with
+    no Lean model, whose `gap` names the missing model. Fails closed on any other shape, an empty
+    reason or gap, a known-gap prefix pattern (`*`), or a label that is also mapped."""
+    plain, known_gap = {}, {}
+    for label, why in excl.items():
+        if isinstance(why, dict):
+            if set(why) != {'class', 'reason', 'gap'} or why['class'] != 'known-gap':
+                raise LedgerError(f'exclusions.json {label}: an object must be '
+                                  '{"class": "known-gap", "reason", "gap"}')
+            if not (isinstance(why['gap'], str) and why['gap'].strip()):
+                raise LedgerError(f'exclusions.json {label}: a known-gap entry must name its gap')
+            if label.endswith('*'):
+                raise LedgerError(f'exclusions.json {label}: a known-gap entry is not a prefix pattern')
+            text = why['reason']
+        else:
+            text = why
+        if not (isinstance(text, str) and text.strip()):
+            raise LedgerError(f'exclusions.json {label}: no reason')
+        if label in mapping:
+            raise LedgerError(f'exclusions.json {label}: also mapped')
+        (known_gap if isinstance(why, dict) else plain)[label] = why
+    return plain, known_gap
+
+
 def parity_class(e):
     marks = e.get('parity', {})
     if 'gap' in marks:
@@ -380,11 +409,7 @@ def chapter():
     cited = {t for e in mapping.values() for t in e['theorems']}
     cited |= {t for e in sites_doc['sites'].values() for t in e.get('theorems', []) if isinstance(t, str)}
     L.unresolved |= {t for t in cited if not L.exists(t)}
-    for label, why in excl.items():
-        if not (isinstance(why, str) and why.strip()):
-            raise LedgerError(f'exclusions.json {label}: no reason')
-        if label in mapping:
-            raise LedgerError(f'exclusions.json {label}: also mapped')
+    plain_excl, known_gap = exclusion_classes(excl, mapping)
     scope = sites_doc['files']
     for key, e in scope.items():
         if e.get('scope') not in ('rules', 'sites', 'out'):
@@ -480,7 +505,7 @@ def chapter():
         kernel=rules['constants'], read=man['constants'], conformance=conf['constants'],
         conformance_covered=conf['ctors'] - awaiting_ctors, awaiting_conformance=awaiting_ctors,
         parity_equal=len(labels['parity-equal']), awaiting=len(labels['awaiting-replay']),
-        gap=len(labels['gap']), assumptions=len(assumptions), excluded_labels=len(excl),
+        gap=len(labels['gap']), assumptions=len(assumptions), excluded_labels=len(plain_excl), known_gap_labels=len(known_gap),
         site_mapped=len(sites['mapped']),
         site_mapped_gap=sum(1 for k in sites['mapped'] if sitegap.has(sites_doc['sites'][k])),
         site_obligation=len(sites['obligation']),
@@ -592,6 +617,10 @@ classifies and lists rewrite labels that no entry maps.
         ['refuted site', plural(counts["site_refuted"], 'site'),
          'a Lean control shows the C++ changes the verdict',
          'not trusted: the C++ is known wrong here'],
+        ['known gap, no Lean model', plural(counts["known_gap_labels"], 'label'),
+         'none: a C++ rewrite with no Lean model; its reason names the gap and the C++ argument '
+         'for the step',
+         'the step is wrong; nothing here would notice'],
         ['excluded', f'{counts["excluded_labels"]} labels, {counts["site_excluded"]} sites',
          'a reason why the name or decision does not touch the query',
          'an excluded name that does rewrite'],
@@ -820,6 +849,18 @@ trusted here.
               thm_cell(sd[k].get('theorems', []))] for k in sites['refuted']]))
 
     w(f'''
+# Known gaps: rewrites with no Lean model
+
+A known-gap label names a C++ rewrite or decision that seam-lean does not
+model: no theorem states it, and a mapped row whose firing takes the step
+takes its result as a hypothesis. Each entry says what the step does, what
+the C++ offers for it, and which model is missing
+(`validation/closure/exclusions.json`, class `known-gap`).
+
+''')
+    w(table(['Label', 'Reason', 'Gap'],
+            [[code(l), esc(known_gap[l]['reason']), esc(known_gap[l]['gap'])] for l in sorted(known_gap)]))
+    w(f'''
 # Excluded and out of scope
 
 An excluded label names a counter, census line or diagnostic that rewrites
@@ -830,7 +871,7 @@ reason, and the trust rests on that reason being right.
 ## Excluded labels
 
 ''')
-    w(table(['Label', 'Reason'], [[code(l), esc(excl[l])] for l in sorted(excl)]))
+    w(table(['Label', 'Reason'], [[code(l), esc(plain_excl[l])] for l in sorted(plain_excl)]))
     w('\n## Excluded sites\n\n')
     w(table(['Site', 'Reason'], [[site_name(k), esc(sd[k]['excluded'])] for k in sites['excluded']]))
     w(f'\n## Out-of-scope files\n\n{counts["out_files"]} entries; a glob covers several files.\n\n')

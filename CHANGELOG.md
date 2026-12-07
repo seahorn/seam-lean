@@ -1,6 +1,50 @@
 # Changelog
 
-## Unreleased
+## 0.9.0
+
+- The model is pinned to sea-mlir v0.9.0 (23fcb30b), which moves LLVM to
+  3ef8b8cd3ba3 and z3 to 5.5.0 and changes no rule code. The committed
+  evidence (pointer suite, solver lanes, Replay A) is recorded again at
+  this pin, with the same counts as at 0.8.0. The theorem-map counts are
+  unchanged: 216 labels (137 parity-equal, 51 awaiting replay, 28 with a
+  gap), 57 excluded and 15 known gaps.
+
+## 0.8.0
+
+- The model is pinned to sea-mlir v0.8.0 (282d7a07). The committed
+  conformance evidence (pointer suite, solver lanes, Replay A) is recorded
+  again at this pin. The firing, label, premise and control counts are
+  the same as at v0.7.1. One firing no longer lists `bv.ac.mul` among its
+  rules, so that label's count drops from 96 to 92 in the default lanes
+  and from 64 to 61 in the stride lanes; the firing's terms are unchanged.
+- `add.cancel-neg` (a summand and its negation `0 - x` drop from a flat
+  sum; `Target.addList_cancel_neg`) and `ptrindex.cancel-neg` (an index
+  pair of the same stride whose scales are `x` and `0 - x` drops;
+  `IndexNormalization.index_cancel_neg` and `index_cancel_neg_rev`) are
+  proved. The scalar step creates a provenance reading, a known gap with
+  its control; the stride condition has its control
+  `cancelNeg_stride_needed`.
+- The pair-keyed shadow rules (`shadow.key-apart`, `shadow.key-eq`,
+  `shadow.key-in`, `shadow.key-in-low`, `shadow.key-in-residue`,
+  `shadow.key-copy`, `shadow.key-index`) are known gaps, a new class of
+  `exclusions.json` that the trust ledger counts on its own: rewrites with
+  no Lean model. seam-lean has no pair-keyed shadow model; it is planned
+  together with the exporter's shadow nodes. `vc.box-set`, an error that
+  stops the run, is excluded.
+- The rules of the SeaM term `mgen`, which sea-vc `--seam` builds for a
+  `sea.box.set` since sea-mlir #225 (`row.mgen-hit`, `row.mgen-skip`,
+  `row.mgen-skip-unaligned`, `row.mgen`, `row.mgen-split`,
+  `mem.gen-const`, and the decisions `mem.gen-aligned-shape` and
+  `mem.gen-unaligned`), are known gaps: seam-lean has no model of `mgen`,
+  and sea-seam-export refuses it. `mgen.t.`, the name of the term's index
+  constant, is excluded.
+- The four `vc.ackermann-*-pairs` labels are mapped, awaiting replay.
+- The theorem map covers 216 C++ rewrite labels: 137 judged equal to the
+  C++ firing condition, 51 awaiting replay of the real rule, 28 with a
+  known gap; 57 labels are excluded (they rewrite nothing) and 15 are
+  known gaps with no Lean model.
+- `just` recipes that take arguments pass each one through quoted, so an
+  argument with spaces or parentheses (a Replay A `--note`, say) survives.
 
 ## 0.7.1
 

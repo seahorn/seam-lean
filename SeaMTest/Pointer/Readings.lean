@@ -19,7 +19,8 @@ access set.
   the program's `ite(c, p, q) + 4` has no view (`p` and `q` point into two
   objects, so the ite has none), each leaf of the result has one.
 * (iii) A scalar rewrite turns a term with no view into a sum with one: a
-  cancellation removes a base mention (`sub.same-base`, `sub.self`):
+  cancellation removes a base mention (`sub.same-base`, `sub.self`,
+  `add.cancel-neg`):
   `a + (b - a)` has no view, `b` has; `sub.const` turns `a - 4` into
   `a + (-4)`.
 * (iv) `ptr.load-resolve` replaces a loaded pointer by the stored one: a
@@ -86,6 +87,19 @@ theorem base_cancel_creates :
   refine ⟨fun ρ => by simp only [Term.eval, addr_fromRaw]; bv_omega, ?_⟩
   apply not_provReading_of_creates (ρ := vEnv) trivial
   · simpa [sel] using two_bases_no_view
+  · simp [sel, view, vb, vB]
+
+/-- (iii) `add.cancel-neg`: `b + (a + (0 - a))` is `b`, and dropping `a` and
+`0 - a` creates the view of `b`. -/
+theorem cancelNeg_creates :
+    (∀ ρ, ((vb : Term 8 .ptr).eval ρ).addr =
+      ((.fromInt (.add (.addr vb) (.add (.addr va) (.sub (.bv 0) (.addr va)))) : Term 8 .ptr).eval
+        ρ).addr) ∧
+      ¬ ProvReading vB (fun _ => True)
+        (.fromInt (.add (.addr vb) (.add (.addr va) (.sub (.bv 0) (.addr va))))) vb := by
+  refine ⟨fun ρ => by simp only [Term.eval, addr_fromRaw]; bv_omega, ?_⟩
+  apply not_provReading_of_creates (ρ := vEnv) trivial
+  · simp [sel, view, va, vb, vB, mentionsBase]
   · simp [sel, view, vb, vB]
 
 /-- (iii) `sub.const`: `a - 4` has no view (a view reads sums only), `a + (-4)`

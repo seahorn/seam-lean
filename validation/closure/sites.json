@@ -64,6 +64,11 @@
     "lib/Transforms/Lcssa.cpp": {"scope": "sites"},
     "lib/Transforms/Unroll.cpp": {"scope": "sites"},
     "tools/sea-vc/CutCheck.h": {"scope": "sites"},
+    "lib/Dialect/Sea/ShadowMemory.cpp": {"scope": "sites"},
+    "lib/Transforms/LowerShadow.cpp": {"scope": "sites"},
+    "lib/Transforms/ExpandBoxSet.cpp": {"scope": "sites"},
+    "lib/Transforms/InlineLoops.cpp": {"scope": "sites"},
+    "lib/Transforms/SummarizeLoops.cpp": {"scope": "sites"},
 
     "include/sea/Dialect/Sea/*.td": {"scope": "out", "reason": "TableGen op/type declarations; the folders and patterns they declare live in SeaOps.cpp (sites)"},
     "include/sea/Dialect/Sea/*.h": {"scope": "out", "reason": "dialect declarations and attribute names"},
@@ -113,6 +118,7 @@
     "include/sea/Interp/*": {"scope": "out", "reason": "interpreter / fuzzer (reference executions)"},
     "include/sea/Reduce/*": {"scope": "out", "reason": "test-case reducer"},
     "include/sea/Support/*": {"scope": "out", "reason": "logging, stats, diagnostics, timers"},
+    "include/sea/Support/UnionFind.h": {"scope": "out", "reason": "a union-find structure; the classes it computes are decided by its users: ShadowMemory.cpp::MemoryRoles::MemoryRoles (site), LowerTracking, LowerFatPointers and WidenMemory"},
     "include/sea/Analysis/Wto.h": {"scope": "out", "reason": "weak topological order of a CFG region (loop structure for a future unroller); read-only, no decision on VC terms or memory"},
     "lib/Analysis/Wto.cpp": {"scope": "out", "reason": "weak topological order of a CFG region (loop structure for a future unroller); read-only, no decision on VC terms or memory"},
     "include/sea/Transforms/Passes.h": {"scope": "out", "reason": "pass declarations and attribute names"},
@@ -144,7 +150,12 @@
     "lib/Transforms/Passes.cpp": {"scope": "out", "reason": "pipeline assembly; each pass is its own entry"},
     "lib/Transforms/PrintRefs.cpp": {"scope": "out", "reason": "print ops weak <-> strong; prints do not change the assertion"},
     "lib/Transforms/TestInsertPrints.cpp": {"scope": "out", "reason": "test-only pass"},
-    "lib/Transforms/PrintWto.cpp": {"scope": "out", "reason": "sea-print-wto: prints each program's weak topological order on stderr; read-only, the module is unchanged"},
+    "lib/Transforms/DumpLoopsWto.cpp": {"scope": "out", "reason": "sea-dump-loops{format=wto}: prints each program's weak topological order (and with edges=true what each CFG edge does to its components) on stderr; read-only, the module is unchanged (a program with a sea.loop is read on an inlined clone)"},
+    "lib/Transforms/LiftLoops.cpp": {"scope": "out", "reason": "not in sea-vc's pipeline (sea-opt only): sea-lift-loops turns CFG loops into sea.loop, the inverse of sea-inline-loops (InlineLoops.cpp::InlineLoopsPass, site), which sea-vc runs before the VC"},
+    "lib/Transforms/VerifyShadow.cpp": {"scope": "out", "reason": "sea-verify-shadow: the program unchanged, or refused (shadow.mixed-chain, shadow.memmove-mixed, shadow.pointer-cell, box-set.stride-layout); the refusals are verifyShadowMemories in ShadowMemory.cpp, which the interpreter runs too, and the roles it reads are the site ShadowMemory.cpp::MemoryRoles::MemoryRoles"},
+    "include/sea/Transforms/InlineLoops.h": {"scope": "out", "reason": "declarations of sea-inline-loops and sea-refuse-loops (InlineLoops.cpp, site)"},
+    "include/sea/Transforms/LiftLoops.h": {"scope": "out", "reason": "declarations of sea-lift-loops (LiftLoops.cpp)"},
+    "include/sea/Transforms/SummarizeLoops.h": {"scope": "out", "reason": "declarations of sea-summarize-loops and its counts (SummarizeLoops.cpp, site)"},
     "lib/Transforms/Canonicalize.cpp": {"scope": "out", "reason": "sea-canonicalize: upstream canonicalize with its default options (the folders and patterns of the loaded dialects; sea's are SeaOps.cpp, sites) inside a BlockOrderScope, which only lets mayBeClobberedBefore (site) answer its reachability question by a cached block order; the same rewrites"},
     "lib/Dialect/Sea/BlockOrder.cpp": {"scope": "out", "reason": "block reachability for the no-clobber guard of the load folds (a topological order of a loop-free region, cached in a BlockOrderScope and invalidated on IR changes; else the backward walk); it answers the question of SeaOps.cpp::mayBeClobberedBefore, a site excluded because it only refuses folds"},
     "lib/Transforms/UnrollLoops.cpp": {"scope": "out", "reason": "the loops file (sea-dump-loops, --unroll-loops-out: a report of each program's loops) and the per-loop bounds read from it (--unroll-bounds); the bounds are handed to sea-unroll (Unroll.cpp, site), no decision on VC terms or memory"},
@@ -174,7 +185,7 @@
     },
     "lib/VC/OpSem.cpp::SeaOpSem::exec": {
       "anchor": "LogicalResult SeaOpSem::exec(Block &b, OpSemContext &ctx) {",
-      "decides": "the VC meaning of every sea op (loads/stores to select/store or wselect/wstore, icmp, i1 as bv1 via toBool/fromBool, segments to the layout facts, intrinsics, pointer ops); every input symbol (sea.nondet, sea.mem.nondet, the fresh array of sea.memhavoc) is named by its site and context (nondetName, nd.<site>[.<ctx>...]), distinct for distinct (site, context) pairs (sea-mlir 82b3982)"
+      "decides": "the VC meaning of every sea op (loads/stores to select/store or wselect/wstore, icmp, i1 as bv1 via toBool/fromBool, segments to the layout facts, intrinsics, pointer ops); every input symbol (sea.nondet, sea.mem.nondet, the fresh array of sea.memhavoc) is named by its site and context (nondetName, nd.<site>[.<ctx>...]), distinct for distinct (site, context) pairs (sea-mlir 82b3982); since sea-mlir ad732ed sea.shadow.key is concat(ADDR(base), offset) (the base observed, no escape) and sea.box.set reaches the VC only under --mem=lambda (execBoxSet: a lambda over the body; else the error vc.box-set); since sea-mlir 067e18ac also under --seam, as one mgen term (execGenTerm: a data memory's run is an A-INB range of n units, a shadow memory's no access; a data memory mgen does not take is the error vc.box-set), whose rules (row.mgen*, mem.gen-const) are known gaps"
     },
     "lib/VC/OpSem.cpp::SeaOpSem::execRangeOp": {
       "anchor": "LogicalResult SeaOpSem::execRangeOp(Operation &op, OpSemContext &ctx) {",
@@ -297,7 +308,7 @@
     },
     "include/sea/Transforms/WidthDomain.h::inWideByteDomain": {
       "anchor": "inline bool inWideByteDomain(MemType memTy, unsigned bits) {",
-      "decides": "a wide byte-memory access stays one width term iff 0 < bytes <= 2^n (shared by sea-split-wide-access{keep-byte-wide} and the VC entry)",
+      "decides": "a wide byte-memory access stays one width term iff 0 < bytes <= 2^n (shared by sea-split-wide-access{keep-byte-wide} and the VC entry); since sea-mlir 067e18ac never on a memory with a `!sea.key` index (WidthDomain.h:31), whose access is split",
       "theorems": ["SeaM.Expr.eval_byteInFixed", "SeaM.read_write_hit"],
       "obligation": "The Lean width domain admits bytes <= 2^n including the full circle (byteInFixed)."
     },
@@ -346,7 +357,7 @@
     },
     "lib/Transforms/ApplyTracking.cpp::ApplyTrackingPass": {
       "anchor": "class ApplyTrackingPass",
-      "decides": "sets `tracked` on each update by its closest dominating tracking marker and erases the markers"
+      "decides": "sets `tracked` on each update by its closest dominating tracking marker and erases the markers (since sea-mlir ad732ed sea.box.set too)"
     },
     "lib/Transforms/LowerBoxAll.cpp::LowerBoxAllPass": {
       "anchor": "class LowerBoxAllPass",
@@ -358,13 +369,13 @@
     },
     "lib/Transforms/DropFreshMemHavoc.cpp::DropFreshMemHavocPass": {
       "anchor": "class DropFreshMemHavocPass",
-      "decides": "drops a memhavoc of an object whose chain back to sea.mem.nondet passes no update of it and no read of a version before it may read it (DropFreshMemHavoc.cpp:473-546); keeps a memhavoc whose block can reach itself, and under --memhavoc-null=error one whose pointer may be null; reports A-SEP reliance when any access precedes the drop or the range is not provably in its object",
+      "decides": "drops a memhavoc of an object whose chain back to sea.mem.nondet passes no update of it and no read of a version before it may read it (DropFreshMemHavoc.cpp:473-546); keeps a memhavoc whose block can reach itself, and under --memhavoc-null=error one whose pointer may be null; reports A-SEP reliance when any access precedes the drop or the range is not provably in its object. Since sea-mlir ad732ed a memhavoc of a shadow memory is never dropped (null is a key there), and a sea.box.set counts as an update.",
       "theorems": ["SeaM.Passes.drop_havoc_iff", "SeaM.Passes.fixDrop_sound", "SeaM.Passes.abDrop_sound", "SeaM.Passes.abDropAux_fix"],
       "obligation": "Straight-line code only: abDrop models the pass on a straight-line program with every object allocated before it and every pointer of known provenance; it drops what fixDrop drops and counts at least as much (abDropAux_fix), so abDrop_sound follows from fixDrop_sound. Not modelled: allocations inside the program (HappensBefore), branches, joins and block arguments, the coarse walk of priorAccesses, pointers of unknown allocation (the pass keeps the havoc or treats the read as reading the object), sea.mem.const roots (kept) and the null modes (noop: a maybe-null drop is counted with the null guards, an open semantics decision; error: kept), memset, memmove and mem.fill (as updates, and a memmove source as a read); accesses wider than one byte (Stmt has one-byte load and store); reset-modified, is-modified and print ops; a pointer through a select over several allocations (Ptr has one provenance). Loops: a havoc whose block can reach itself is kept (:497), so a dropped havoc runs at most once per execution, the one-site premise of drop_havoc_iff. At sea-mlir 5d4c546 the pass was refuted (SeaMTest.Passes.DropFreshMemHavoc: doubleHavoc_*, a read between two havocs of one object; xprov_*, A-SEP broken and not reported); at 19a433a it keeps doubleHavoc's second havoc and reports xprov (doubleHavoc_ab, xprov_ab)."
     },
     "lib/Transforms/GuardNullMemHavoc.cpp::GuardNullMemHavocPass": {
       "anchor": "class GuardNullMemHavocPass",
-      "decides": "a memhavoc whose pointer may be null runs only when it is not null",
+      "decides": "a memhavoc whose pointer may be null runs only when it is not null (since sea-mlir ad732ed not for a shadow memory, where null is a key)",
       "theorems": ["SeaM.Passes.guardNull_eq"]
     },
     "lib/Transforms/LowerTracking.cpp::LowerTrackingPass": {
@@ -381,7 +392,7 @@
     },
     "lib/Transforms/PlaceStatic.cpp::PlaceStaticPass": {
       "anchor": "class PlaceStaticPass",
-      "decides": "places every object at a constant address (segments; null at 0, size-0 objects one unit; a redzone of --place-redzone units, at least 1, after every object, so that an address in an object or one past its end is in no other object; by default each object but null owns a power-of-two slot aligned to its size, --place-slots=aligned, else every object at its own align, warning place.slots-fallback); an allocation of non-constant size gets max-symbolic-size units and, by --symbolic-size, an assume that the size fits (counted on the program where it is made: assume.symbolic-size-bound), a premise assert (sea.premise; its failure is premise.failed, main[premise-failed]) or an error; objects are named by their site and context (<kind>.<siteKey>, so unrolled copies of an allocation are distinct objects) and an allocation inside a loop is refused (place.alloc-in-loop)"
+      "decides": "places every object at a constant address (segments; null at 0, size-0 objects one unit; a redzone of --place-redzone units, at least 1, after every object, so that an address in an object or one past its end is in no other object; by default each object but null owns a power-of-two slot aligned to its size, --place-slots=aligned, else every object at its own align, warning place.slots-fallback); an allocation of non-constant size gets max-symbolic-size units and, by --symbolic-size, an assume that the size fits (counted on the program where it is made: assume.symbolic-size-bound), a premise assert (sea.premise; its failure is premise.failed, main[premise-failed]) or an error; objects are named by their site and context (<kind>.<siteKey>, so unrolled copies of an allocation are distinct objects) and an allocation inside a loop is refused (place.alloc-in-loop). Since sea-mlir ad732ed a pointer-indexed shadow memory that sea-lower-shadow did not mark of the per-object form is refused (place.shadow-unlowered), and the seahorn layout refuses a stack object past its stack window (place.out-of-space)."
     },
     "lib/Transforms/CheckAlign.cpp::CheckAlignPass": {
       "anchor": "class CheckAlignPass",
@@ -391,7 +402,7 @@
     },
     "lib/Transforms/CheckPtrIndex.cpp::CheckPtrIndexPass": {
       "anchor": "class CheckPtrIndexPass",
-      "decides": "the GEP-promise discharge job: before every load / store / memset / memmove (destination and source) / mem.fill asserts, for each flagged ptr.index on the address's def chain (the GEP, its base, a ptr.add / addr.add base, both operands of a sea.select), guard -> P1-P3 of that GEP (signed for inbounds/nusw, unsigned for nuw, both if both), the guard the conjunction of the enclosing select conditions (CheckPtrIndex.cpp:107-152, 154-231); the walk stops at a block argument (warning check-ptr-index.phi), at any other op it does not follow (a load, addr.from_bits, ...: warning check-ptr-index.not-followed; silent at sea-mlir 5d4c546), and silently at a fresh object, null or a nondeterministic pointer; drops the program's own asserts (not the premise asserts, sea.premise, which nothing assumes)",
+      "decides": "the GEP-promise discharge job: before every load / store / memset / memmove (destination and source) / mem.fill asserts, for each flagged ptr.index on the address's def chain (the GEP, its base, a ptr.add / addr.add base, both operands of a sea.select), guard -> P1-P3 of that GEP (signed for inbounds/nusw, unsigned for nuw, both if both), the guard the conjunction of the enclosing select conditions (CheckPtrIndex.cpp:107-152, 154-231); the walk stops at a block argument (warning check-ptr-index.phi), at any other op it does not follow (a load, addr.from_bits, ...: warning check-ptr-index.not-followed; silent at sea-mlir 5d4c546), and silently at a fresh object, null or a nondeterministic pointer; drops the program's own asserts (not the premise asserts, sea.premise, which nothing assumes). Since sea-mlir ad732ed also before a sea.box.set (its address).",
       "theorems": ["SeaM.Pointer.CheckPtrIndexExamples.discharged_iff_consumed", "SeaM.Pointer.Term.smap_stride_skip_promised"],
       "refuted": "SeaM.Pointer.CheckPtrIndexExamples.blockArg_then_stride_wrong and viaMemory_then_stride_wrong: the consumer (accessPtrIndexPremise, SeaMRules.hh:1052-1084, R-STRIDE :996-1041) uses the promise of every flagged leaf of the read's address term under its ite guards; a GEP reaching the access through a block argument or through memory (store + load, addr.to_bits / addr.from_bits) is such a leaf but gets no assertion (at 19a433a a warning names the def where the walk stops), so the job answers unsat while sea-vc --seam --seam-stride gives a wrong unsat. On the chains the walk follows the assertion equals the consumed premise guard for guard (discharged_iff_consumed); the per-node formula (CheckPtrIndex.cpp:154-215) matches op::ptr::promise and IndexPromise (both flags: the VC keeps nusw, the job asserts both: stronger)."
     },
@@ -418,7 +429,7 @@
     },
     "lib/Transforms/ExpandMemFill.cpp::ExpandMemFillPass": {
       "anchor": "class ExpandMemFillPass",
-      "decides": "sea.mem.fill to one store per cell, in order, at addr + k * c (k = 0 .. N-1, the first at addr itself), after sea-widen-memory (the memory's cell type); with keep-bytes (sea-vc --seam) the fills of byte memories stay (the mfill term), the others (word layouts, keyed) are expanded; counters vc.expand-mem-fill",
+      "decides": "sea.mem.fill to one store per cell, in order, at addr + k * c (k = 0 .. N-1, the first at addr itself), after sea-widen-memory (the memory's cell type); with keep-bytes (sea-vc --seam) the fills of byte memories stay (the mfill term), the others (word layouts, keyed) are expanded; counters vc.expand-mem-fill; since sea-mlir 067e18ac an expansion of more than 2^16 cells is refused (error vc.mem-fill-large, the run stops) and one of more than 1024 cells warns (vc.mem-fill-expanded-large), a kept fill has no bound",
       "theorems": ["SeaM.rangeFill_eq_fillStores", "SeaM.fillStores_eq_rangeFill"],
       "obligation": "Byte memories: the in-order byte stores from addr are fillStores m d 0 data (byte i at d + i) and equal rangeFill (rangeFill_eq_fillStores, data.length <= 2^n; the op verifier gives N * c < 2^w). Not modelled: word layouts (the data packed into k-byte words by sea-widen-memory, one k-byte store per word), keyed memories and memories whose cells are not i8 (expanded-other); under --seam (keep-bytes) the pass expands only these."
     },
@@ -521,7 +532,7 @@
     },
     "lib/Transforms/CheckInb.cpp::CheckInbPass": {
       "anchor": "class CheckInbPass",
-      "decides": "the A-INB discharge job's instrumentation (sea-vc --check-inb): before every load / store / memset / memhavoc / memmove (destination and source) / mem.fill (its data's cells) of an abstract program, asserts that the span lies in its pointer's object (sea.ptr.dereferenceable: not null, off <=u size, n <=u size - off; a symbolic length n gets n == 0 || deref; under memhavoc-null-noop a memhavoc whose pointer may be null also passes for null); a pointer made by ptr.from_int, ptr.null, func_addr or ptr.nondet has an object of size 0; tier (a) drops a check proved with constants; drops the program's asserts but the premise asserts. Not modelled: the instrumentation and its static discharge (SeaM.Premises.AInb states the premise the job checks)."
+      "decides": "the A-INB discharge job's instrumentation (sea-vc --check-inb): before every load / store / memset / memhavoc / memmove (destination and source) / mem.fill (its data's cells) of an abstract program, asserts that the span lies in its pointer's object (sea.ptr.dereferenceable: not null, off <=u size, n <=u size - off; a symbolic length n gets n == 0 || deref; under memhavoc-null-noop a memhavoc whose pointer may be null also passes for null); a pointer made by ptr.from_int, ptr.null, func_addr or ptr.nondet has an object of size 0; tier (a) drops a check proved with constants; drops the program's asserts but the premise asserts. Not modelled: the instrumentation and its static discharge (SeaM.Premises.AInb states the premise the job checks). Since sea-mlir ad732ed an access of a shadow memory (its class a shadow chain, the site ShadowMemory.cpp::MemoryRoles::MemoryRoles) gets no check, a memmove is checked per side, and a sea.box.set of a data memory (stride 1) asserts n == 0 or deref(p, n) for its run."
     },
     "lib/Transforms/SplitAsserts.cpp::SplitAssertsPass": {
       "anchor": "class SplitAssertsPass",
@@ -533,7 +544,7 @@
     },
     "lib/Transforms/Unroll.cpp::UnrollPass": {
       "anchor": "class UnrollPass : public PassWrapper<UnrollPass, OperationPass<ProgramOp>> {",
-      "decides": "sea-unroll{bound=k} (sea-vc --lower --unroll=k, per-loop bounds --unroll-at / --unroll-bounds): copies each loop's blocks per context up to k head executions; a copied site op keeps its site and gets the context (ctx [i, j]); a feedback edge past the bound goes to a cut block ending in sea.unreachable, so the program's answer holds for executions within the bound only, the assumption unroll-bound (assume.unroll-bound, and under= of check-inb), unless the cut check discharges it (CutCheck.h::run). An irreducible CFG is refused. Not modelled: an MLIR pass and its bounded-execution argument."
+      "decides": "sea-unroll{bound=k} (sea-vc --lower --unroll=k, per-loop bounds --unroll-at / --unroll-bounds): copies each loop's blocks per context up to k head executions; a copied site op keeps its site and gets the context (ctx [i, j]); a feedback edge past the bound goes to a cut block ending in sea.unreachable, so the program's answer holds for executions within the bound only, the assumption unroll-bound (assume.unroll-bound, and under= of check-inb), unless the cut check discharges it (CutCheck.h::run). An irreducible CFG is refused. Not modelled: an MLIR pass and its bounded-execution argument. Since sea-mlir ad732ed a sea.loop is refused (unroll.loop-op: sea-inline-loops first), and a site that already has a context outside every loop or in an unreachable block (a summarized sea.loop's iteration at [*]) is accepted and never copied; a copy prefixes the contexts of the sites it holds (extendSiteContexts)."
     },
     "lib/Transforms/Unroll.cpp::makeCutQuery": {
       "anchor": "FailureOr<SmallVector<UnrollCut>> makeCutQuery(ProgramOp program) {",
@@ -549,7 +560,7 @@
     },
     "tools/sea-vc/CheckInbJob.h::runJob[discharges]": {
       "anchor": "what = \"a-inb a-sep a-null\";",
-      "decides": "what an unsat --check-inb answer discharges (check-inb.discharges): A-INB, A-SEP and A-NULL, and A-NOWRAP only when the largest placed object has fewer than 2^(w-1) units (else warning check-inb.nowrap-not-implied); under= lists the parts' named assumptions in effect but the discharged ones, placement's *-assume warnings, and the job's own: addr0-is-null, memhavoc-null-noop, symbolic-size-bound, ptrint-provenance, ptr-meta-intact, ptr-int-copy-inb, and unroll-bound on an unrolled program with cuts (sea-vc --unroll: the checks hold within the bound only)",
+      "decides": "what an unsat --check-inb answer discharges (check-inb.discharges): A-INB, A-SEP and A-NULL, and A-NOWRAP only when the largest placed object has fewer than 2^(w-1) units (else warning check-inb.nowrap-not-implied); under= lists the parts' named assumptions in effect but the discharged ones, placement's *-assume warnings, and the job's own: addr0-is-null, memhavoc-null-noop, symbolic-size-bound, ptrint-provenance, ptr-meta-intact, ptr-int-copy-inb, and unroll-bound on an unrolled program with cuts (sea-vc --unroll: the checks hold within the bound only); since sea-mlir ad732ed, with --unroll-check-cuts the job runs the cut check (CutCheck.h::run) on the instrumented program after an unsat of every part: unroll-bound stays in under= unless no cut is reachable, and under= then adds the cut query's assumptions in effect",
       "theorems": ["SeaM.Premises.ANull_of_AInb", "SeaM.Premises.ASep_of_AInb", "SeaM.Premises.ANoWrap_of_AInb_small", "SeaM.PremisesExamples.f2_not_ANoWrap", "SeaM.PremisesExamples.hdr_not_ANoWrap"],
       "obligation": "Each listed premise follows from A-INB (SeaM.Premises.AInb) over the execution's accesses, each labelled with its pointer's run-time (metadata) object, the object CheckInbPass checks it against: A-NULL with no side condition (ANull_of_AInb); A-SEP when the used objects are disjoint and fit (ASep_of_AInb, UsedDisjoint); A-NOWRAP under the job's size test, every placed segment below 2^(w-1) units (CheckInbJob.h:532-542, :631, :829-831 at sea-mlir 82b3982), with fitting objects and the integer offset of each access equal to the header's signed reading of addr - base (ANoWrap_of_AInb_small). Controls: f2_not_ANoWrap (object of 2^(w-1) units or more) and hdr_not_ANoWrap (integer offset not the header reading). Remaining C++ obligations, not proved: the CheckInb instrumentation (lib/Transforms/CheckInb.cpp::CheckInbPass, an MLIR pass) asserts A-INB for every access, with its offset and size companions the access's offset in and the size of the object of its provenance, and the split (SplitAssertsPass) and job verdict (runJob[verdict]) are sound; placement (PlaceStaticPass) gives disjoint, fitting objects. ANoWrap_of_AInb_small takes the header's reading of each access's integer offset as a hypothesis. The C++ consumers do not need more: R-STRIDE takes K != 0 only in the window b + size - 2^w <= K <= b (SeaMRules.hh:1030-1037, :1080-1084), where A-INB of the read and P3 of its node put b + O + K in [b, b + size); the Ackermann stride's K != 0 only weakens unsat answers, and sat answers are replayed (docs/design/PtrIndex.md section 0b). Not proved in Lean: that hypothesis for the stride accesses. cx_header fails A-INB (cx_not_AInb), so no unsat job covers it. Remaining: the premises a --seam decision reads are over the accesses labelled with view bases, which agree with these under view-provenance: at sea-mlir 59f16cb a decision reads a view base only when it is the pointer's metadata provenance (Rules::view, provAgrees, armInbGap, the ite.same guard), and a pointer rebuilt from loaded bytes (ptr.load-resolve) has the loaded pointer's metadata object under ptr-meta-intact or ptr-int-copy-inb, which under= names (CheckInbJob.h:806-820 at 82b3982, read from the lowering's counters, :556; PtrMetaCounts, include/sea/Transforms/Passes.h:354-389), or, with neither named under --ptr-meta-addr=off, under the lowering's zero-root syntactic condition (metaIntactBySyntax, reported as check-inb.ptr-meta intact=syntax, CheckInbJob.h:730-745 at 82b3982). under= also names ptrint-provenance when --ptr-int-idiom rewrote an idiom (:802-805), an assumption on the input program that the Lean model does not state (it starts from the rewritten program)."
     },
@@ -565,7 +576,7 @@
       "anchor": "kRetryExactCompanion",
       "decides": "--ptr-companion=assume: a sat answer under A-PTRINT reruns with exact companions",
       "theorems": ["SeaM.Pointer.CompanionExpr.modes_agree_iff_guard"],
-      "obligation": "The rerun is what makes sat exact; unsat under assume mode rests on A-PTRINT."
+      "obligation": "The rerun is what makes sat exact; unsat under assume mode rests on A-PTRINT. Rechecked at sea-mlir 067e18ac: the companion steps through a sea.box.set and a sea.mem.fill as through a memset and keeps the cells (companionOf, OpSem.cpp:1821-1878; both write integers only, so a cell they overwrote fails the guard); modes_agree_iff_guard holds for every companion memory (KeyedExpr), so the rerun argument is unchanged."
     },
     "tools/sea-vc/sea-vc.cpp::main[out-of-object-fallback]": {
       "anchor": "kRetryWithoutPremises",
@@ -592,6 +603,26 @@
       "anchor": "relaxOut = expr::runAckRelax(",
       "decides": "sea-vc --ack-relax: the lazy Ackermann constraint loop (AckRelax.hh)",
       "excluded": "non-default diagnosis mode"
+    },
+    "lib/Dialect/Sea/ShadowMemory.cpp::MemoryRoles::MemoryRoles": {
+      "anchor": "MemoryRoles::MemoryRoles(Operation *root) {",
+      "decides": "which memory values are shadow memories (docs/design/ShadowMemories.md at sea-mlir ad732ed): the memory values joined through updates (store, memset, memmove, memhavoc, mem.fill, box.set, reset_modified), branch and loop arguments form classes (union-find); a class whose root is a `sea.mem.const ... shadow` is Shadow, Mixed if a data root joins it (refused, shadow.mixed-chain, verifyShadowMemories), else Data. A shadow class's accesses state no memory-safety condition and are decided by the premise-free rules and the shadow rules only (OpSem.cpp; SeaMRules.hh shadowMemory), and pairFormAccesses picks the pointer-indexed shadow classes sea-lower-shadow gives pair keys. Not modelled: the role analysis; the Lean model has shadow accesses on a byte memory keyed by object identity only (shadow.access, shadow.distinct-base), and seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes."
+    },
+    "lib/Transforms/LowerShadow.cpp::LowerShadowPass": {
+      "anchor": "class LowerShadowPass",
+      "decides": "sea-lower-shadow (abstract programs, in the VC lowering before sea-lower-tracking and sea-lower-fat-pointers): a pointer-indexed shadow class whose accesses are not all single-cell loads or stores at a sea.ptr.base (pairFormAccesses) becomes !sea.mem<!sea.key<w>, C, L>; each access's pointer p (load, store, memset, memmove both sides, memhavoc, mem.fill, box.set, strong print.mem) becomes the pair key sea.shadow.key(ptr.base p, zext(ptr.diff p, ptr.base p)) of 2w + 1 bits, and each range length is zero-extended to 2w + 1 bits; the other classes keep their pointer keys (kShadowPerObjectAttr, placed per object). Refusals: shadow.key-from-int, shadow.tracked. Not modelled: seam-lean has no pair-keyed shadow model; it is planned together with the exporter's shadow nodes; the SeaM rules that read pair keys are known-gap labels (shadow.key-apart, shadow.key-eq, shadow.key-in, shadow.key-in-low, shadow.key-in-residue, shadow.key-copy, shadow.key-index; exclusions.json)."
+    },
+    "lib/Transforms/ExpandBoxSet.cpp::ExpandBoxSetPass": {
+      "anchor": "class ExpandBoxSetPass",
+      "decides": "sea-expand-box-set (in the VC lowering after sccp; docs/design/BoxSet.md): a sea.box.set of constant count n becomes one store per written cell in order, the body cloned at t = 0 .. min(n, 2^(w-a)) - 1 (the clamp: cells with stride * t < 2^w; utils/derive-box-set.py, \"expand\"), its yield stored at addr + stride * t (offsetIndex; a shadow key steps its offset), tracked as the op; n = 0 gives the memory operand. A count that is not a constant is an error (vc.box-set-symbolic), as is one above max-cells (vc.box-set-large); with keep (sea-vc --mem=lambda) every box.set stays for the lambda encoding (OpSem.cpp execBoxSet; vc.box-set outside lambda mode). Since sea-mlir 067e18ac, with keep-seam (sea-vc --seam; symbolic: a symbolic count only, all: every count, the default of --seam-box-set) the sets the SeaM term mgen takes stay (a shadow memory with an address index; a data memory of the exact layout with an index of at least 64 bits), the others are expanded or refused as before, vc.box-set-symbolic naming why mgen does not take them. Not modelled: sea.box.set; the Lean model starts from programs without it, and box.set is not in the conformance scope of v0.8.0."
+    },
+    "lib/Transforms/InlineLoops.cpp::InlineLoopsPass": {
+      "anchor": "class InlineLoopsPass",
+      "decides": "sea-inline-loops (sea-vc --lower --unroll=k, before sea-lcssa and sea-unroll; docs/design/PureLoops.md): every sea.loop becomes a CFG loop of its region (the body's blocks moved after its block, the inputs replaced by the `ins` operands, loop.next a branch to the head, loop.exit j a branch to exit j; a summary goes with the op, unused); the WTO edge rule gives each site the context the interpreter gives it in the sea.loop. Without --unroll a sea.loop is refused (sea-refuse-loops). Not modelled: an MLIR pass; the Lean model starts from a loop-free sea program."
+    },
+    "lib/Transforms/SummarizeLoops.cpp::SummarizeLoopsPass": {
+      "anchor": "class SummarizeLoopsPass",
+      "decides": "sea-summarize-loops (sea-vc --lower --summarize-loops, off by default; docs/design/PureLoops.md D6, D8): a sea.loop with a summary (Inv; Post_j) becomes assert Inv(s0, x), a fresh state (sea.nondet / sea.mem.nondet at new sites, context [*]) with assume Inv, the body with loop.next as assert Inv(s', x) and unreachable, and an exit with Post_j as assert Post_j, a fresh exit value and assume Post_j; a model that reads a [*] key is no input of the original (summary-cex: result unknown, exit status 10). Refused loops keep their summary (summarize.<why> warnings). Not modelled: the summary's assume-guarantee argument; the Lean model starts from a loop-free sea program."
     }
   }
 }

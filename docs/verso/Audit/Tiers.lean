@@ -109,7 +109,7 @@ where no mechanism does yet.
 *
   * derivation judgments
   * `Derivation`, `SMapDerivation` and, through `SMapDerivation.range`, `RangeDerivation`: which rewrites exist and what each assumes
-  * they occur only as hypotheses of the diagram statements, and the kernel proves the conclusion for every derivation. They are rules-tier roots (1732 constants in `audit/surface/rules.txt`), so a change to a constructor shows there
+  * they occur only as hypotheses of the diagram statements, and the kernel proves the conclusion for every derivation. They are rules-tier roots (1745 constants in `audit/surface/rules.txt`), so a change to a constructor shows there
 *
   * conformance roots
   * 9 source syntaxes, the target language, memory, pointer, companion and initial-word definitions, with their evaluators and lowerings: 521 constants in `audit/surface/conformance.txt`

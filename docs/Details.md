@@ -44,16 +44,24 @@ The C++ correspondence is pinned to one sea-mlir commit, recorded in
 [`conformance/pin.json`](../conformance/pin.json) (`exporter_commit`).
 That file is the one machine-readable record of the pin:
 `conformance/check.py` refuses a sea-mlir checkout at any other commit,
-and the committed conformance evidence names the same commit in its
-manifests. Pass the same commit to `just coverage --rev` to check the
-theorem map against it.
+and the committed conformance evidence names the commit it was recorded
+at in its manifests (23fcb30b, the current pin; see
+[conformance/README.md](../conformance/README.md)). Pass the pin to
+`just coverage --rev` to check the theorem map against it.
 
-The current pin is sea-mlir ed05bc4 (v0.7.1), the commit that
-`just coverage` checks the theorem map against. A code citation that names
-an older pin (82b3982, 7d234d2, 2563aae, 59f16cb, a8ea692, cfe9cc3,
-15538fc, 19a433a, 56a6d75, 5d4c546 or 0997b89) marks code that changed
-since then and has not been rechecked against ed05bc4, or a record of the
-old behaviour.
+The current pin is sea-mlir v0.9.0 (23fcb30b), the commit that `just
+coverage` checks the theorem map against. A code citation that names an
+older pin (ad732ed, ed05bc4, 82b3982, 7d234d2, 2563aae, 59f16cb, a8ea692,
+cfe9cc3, 15538fc, 19a433a, 56a6d75, 5d4c546 or 0997b89) marks code that
+changed since then and has not been rechecked against 23fcb30b, or a
+record of the old behaviour.
+
+The tag v0.8.0 (282d7a07) differs from 067e18ac only in version strings
+and documentation, so the rows judged at 067e18ac stand. The tag v0.9.0
+(23fcb30b) moves LLVM to 3ef8b8cd3ba3 and z3 to 5.5.0 and changes no
+sea-mlir rule, pass or exporter code since v0.8.0 (282d7a07), so those rows
+stand at v0.9.0 too. The committed conformance evidence was recorded at
+23fcb30b with that toolchain.
 
 The C++ sources that changed between pins:
 
@@ -132,11 +140,153 @@ The C++ sources that changed between pins:
   `--input` is an error) and `include/sea/Support/Version.h`. The
   theorem-map rows and sites that cite `sea-vc.cpp` or `Reach.cpp` cite
   other code of them, so no row was re-judged.
+- From ed05bc4 to ad732ed (loop lifting and summaries, sea-mlir #206 and
+  #212; shadow memories, #216 and #219; `sea.box.set`, #224) the C++
+  sources that changed are `include/sea/Expr/SeaMRules.hh` (the
+  `add.cancel-neg` and `ptrindex.cancel-neg` steps, the pair-keyed shadow
+  rules `shadow.key-*`, the shadow steps of `rowMemOp`, the box.set
+  refusal of `writesOutside`), `include/sea/Expr/AckCellsPlan.hh` (an
+  iterative find), the solver layer (`include/sea/Expr/Smt/Solver.hh`,
+  `Z3.hh`, `Z3SolverImpl.hh`, `Z3Error.h` and `lib/Expr/Z3Error.cpp`:
+  memory-out and statistics), the dialect
+  (`include/sea/Dialect/Sea/SeaOps.h`, `SeaOps.td`, `SeaTypes.td`,
+  `Semantics.h`, `lib/Dialect/Sea/SeaDialect.cpp`, `SeaOps.cpp`,
+  `Semantics.cpp`, the new `ShadowMemory.h` and `ShadowMemory.cpp`; the
+  fold functions of `SeaOps.cpp` are unchanged), the interpreter and
+  fuzzer (`include/sea/Interp/Fuzz.h`, `Interpreter.h`, `ReachTargets.h`,
+  `lib/Interp/Fuzz.cpp`, `FuzzIntrospect.cpp`, `Interpreter.cpp`,
+  `ReachTargets.cpp`), `include/sea/Support/Diag.h`, `lib/Support/Diag.cpp`,
+  the new `include/sea/Support/UnionFind.h` (out of scope: its users decide
+  the classes), the passes
+  (`include/sea/Transforms/Passes.h`, `Unroll.h`, `UnrollLoops.h`,
+  `lib/Transforms/ApplyTracking.cpp`, `CheckInb.cpp`, `CheckPtrIndex.cpp`,
+  `DropFreshMemHavoc.cpp`, `EraseMemSsa.cpp`, `ExpandMemFill.cpp`,
+  `ExpandMemSet.cpp`, `ExpandSmallMemMove.cpp`, `GuardNullMemHavoc.cpp`,
+  `Lcssa.cpp`, `LowerFatPointers.cpp`, `LowerTracking.cpp`,
+  `MergeAsserts.cpp`, `PassUtils.h`, `Passes.cpp`, `PlaceStatic.cpp`,
+  `PrintRefs.cpp`, `PruneEdges.cpp`, `SplitCriticalEdges.cpp`,
+  `SplitWideAccess.cpp`, `Unroll.cpp`, `UnrollLoops.cpp`,
+  `WidenMemory.cpp`, the new `include/sea/Transforms/InlineLoops.h`,
+  `LiftLoops.h`, `SummarizeLoops.h`, `lib/Transforms/DumpLoopsWto.cpp`,
+  `ExpandBoxSet.cpp`, `InlineLoops.cpp`, `LiftLoops.cpp`,
+  `LowerShadow.cpp`, `SummarizeLoops.cpp` and `VerifyShadow.cpp`; the
+  removed `PrintWto.cpp`), `lib/Reduce/ReductionPatterns.cpp`, the VC
+  layer (`include/sea/VC/OpSem.h`, `Reach.h`, `VCGen.h`, `lib/VC/OpSem.cpp`,
+  `Reach.cpp`, `Replay.cpp`, `VCGen.cpp`) and the tools
+  (`tools/sea-opt/sea-opt.cpp`, `tools/sea-run/sea-run.cpp`,
+  `tools/sea-vc/CheckInbJob.h`, `CutCheck.h`, `sea-vc.cpp`).
+  `add.cancel-neg` and `ptrindex.cancel-neg` are new and proved; the
+  seven `shadow.key-*` labels are known gaps, rewrites with no Lean model
+  (seam-lean has no pair-keyed shadow model; it is planned together with
+  the exporter's shadow nodes); `vc.box-set`, an error that stops the run
+  outside `--mem=lambda`, is excluded; the four `vc.ackermann-*-pairs`
+  labels, unmapped before, are mapped awaiting replay. Re-judged at ad732ed, with
+  their citations re-lined: `add.normalize` and `add.pull-ite` (the
+  cancel step is inserted before the sort; the firing is otherwise
+  unchanged), `shadow.access` (its obligation names the pair-keyed shadow
+  memories of `MemoryRoles`), `row.mcopy-hit`, `row.mcopy`, `row.mset` and
+  `row.mhavoc` (on a pair-keyed shadow memory `rowMemOp` now takes the
+  `shadow.key-in` and `shadow.key-copy` steps, which these rows do not
+  state; the data-memory firing is unchanged). Re-judged at ad732ed
+  because a firing on a pair-keyed shadow memory may take a known-gap step
+  as the decision or compare it is given, the data-memory firing
+  unchanged: `row.store-skip` (`shadow.key-apart` through `decidePair`,
+  and the writes `shadow.key-index` skips), `row.smap-abort-skip`
+  (`shadow.key-apart` through `decideEq`), `row.mcopy-skip`,
+  `row.mset-skip`, `row.mhavoc-skip`, `row.mfill-skip`,
+  `row.mfill-skip-disjoint` and `row.mfill-split` (`shadow.key-apart`
+  through `decideInPair`), `row.store`, `row.store-group`,
+  `row.smap-abort` and `row.smap-group` (`shadow.key-eq` through
+  `rowCompare`); the undecided `row.mcopy`, `row.mset` and `row.mhavoc`
+  name `shadow.key-apart` beside `shadow.key-in`; `row.leaf-split`,
+  `row.leaf-split-leaves`, `row.leaf-split-node`, `row.leaf-split-partial`
+  and `row.leaf-split-residual-leaves` (a leaf decided by
+  `shadow.key-apart` through `leafStep`). A pair-keyed memory reaches the
+  `wide.*` rows by default never (sea-widen-memory refuses it,
+  `isByteMemory`); with `--seam-wide`, sea-split-wide-access keeps a
+  byte-wide access of it whole (`inWideByteDomain` does not test the key
+  type) and OpSem emits a `wselect`, so `wide.skip`, `wide.row-congruent`,
+  `wide.row-aligned`, `wide.ite-leaf-skip` (`shadow.key-apart` through
+  `decideEq`), `wide.memop-skip`, `wide.memop-leaf-skip`,
+  `wide.mfill-skip` and `wide.mfill-skip-disjoint` (through
+  `decideInPair`) are re-judged too. The other rows are
+  unaffected: `row.store-hit`, `row.smap-abort-hit` and the other hit rows
+  take only decisions of equality, which no pair-key rule makes;
+  `row.smap-skip`, `wide.smap-skip` and `wide.smap-leaf-skip` do not fire
+  on a shadow memory; the other `ptrIndex` steps keep their conditions, the
+  bases of `wow.commute` are never pair keys (`shadowCommutes` compares
+  registered bases), `writesOutside` only refuses more,
+  `companion.access` and `companion.unmirrored` cite `settleKeyed`, whose
+  change is the warning text, and the union-find refactors of
+  `LowerTracking.cpp`, `LowerFatPointers.cpp` and `WidenMemory.cpp` do not
+  change what they compute. The assumption `view-provenance`, stated at
+  82b3982, is not re-lined: the new shadow code reads pair keys
+  arithmetically, not through views.
+- From ad732ed to 067e18ac (the v0.8.0 code; the SeaM term `mgen` for a
+  `sea.box.set`, sea-mlir #225; the pointer companion through box.set (#225)
+  and mem.fill (#226); interpreter refusals, the mem.fill expansion bound and
+  no wide terms on key-indexed memories, #227-#231) the C++ sources that
+  changed are `include/sea/Expr/SeaMRules.hh` (`rowGen` and `genOp`, the
+  `mgen` cases of `rowW`, `accessRanges`, `isAccessTerm` and
+  `shadowMemory`), `BvRules.hh` (`arrayRange` walks through an `mgen`),
+  `ExprOpArray.hh` and `MemOps.hh` (the term and its read equation), the
+  dialect's `SeaOps.td` and `SeaTypes.td` (documentation), the
+  interpreter (`lib/Interp/Interpreter.cpp`, `tools/sea-run/sea-run.cpp`),
+  the passes (`include/sea/Transforms/Passes.h`, `WidthDomain.h`,
+  `lib/Transforms/ExpandBoxSet.cpp`, `ExpandMemFill.cpp`, `Passes.cpp`,
+  `WidenMemory.cpp`), the VC layer (`include/sea/VC/OpSem.h`,
+  `lib/VC/OpSem.cpp`, `VCGen.cpp`) and the tools
+  (`tools/sea-seam-export/sea-seam-export.cpp`, `tools/sea-vc/sea-vc.cpp`).
+  The `mgen` rules (`row.mgen-hit`, `row.mgen-skip`,
+  `row.mgen-skip-unaligned`, `row.mgen`, `row.mgen-split`, `mem.gen-const`
+  and the decisions `mem.gen-aligned-shape` and `mem.gen-unaligned`) are
+  known gaps: seam-lean has no model of `mgen`, and sea-seam-export
+  refuses a program with a `sea.box.set`, so no conformance case holds
+  one. `mgen.t.`, the name of the term's index constant, is excluded;
+  `vc.box-set` now also stops a `--seam` run on a data memory that `mgen`
+  does not take. Re-judged at 067e18ac: `wide.skip`,
+  `wide.row-congruent`, `wide.row-aligned`, `wide.ite-leaf-skip`,
+  `wide.memop-skip`, `wide.memop-leaf-skip`, `wide.mfill-skip` and
+  `wide.mfill-skip-disjoint` (`inWideByteDomain` refuses a `!sea.key`
+  index, `WidthDomain.h:31`, cc1f402f, so no wide term is built on a
+  pair-keyed memory and these rows never see one; the ad732ed note on
+  `--seam-wide` is replaced); `wide.split-read` (it also fires on a
+  `wselect` over an `mgen`, a step that is the same for every memory);
+  `memop.translated` (the boundary also translates a read of an `mgen`
+  by its read equation, a step with no Lean theorem); `mem.empty`
+  (`rowGen` records it for an `mgen` of count 0, a `row.mgen-skip` step);
+  `shadow.access` (it also counts a `sea.box.set` of a shadow memory). The
+  sites restated at 067e18ac are `OpSem.cpp::SeaOpSem::exec` (a
+  `sea.box.set` under `--seam` is one `mgen` term),
+  `ExpandBoxSet.cpp::ExpandBoxSetPass` (`keep-seam`),
+  `ExpandMemFill.cpp::ExpandMemFillPass` (the refusal
+  `vc.mem-fill-large` and the warning `vc.mem-fill-expanded-large`),
+  `WidthDomain.h::inWideByteDomain` (the key-type test) and
+  `sea-vc.cpp::main[companion-retry]` (the companion keeps its cells
+  through a box.set and a mem.fill, as through a memset;
+  `modes_agree_iff_guard` holds for every companion memory
+  (KeyedExpr)). The other rows are unaffected: the other changes of
+  `SeaMRules.hh`, `BvRules.hh` and `MemOps.hh` touch only terms that hold an `mgen`, which the Lean term
+  language does not have, and the interpreter is out of scope. The reasons
+  `decideInPair` records for `rowGen` (`mem.in-exact`, `mem.in-layout`,
+  `arm.range`, `cmp.diff-base`, `arm.skip`, `cmp.size0-vacuous`) decide
+  the extent `rowGen` passes, which is part of the known-gap step;
+  `ite.same` refuses more (an `mgen` is an access to `sameAccesses`); the
+  rows of the default leaf split keep their ad732ed notes (they rest on
+  `shadow.key-apart`, not on wide terms); the warning
+  `vc.unaligned-layout`, which now also fires for a `sea.mem.const` root,
+  changes no query.
+- From 282d7a07 to 23fcb30b (v0.9.0) no C++ source under `include/`, `lib/`
+  or `tools/` changed. The release moves LLVM to 3ef8b8cd3ba3, z3 to
+  5.5.0 and Bitwuzla to 0.11.1 (Yices stays 2.8.0), adds the lit test
+  `test/Dialect/Sea/fold-mul-overflow.mlir`, rewrites a comment of
+  `test/VC/seam/fuzz-check.test`, and changes the version
+  strings, the CHANGELOG, the documentation and the packaging pins.
 
-A cfe9cc3, a8ea692, 15538fc, 59f16cb, 2563aae, 7d234d2 or 82b3982
-citation of another C++ file holds at ed05bc4 with the same lines; one of
-these files gives the line at the pin it names. A theorem-map row cites
-the C++ at its `judged_at`.
+A citation of a C++ file that this list does not name as changed since
+the pin the citation names holds at 067e18ac, and so at 23fcb30b, with
+the same lines. A theorem-map row cites the C++ at its `judged_at`;
+`just coverage --rev 23fcb30b` lists the rows whose cited files changed since.
 
 The "Guard review at sea-mlir 0997b89" parity records, the "Review at
 sea-mlir 56a6d75" and "Review at sea-mlir a8ea692" parity records, the
@@ -149,14 +299,17 @@ stride gap reasons) are records of a review, not change markers.
 `validation/closure/theorem-map.json` maps each C++ rewrite label to the
 Lean theorems that cover it, with a parity mark;
 `validation/closure/exclusions.json` lists the labels that do not touch
-the query, with a reason, and `validation/closure/sites.json` classifies
+the query, with a reason, and the rewrites with no Lean model (class
+`known-gap`), with a reason and the gap, and
+`validation/closure/sites.json` classifies
 every sea-mlir source file and each unlabelled decision site.
 [Validation.md](Validation.md), "Known gaps", explains the marks. The
 manual's trust ledger (generated by `just ledger` into
 `docs/verso/Audit/TrustLedger.lean`) counts the rows of each class and
-lists them. At the pin ed05bc4 the map covers 210 labels: 136
-parity-equal, 47 awaiting replay and 27 with a gap; 55 labels are
-excluded.
+lists them. At the pin 23fcb30b the map covers 216 labels: 137
+parity-equal, 51 awaiting replay and 28 with a gap; 57 labels are
+excluded (they rewrite nothing) and 15 are known gaps, rewrites with no
+Lean model (the pair-keyed shadow rules and the `mgen` rules).
 
 ## Checks
 

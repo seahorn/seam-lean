@@ -5,10 +5,10 @@
 # public commits of other projects, cited in evidence records and as the
 # pinned revisions of CI actions and pre-commit hooks. One word per
 # line, then a description. A shorter citation of a listed word also passes.
-302c842d6601232c0fa75362404c82fb5ed1b433 LLVM/MLIR commit of the conformance build
+3ef8b8cd3ba3ccb7c1bf051f2a241bef3910d3e2 LLVM/MLIR commit of the conformance build
 2f79d41e3e2e clang 23 package build of the conformance compiler
 eb6cafb7290e8bd5f2937522d8d804f58f02bafc Lean 4.35.0 release commit
-430d19e697e2ec9bad79ff210d41b4a7a5fcfa3e Z3 build hash code
+a73b5d76aeb833b3e5a7cc4be0d5d4a300994b6c Z3 5.5.0 build hash code
 304b8561790c50222551c937ce02928df0d5b445 Verso revision of the manual build
 3d3c42e5aac5ba805825da76410c181273ba90b1 actions/checkout v7.0.1 (CI)
 6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 actions/setup-python v7.1.0 (CI)

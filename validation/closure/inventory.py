@@ -10,7 +10,10 @@ Labels. The rule files (FILES) are scanned for quoted dotted labels
 prefix (Ackermann's `vc.ackermann-<counter>` stat lines, the canonicalizer's
 `canon.fold` log kinds). Each label is classified explicitly: mapped
 (theorem-map.json), excluded (exclusions.json, with a reason) or UNMAPPED.
-Mapped labels missing from C++ are STALE.
+Mapped labels missing from C++ are STALE. An exclusion is a reason string (the
+label rewrites nothing: a counter, census line, refusal or diagnostic) or an
+object {"class": "known-gap", "reason", "gap"}: a rewrite with no Lean model,
+whose `gap` names the missing model; the report counts those on their own.
 
 Scope and sites (sites.json). Every C++/TableGen source under include/, lib/
 and tools/ must be classified: `rules` (exactly FILES), `sites` (holds
@@ -274,20 +277,32 @@ judged_git = judged.Git(a.production)
 judged_errs, judged_before, judged_again = judged.recheck(
     judged_git, a.rev, mapping, rows, judged_git.files(a.rev))
 for m in judged_errs: fail(m)
+EXCL_CLASSES = ('known-gap',)
 for label, why in excl.items():
-    if not why.strip(): fail('Exclusion without reason: ' + label)
+    if isinstance(why, dict):
+        if set(why) != {'class', 'reason', 'gap'} or why['class'] not in EXCL_CLASSES:
+            fail(f'Exclusion object must be {{"class": "known-gap", "reason", "gap"}}: {label}')
+            continue
+        if label.endswith('*'): fail('Known-gap exclusion as a prefix pattern: ' + label)
+        if not (isinstance(why['gap'], str) and why['gap'].strip()):
+            fail('Known-gap exclusion without the gap it names: ' + label)
+        why = why['reason']
+    if not (isinstance(why, str) and why.strip()): fail('Exclusion without reason: ' + label)
     if label in mapping: fail('Label both mapped and excluded: ' + label)
 
 def excluded(n):
-    if n in excl: return excl[n]
+    if n in excl:
+        why = excl[n]
+        return ({k: why.get(k, '') for k in ('reason', 'gap', 'class')}
+                if isinstance(why, dict) else {'reason': why})
     for k, why in excl.items():  # entries ending in '*' are prefix patterns
-        if k.endswith('*') and n.startswith(k[:-1]): return why
+        if k.endswith('*') and n.startswith(k[:-1]): return {'reason': why}
     return None
 
 out = []
 for n, where in sorted(rows.items()):
     if n in mapping: st, extra = 'mapped', mapping[n]
-    elif (why := excluded(n)): st, extra = 'excluded', {'reason': why}
+    elif (why := excluded(n)): st, extra = 'excluded', why
     else: st, extra = 'unmapped', {}
     out.append(dict(label=n, sites=where, status=st, **extra))
 stale = sorted(set(mapping) - set(rows))
@@ -347,8 +362,10 @@ a.output.write_text(json.dumps(dict(
 
 print(f'sea-mlir {rev[:12]}: {len(sources)} sources: '
       + '  '.join(f'{k} {v}' for k, v in sorted(Counter(classified.values()).items())))
-print(f'labels {len(out)}: ' + 'mapped %d  unmapped %d  excluded %d  stale %d'
-      % tuple(counts[k] for k in ('mapped', 'unmapped', 'excluded', 'stale')))
+known_gap_n = sum(1 for r in out if r.get('class') == 'known-gap')
+print(f'labels {len(out)}: ' + 'mapped %d  unmapped %d  excluded %d  known gap %d  stale %d'
+      % (counts['mapped'], counts['unmapped'], counts['excluded'] - known_gap_n, known_gap_n,
+         counts['stale']))
 print(f'sites {len(site_out)}: ' + 'mapped %d  refuted %d  unmapped %d  excluded %d'
       % tuple(site_counts[k] for k in ('mapped', 'refuted', 'unmapped', 'excluded'))
       + '  (mapped, with gap %d)' % sum(1 for r in site_out if r['status'] == 'mapped' and 'gap' in r))
