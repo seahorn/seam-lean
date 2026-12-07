@@ -277,9 +277,10 @@ The C++ sources that changed between pins:
   `vc.unaligned-layout`, which now also fires for a `sea.mem.const` root,
   changes no query.
 - From 282d7a07 to 23fcb30b (v0.9.0) no C++ source under `include/`, `lib/`
-  or `tools/` changed. The release moves LLVM to 3ef8b8cd3ba3 and z3 to
-  5.5.0 (Bitwuzla 0.11.1, Yices 2.8.0), adds the lit test
-  `test/Dialect/Sea/fold-mul-overflow.mlir`, and changes the version
+  or `tools/` changed. The release moves LLVM to 3ef8b8cd3ba3, z3 to
+  5.5.0 and Bitwuzla to 0.11.1 (Yices stays 2.8.0), adds the lit test
+  `test/Dialect/Sea/fold-mul-overflow.mlir`, rewrites a comment of
+  `test/VC/seam/fuzz-check.test`, and changes the version
   strings, the CHANGELOG, the documentation and the packaging pins.
 
 A citation of a C++ file that this list does not name as changed since
